@@ -14,6 +14,7 @@ public class App extends Application {
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("Gino's Cafe");
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
     }
 }
