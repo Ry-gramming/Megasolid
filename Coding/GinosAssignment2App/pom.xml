@@ -92,7 +92,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.example.ginosassignment2app/com.example.ginosassignment2app.HelloApplication
+                                com.example.ginosassignment2app/com.example.ginosassignment2app.App
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

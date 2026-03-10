@@ -9,4 +9,6 @@ module com.example.ginosassignment2app {
 
     opens com.example.ginosassignment2app to javafx.fxml;
     exports com.example.ginosassignment2app;
+    exports com.example.ginosassignment2app.controllers;
+    opens com.example.ginosassignment2app.controllers to javafx.fxml;
 }
