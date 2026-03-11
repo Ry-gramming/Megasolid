@@ -1,0 +1,190 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.6.1">
+  <diagram name="Page-1" id="birece3g6ceJq6Ax9Qo7">
+    <mxGraphModel dx="1722" dy="948" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b3dcU782F38IRIiNZCs6-8" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Customer" vertex="1">
+          <mxGeometry height="250" width="240" x="50" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-9" parent="b3dcU782F38IRIiNZCs6-8" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-10" parent="b3dcU782F38IRIiNZCs6-9" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Name&lt;div&gt;Username&lt;/div&gt;&lt;div&gt;&lt;div&gt;CustomerID&lt;/div&gt;&lt;div&gt;LoyaltyPoints&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-11" parent="b3dcU782F38IRIiNZCs6-8" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-12" parent="b3dcU782F38IRIiNZCs6-11" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;AccountManager&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-14" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Admin" vertex="1">
+          <mxGeometry height="250" width="240" x="50" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-15" parent="b3dcU782F38IRIiNZCs6-14" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-16" parent="b3dcU782F38IRIiNZCs6-15" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Name&lt;div&gt;StaffID&lt;/div&gt;&lt;div&gt;&lt;div&gt;Username&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;View Transaction Log&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-17" parent="b3dcU782F38IRIiNZCs6-14" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-18" parent="b3dcU782F38IRIiNZCs6-17" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Transaction Viewer" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-19" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Authenticator" vertex="1">
+          <mxGeometry height="250" width="240" x="340" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-20" parent="b3dcU782F38IRIiNZCs6-19" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-24" parent="b3dcU782F38IRIiNZCs6-20" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Validate Username&lt;div&gt;Validate Password&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-22" parent="b3dcU782F38IRIiNZCs6-19" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-23" parent="b3dcU782F38IRIiNZCs6-22" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Customer&lt;div&gt;Admin&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-26" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Account Creator" vertex="1">
+          <mxGeometry height="260" width="240" x="50" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-27" parent="b3dcU782F38IRIiNZCs6-26" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="240" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-28" parent="b3dcU782F38IRIiNZCs6-27" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Creates Accounts&lt;div&gt;Stores account details in json&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-29" parent="b3dcU782F38IRIiNZCs6-26" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="240" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-35" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Product" vertex="1">
+          <mxGeometry height="250" width="240" x="340" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-36" parent="b3dcU782F38IRIiNZCs6-35" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-37" parent="b3dcU782F38IRIiNZCs6-36" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Stores Product Information&lt;div&gt;Reads product info from datatstore&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-38" parent="b3dcU782F38IRIiNZCs6-35" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-40" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Menu" vertex="1">
+          <mxGeometry height="250" width="240" x="640" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-41" parent="b3dcU782F38IRIiNZCs6-40" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-42" parent="b3dcU782F38IRIiNZCs6-41" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;Stores products&lt;/div&gt;&lt;div&gt;displays products&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-43" parent="b3dcU782F38IRIiNZCs6-40" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-45" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Product&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="80" x="780" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-46" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Checkout" vertex="1">
+          <mxGeometry height="250" width="270" x="640" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-47" parent="b3dcU782F38IRIiNZCs6-46" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-48" parent="b3dcU782F38IRIiNZCs6-47" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Checkout Cart" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-49" parent="b3dcU782F38IRIiNZCs6-46" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="150" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-50" parent="b3dcU782F38IRIiNZCs6-49" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Cart&lt;div&gt;Transaction Logger&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="150" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-51" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Cart" vertex="1">
+          <mxGeometry height="250" width="240" x="350" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-52" parent="b3dcU782F38IRIiNZCs6-51" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-53" parent="b3dcU782F38IRIiNZCs6-52" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Hold Products&lt;div&gt;Display Total Cost&lt;/div&gt;&lt;div&gt;Go To Checkout&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-54" parent="b3dcU782F38IRIiNZCs6-51" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-55" parent="b3dcU782F38IRIiNZCs6-54" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="OrderStarter&lt;br&gt;&lt;div&gt;Products&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-56" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="OrderStarter" vertex="1">
+          <mxGeometry height="250" width="240" x="620" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-57" parent="b3dcU782F38IRIiNZCs6-56" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-58" parent="b3dcU782F38IRIiNZCs6-57" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Display Products&lt;div&gt;Add Products to cart&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-59" parent="b3dcU782F38IRIiNZCs6-56" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-60" parent="b3dcU782F38IRIiNZCs6-59" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Cart&lt;div&gt;Products&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-61" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Transaction Logger" vertex="1">
+          <mxGeometry height="250" width="240" x="970" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-62" parent="b3dcU782F38IRIiNZCs6-61" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-63" parent="b3dcU782F38IRIiNZCs6-62" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Get Transaction Log&lt;div&gt;Append To Transaction Log&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-64" parent="b3dcU782F38IRIiNZCs6-61" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-66" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Transaction View" vertex="1">
+          <mxGeometry height="250" width="240" x="930" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-67" parent="b3dcU782F38IRIiNZCs6-66" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-68" parent="b3dcU782F38IRIiNZCs6-67" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Get Transaction Log&lt;div&gt;vIEW Transaction Log&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-69" parent="b3dcU782F38IRIiNZCs6-66" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-70" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="Payment" vertex="1">
+          <mxGeometry height="250" width="240" x="940" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-71" parent="b3dcU782F38IRIiNZCs6-70" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-72" parent="b3dcU782F38IRIiNZCs6-71" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Make Payment" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-73" parent="b3dcU782F38IRIiNZCs6-70" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-74" parent="b3dcU782F38IRIiNZCs6-73" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Cart&lt;div&gt;Checkout&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-75" parent="1" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;" value="AccountManager" vertex="1">
+          <mxGeometry height="250" width="240" x="1275" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-76" parent="b3dcU782F38IRIiNZCs6-75" style="swimlane;startSize=20;html=1;" value="Responsibility" vertex="1">
+          <mxGeometry height="230" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-77" parent="b3dcU782F38IRIiNZCs6-76" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Update Loyalty Points&lt;div&gt;Delete Account&lt;/div&gt;&lt;div&gt;Change Password&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="120" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3dcU782F38IRIiNZCs6-78" parent="b3dcU782F38IRIiNZCs6-75" style="swimlane;startSize=20;html=1;" value="Collab" vertex="1">
+          <mxGeometry height="230" width="120" x="120" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
