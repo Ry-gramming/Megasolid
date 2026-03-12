@@ -1,0 +1,4 @@
+package com.example.ginosassignment2app.services.interfaces;
+
+public interface IAccountCreationService {
+}

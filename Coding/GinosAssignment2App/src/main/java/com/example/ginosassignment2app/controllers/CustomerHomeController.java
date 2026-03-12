@@ -1,9 +1,12 @@
 package com.example.ginosassignment2app.controllers;
 
+import com.example.ginosassignment2app.ServiceContainer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class HomeController {
+public class CustomerHomeController  {
+
+    public CustomerHomeController(ServiceContainer serviceContainer) {}
     @FXML
     private Label welcomeText;
 
