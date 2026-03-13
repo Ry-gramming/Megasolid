@@ -1,8 +1,17 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.ServiceContainer;
+import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.models.Transaction;
+import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+
+import java.io.*;
+import java.time.LocalDateTime;
+import java.util.List;
 
 public class CustomerHomeController  {
 
@@ -15,5 +24,26 @@ public class CustomerHomeController  {
     @FXML
     protected void onHelloButtonClick() {
         welcomeText.setText("Welcome to JavaFX Application!");
+    }
+
+
+
+
+
+    ///TESTING ONLY///
+    public static void main(String[] args) {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+
+        CustomerHomeController test = new CustomerHomeController(new ServiceContainer());
+
+        Transaction testTransaction = new Transaction("123451", currentDateTime.toString());
+
+        ServiceContainer testServiceContainer = new ServiceContainer();
+
+        ITransactionLogService logService = testServiceContainer.getTransactionLogService();
+
+        System.out.println(logService.logTransaction(testTransaction));
+
+        testTransaction = null;
     }
 }

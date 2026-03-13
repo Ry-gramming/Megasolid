@@ -6,9 +6,13 @@ module com.example.ginosassignment2app {
     requires com.dlsc.formsfx;
     requires net.synedra.validatorfx;
     requires org.kordamp.bootstrapfx.core;
+    requires jdk.jsobject;
+    requires com.fasterxml.jackson.databind;
+    requires com.fasterxml.jackson.core;
 
     opens com.example.ginosassignment2app to javafx.fxml;
     exports com.example.ginosassignment2app;
     exports com.example.ginosassignment2app.controllers;
+    opens com.example.ginosassignment2app.models to com.fasterxml.jackson.databind;
     opens com.example.ginosassignment2app.controllers to javafx.fxml;
 }

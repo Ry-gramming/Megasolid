@@ -2,6 +2,7 @@ package com.example.ginosassignment2app;
 
 import com.example.ginosassignment2app.services.*;
 import com.example.ginosassignment2app.services.interfaces.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**...
  * This Class Holds All Services To Be Used By Controller
@@ -16,6 +17,7 @@ public class ServiceContainer {
     private ICheckoutService checkoutService;
     private ITransactionLogService transactionLogService;
     private IMenuService menuService;
+    private ObjectMapper objectMapper;
 
 
     //Service Container Constructor
@@ -25,8 +27,9 @@ public class ServiceContainer {
         accountManagementService = new AccountManagementService();
         accountCreationService = new AccountCreationService();
         checkoutService = new CheckoutService();
-        transactionLogService = new TransactionLogService();
+        transactionLogService = new TransactionLogService(objectMapper);
         menuService = new MenuService();
+        objectMapper = new ObjectMapper();
     }
 
 
@@ -79,5 +82,8 @@ public class ServiceContainer {
         return menuService;
     }
 
+    public ObjectMapper getObjectMapper() {
+        return objectMapper;
+    }
 
 }
