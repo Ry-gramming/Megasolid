@@ -17,6 +17,7 @@ public class ServiceContainer {
     private ICheckoutService checkoutService;
     private ITransactionLogService transactionLogService;
     private IMenuService menuService;
+
     private ObjectMapper objectMapper;
 
 
@@ -29,6 +30,7 @@ public class ServiceContainer {
         checkoutService = new CheckoutService();
         transactionLogService = new TransactionLogService(objectMapper);
         menuService = new MenuService();
+
         objectMapper = new ObjectMapper();
     }
 

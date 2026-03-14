@@ -1,7 +1,10 @@
 package com.example.ginosassignment2app.services;
 
+import com.example.ginosassignment2app.JSONReader;
+import com.example.ginosassignment2app.JSONWriter;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -33,7 +36,8 @@ public class TransactionLogService implements ITransactionLogService {
             transactions = generateTransactionList();
             transactions.add(transaction);
 
-            addTransactionToFile(transactions);
+            JSONWriter writer = new JSONWriter();
+            writer.writeValueToJSON(transactions, file);
             return "TransactionLog Successfully Created";
 
         }catch (Exception e){
@@ -45,36 +49,20 @@ public class TransactionLogService implements ITransactionLogService {
     }
 
     /**...
-     * This is a private method to generate a List of transaction objects using the existing transaction log.
+     * This is a private method to generate a List of transaction objects using the existing transactiZon log.
      * @return A list of transactions currently stored in the JSON
      */
     private List<Transaction> generateTransactionList() {
+        JSONReader reader = new  JSONReader();
         List<Transaction> transactions = new ArrayList<>();
-        try {
-            InputStream inputStream = new FileInputStream(file);
+        Transaction transaction = new Transaction();
+        transactions.add(transaction);
 
-            /// A List of Transaction Objects are stored, getTypeFactory
-            transactions = mapper.readValue(inputStream, mapper.getTypeFactory().constructCollectionType(List.class, Transaction.class));
-            inputStream.close();
+        transactions = reader.convertCurrentFile(Transaction.class,file);
 
-        }catch (Exception e) {
-            e.printStackTrace();
-        }
-
-       return transactions;
+        return transactions;
     }
 
-    /**...
-     * This private method is used to write the amended transactionList back to the transactionLogFile
-     * @param updatedTransactions Takes new transaction list
-     *
-     */
-    private void addTransactionToFile(List<Transaction> updatedTransactions){
-        try {
-            mapper.writerWithDefaultPrettyPrinter().writeValue(file, updatedTransactions);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-    }
+
 
 }
