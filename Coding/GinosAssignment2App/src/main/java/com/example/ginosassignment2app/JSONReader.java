@@ -18,7 +18,7 @@ public class JSONReader {
     {}
 
     /// This method uses Generics
-    /// The First <T> is paramater which indicates the method caller will what class T is
+    /// The First <T> is paramater which indicates the method caller will declare what class T is
     /// This allows any class to be used with the method for example <Transaction> <Customer>
     /// The method is to be used in for reading Customer Values for the Authenication and AccountManagement Services
     /// However it can also be used to read the Log files for the TransactionLogService And TransactionViewer

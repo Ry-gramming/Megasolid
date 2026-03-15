@@ -4,13 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="607cb5dc-f107-4698-86e3-83e7e736e38f" name="Changes" comment="Completed The Base Of Transaction Logger">
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/JSONReader.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/JSONWriter.java" afterDir="false" />
+    <list default="true" id="607cb5dc-f107-4698-86e3-83e7e736e38f" name="Changes" comment="Added &#10;JSONReader.java&#10;JSONWriter.java&#10;&#10;Use these classes for all JSON file calls they work with any classtype&#10;&#10;They use generics which i put a link too in the comments&#10;Dont worry too much about them ill explain them to brad since they are a year 3 topic">
+      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/WelcomeController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/bootstrapfx.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/login.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/welcome.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/styles.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ServiceContainer.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ServiceContainer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/App.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/JSONReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/JSONReader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CustomerHomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CustomerHomeController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionLogService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionLogService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/TransactionLog.JSON" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/TransactionLog.JSON" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/home.fxml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,6 +28,7 @@
       <list>
         <option value="Enum" />
         <option value="Interface" />
+        <option value="FxmlFile" />
         <option value="Class" />
       </list>
     </option>
@@ -51,7 +58,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/Ry-gramming/Megasolid.git&quot;,
-    &quot;accountId&quot;: &quot;418de73f-2717-49ad-90ba-1ba3adc82c23&quot;
+    &quot;accountId&quot;: &quot;dc8784d2-1413-4985-a203-6f1f1c8afe20&quot;
   }
 }</component>
   <component name="ProblemsViewState">
@@ -78,12 +85,19 @@
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/rmcd2/Desktop/University Archive/Github/Megasolid&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/rmcd2/Desktop/University Archive/Github/Megasolid/Coding/GinosAssignment2App/src/main/resources&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
     &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.language&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
 }</component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources" />
       <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources\com\example\ginosassignment2app\XML" />
@@ -95,13 +109,6 @@
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="com.example.ginosassignment2app.services" />
     </key>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.26199.169" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -191,7 +198,15 @@
       <option name="project" value="LOCAL" />
       <updated>1773428586570</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Added &#10;JSONReader.java&#10;JSONWriter.java&#10;&#10;Use these classes for all JSON file calls they work with any classtype&#10;&#10;They use generics which i put a link too in the comments&#10;Dont worry too much about them ill explain them to brad since they are a year 3 topic">
+      <option name="closed" value="true" />
+      <created>1773493787384</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1773493787384</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -210,6 +225,11 @@
     <MESSAGE value="ADDED ALL EMPTY CLASSES FOR SERIVCES AND CONTROLLERS" />
     <MESSAGE value="Updated Comments In Classes" />
     <MESSAGE value="Completed The Base Of Transaction Logger" />
-    <option name="LAST_COMMIT_MESSAGE" value="Completed The Base Of Transaction Logger" />
+    <MESSAGE value="Added &#10;JSONReader.java&#10;JSONWriter.java&#10;&#10;Use these classes for all JSON file calls they work with any classtype&#10;&#10;They use generics which i put a link too in the comments&#10;Dont worry too much about them ill explain them to brad since they are a year 3 topic" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added &#10;JSONReader.java&#10;JSONWriter.java&#10;&#10;Use these classes for all JSON file calls they work with any classtype&#10;&#10;They use generics which i put a link too in the comments&#10;Dont worry too much about them ill explain them to brad since they are a year 3 topic" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

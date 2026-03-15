@@ -22,9 +22,10 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         if (controllerType == AccountCreationController.class) return new AccountCreationController(serviceContainer);
         if (controllerType == CheckoutController.class) return new CheckoutController(serviceContainer);
         if (controllerType == AdminHomeController.class) return new AdminHomeController(serviceContainer);
-        //if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer);
+        if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer);
         if (controllerType == LoginController.class) return new LoginController(serviceContainer);
         if (controllerType == MenuController.class) return new MenuController(serviceContainer);
+        if (controllerType == WelcomeController.class) return  new WelcomeController(serviceContainer);
 
 
         return null;

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.LoginController">
+   <children>
+      <Label layoutX="14.0" layoutY="14.0" text="Gino's Cafe">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
+      <Label layoutX="244.0" layoutY="100.0" text="Login">
+         <font>
+            <Font size="38.0" />
+         </font>
+      </Label>
+      <Label layoutX="217.0" layoutY="170.0" text="Username" />
+      <TextField fx:id="usernameInput" layoutX="216.0" layoutY="187.0" promptText="Username" />
+      <TextField fx:id="usernameInput1" layoutX="216.0" layoutY="239.0" promptText="Username" />
+      <Label layoutX="217.0" layoutY="223.0" text="Password" />
+      <Button fx:id="loginBtn" layoutX="265.0" layoutY="292.0" mnemonicParsing="false" text="Login" />
+   </children>
+</AnchorPane>

@@ -43,9 +43,6 @@ public class TransactionLogService implements ITransactionLogService {
         }catch (Exception e){
             return "TransactionLog Failed";
         }
-
-
-
     }
 
     /**...

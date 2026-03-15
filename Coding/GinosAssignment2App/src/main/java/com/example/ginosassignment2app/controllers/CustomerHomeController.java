@@ -30,20 +30,20 @@ public class CustomerHomeController  {
 
 
 
-    ///TESTING ONLY///
-    public static void main(String[] args) {
-        LocalDateTime currentDateTime = LocalDateTime.now();
-
-        CustomerHomeController test = new CustomerHomeController(new ServiceContainer());
-
-        Transaction testTransaction = new Transaction("123451", currentDateTime.toString());
-
-        ServiceContainer testServiceContainer = new ServiceContainer();
-
-        ITransactionLogService logService = testServiceContainer.getTransactionLogService();
-
-        System.out.println(logService.logTransaction(testTransaction));
-
-        testTransaction = null;
-    }
+//    ///TESTING ONLY///
+//    public static void main(String[] args) {
+//        LocalDateTime currentDateTime = LocalDateTime.now();
+//
+//        CustomerHomeController test = new CustomerHomeController(new ServiceContainer());
+//
+//        Transaction testTransaction = new Transaction("123451", currentDateTime.toString());
+//
+//        ServiceContainer testServiceContainer = new ServiceContainer();
+//
+//        ITransactionLogService logService = testServiceContainer.getTransactionLogService();
+//
+//        System.out.println(logService.logTransaction(testTransaction));
+//
+//        testTransaction = null;
+//    }
 }
