@@ -7,8 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public interface ITransactionLogService {
-    public String logTransaction(Transaction transaction);
-    private List<Transaction> generateTransactionList(){
-        return  new ArrayList<Transaction>();
-    };
+    String logTransaction(Transaction transaction);
+    List<Transaction> generateTransactionList();
+
 }

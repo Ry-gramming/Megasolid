@@ -26,6 +26,7 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         if (controllerType == LoginController.class) return new LoginController(serviceContainer);
         if (controllerType == MenuController.class) return new MenuController(serviceContainer);
         if (controllerType == WelcomeController.class) return  new WelcomeController(serviceContainer);
+        if (controllerType == TransactionViewController.class) return new TransactionViewController(serviceContainer);
 
 
         return null;

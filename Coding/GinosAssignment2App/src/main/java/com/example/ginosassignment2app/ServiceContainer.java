@@ -2,6 +2,10 @@ package com.example.ginosassignment2app;
 
 import com.example.ginosassignment2app.services.*;
 import com.example.ginosassignment2app.services.interfaces.*;
+import com.example.ginosassignment2app.utils.IFileReader;
+import com.example.ginosassignment2app.utils.IFileWriter;
+import com.example.ginosassignment2app.utils.JSONReader;
+import com.example.ginosassignment2app.utils.JSONWriter;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**...
@@ -11,27 +15,28 @@ public class ServiceContainer {
 
 
     //Declares Interface Variables for each service
-    private IAuthenicationService authenicationService;
-    private IAccountManagementService accountManagementService;
-    private IAccountCreationService accountCreationService;
-    private ICheckoutService checkoutService;
-    private ITransactionLogService transactionLogService;
-    private IMenuService menuService;
+    private final IAuthenticationService authenicationService;
+    private final IAccountManagementService accountManagementService;
+    private final IAccountCreationService accountCreationService;
+    private final ICheckoutService checkoutService;
+    private final ITransactionLogService transactionLogService;
+    private final IMenuService menuService;
 
-    private ObjectMapper objectMapper;
+    //
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
 
     //Service Container Constructor
-    //Instansiates all services and holds them within variables.
+    //Instantiates all services and holds them within variables.
     public ServiceContainer() {
-        authenicationService = new AuthenicatorService();
+        authenicationService = new AuthenticatorService();
         accountManagementService = new AccountManagementService();
         accountCreationService = new AccountCreationService();
         checkoutService = new CheckoutService();
-        transactionLogService = new TransactionLogService(objectMapper);
+        IFileWriter jsonWriter = new JSONWriter(objectMapper);
+        IFileReader jsonReader = new JSONReader(objectMapper);
+        transactionLogService = new TransactionLogService(jsonReader, jsonWriter);
         menuService = new MenuService();
-
-        objectMapper = new ObjectMapper();
     }
 
 
@@ -40,7 +45,7 @@ public class ServiceContainer {
      * This allows all controllers to access the same AuthenicationService object
      * @return AuthenicationService
      */
-    public IAuthenicationService getAuthenicationService() {
+    public IAuthenticationService getAuthenicationService() {
         return authenicationService;
     }
     /**...

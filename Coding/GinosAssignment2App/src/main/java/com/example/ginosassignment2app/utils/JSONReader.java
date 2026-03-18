@@ -1,21 +1,21 @@
-package com.example.ginosassignment2app;
+package com.example.ginosassignment2app.utils;
 
-import com.example.ginosassignment2app.models.Transaction;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JSONReader {
-    private ObjectMapper objectMapper = new ObjectMapper();
+public class JSONReader implements IFileReader {
+    private final ObjectMapper objectMapper;
     private File file;
 
-    public JSONReader()
-    {}
+    public JSONReader(ObjectMapper objectMapper)
+    {
+        this.objectMapper = objectMapper;
+    }
 
     /// This method uses Generics
     /// The First <T> is paramater which indicates the method caller will declare what class T is

@@ -1,8 +1,8 @@
 package com.example.ginosassignment2app.services;
 
-import com.example.ginosassignment2app.services.interfaces.IAuthenicationService;
+import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
 
-public class AuthenicatorService implements IAuthenicationService {
+public class AuthenticatorService implements IAuthenticationService {
     ///  This class will contain logic for authentication
     /// Class will be used by the AuthenticationService
 

@@ -1,15 +1,16 @@
 package com.example.ginosassignment2app.services;
 
-import com.example.ginosassignment2app.JSONReader;
-import com.example.ginosassignment2app.JSONWriter;
+import com.example.ginosassignment2app.utils.IFileReader;
+import com.example.ginosassignment2app.utils.IFileWriter;
+import com.example.ginosassignment2app.utils.JSONReader;
+import com.example.ginosassignment2app.utils.JSONWriter;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class TransactionLogService implements ITransactionLogService {
@@ -19,10 +20,14 @@ public class TransactionLogService implements ITransactionLogService {
     /// Ryan
     ///
 
-    File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/TransactionLog.JSON");
+    private final IFileWriter fileWriter;
+    private final IFileReader fileReader;
+
+    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/TransactionLog.JSON");
     private ObjectMapper mapper;
-    public TransactionLogService(ObjectMapper mapper) {
-        this.mapper = mapper;
+    public TransactionLogService(IFileReader fileReader, IFileWriter fileWriter) {
+        this.fileReader = fileReader;
+        this.fileWriter = fileWriter;
     }
 
     /**...
@@ -36,8 +41,8 @@ public class TransactionLogService implements ITransactionLogService {
             transactions = generateTransactionList();
             transactions.add(transaction);
 
-            JSONWriter writer = new JSONWriter();
-            writer.writeValueToJSON(transactions, file);
+
+            fileWriter.writeValueToJSON(transactions, file);
             return "TransactionLog Successfully Created";
 
         }catch (Exception e){
@@ -49,14 +54,14 @@ public class TransactionLogService implements ITransactionLogService {
      * This is a private method to generate a List of transaction objects using the existing transactiZon log.
      * @return A list of transactions currently stored in the JSON
      */
-    private List<Transaction> generateTransactionList() {
-        JSONReader reader = new  JSONReader();
+    public List<Transaction> generateTransactionList() {
+
         List<Transaction> transactions = new ArrayList<>();
         Transaction transaction = new Transaction();
         transactions.add(transaction);
 
-        transactions = reader.convertCurrentFile(Transaction.class,file);
-
+        transactions = fileReader.convertCurrentFile(Transaction.class,file);
+        Collections.sort(transactions);
         return transactions;
     }
 

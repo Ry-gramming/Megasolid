@@ -1,4 +1,4 @@
 package com.example.ginosassignment2app.services.interfaces;
 
-public interface IAuthenicationService {
+public interface ILoyaltyService {
 }
