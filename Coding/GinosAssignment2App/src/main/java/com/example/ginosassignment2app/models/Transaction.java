@@ -48,6 +48,17 @@ public class Transaction implements Comparable<Transaction> {
         ///This is due to the Compare function returning a + - or =
         ///If the first transaction in this case o comes before the second transaction an - is return and the opposite for coming after
 
-        return this.getTransactionTime().compareTo(o.getTransactionTime());
+        Transaction t1 = this;
+        Transaction t2 = o;
+
+
+        //T1 > O = +1
+        //T1 = T2 = 0
+        //T1 < T2 = -1
+
+        /// THE RETURNED NUMBER WILL ALWAYS DICTATE THE POSITION OF OBJECT T1
+        /// FLIPPING THE OBJECTS FLIPS MEANS THE OPPOSITE RESULT WILL BE RETURNED CAUSES A REVERSED ORDER
+        System.out.println(t2.transactionTime.compareTo(t1.transactionTime));
+        return t2.getTransactionTime().compareTo(t1.getTransactionTime());
     }
 }
