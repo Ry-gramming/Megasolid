@@ -29,13 +29,14 @@ public class ServiceContainer {
     //Service Container Constructor
     //Instantiates all services and holds them within variables.
     public ServiceContainer() {
-        authenicationService = new AuthenticatorService();
+
         accountManagementService = new AccountManagementService();
         accountCreationService = new AccountCreationService();
         checkoutService = new CheckoutService();
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
         transactionLogService = new TransactionLogService(jsonReader, jsonWriter);
+        authenicationService = new AuthenticatorService(jsonReader, jsonWriter);
         menuService = new MenuService();
     }
 

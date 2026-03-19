@@ -8,23 +8,27 @@ public class User implements IUser{
     private String password;
     private AccessLevel accessLevel;
 
-    public User(String username, String password, AccessLevel accessLevel){
-        this.username = username;
-        this.password = password;
-        this.accessLevel = accessLevel;
+    public User(){
+
+    }
+
+    public User(String pusername, String ppassword, AccessLevel paccessLevel){
+        this.username = pusername;
+        this.password = ppassword;
+        this.accessLevel = paccessLevel;
     }
 
     @Override
     public String getUsername() {
-        return "";
+        return username;
     }
     @Override
     public String getPassword() {
-        return "";
+        return password;
     }
 
     @Override
     public String getAccessLevel() {
-        return "";
+        return accessLevel.toString();
     }
 }

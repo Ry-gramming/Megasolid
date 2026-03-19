@@ -2,6 +2,7 @@ package com.example.ginosassignment2app.controllers;
 
 
 import com.example.ginosassignment2app.ServiceContainer;
+import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -11,8 +12,12 @@ import javafx.scene.control.TextField;
 public class LoginController
 
 {
+
+    private IAuthenticationService authenticationService;
+
     public LoginController(ServiceContainer serviceContainer) {
         /// CALLUM
+        authenticationService = serviceContainer.getAuthenicationService();
     }
 
     @FXML
@@ -26,9 +31,6 @@ public class LoginController
 
     @FXML
     private void login(ActionEvent event){
-        System.out.println(usernameInput.getText());
-        usernameInput.clear();
-        System.out.println(passwordInput.getText());
-        passwordInput.clear();
+        authenticationService.login(usernameInput.getText(), passwordInput.getText());
     }
 }
