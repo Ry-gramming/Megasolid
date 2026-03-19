@@ -51,7 +51,6 @@ public class Transaction implements Comparable<Transaction> {
         Transaction t1 = this;
         Transaction t2 = o;
 
-
         //T1 > O = +1
         //T1 = T2 = 0
         //T1 < T2 = -1
