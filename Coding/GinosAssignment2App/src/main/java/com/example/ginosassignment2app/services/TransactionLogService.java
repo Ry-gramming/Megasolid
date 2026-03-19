@@ -61,6 +61,8 @@ public class TransactionLogService implements ITransactionLogService {
         transactions.add(transaction);
 
         transactions = fileReader.convertCurrentFile(Transaction.class,file);
+
+        /// COLLECTION SORT
         Collections.sort(transactions);
         return transactions;
     }

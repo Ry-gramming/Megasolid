@@ -10,7 +10,7 @@ public class Transaction implements Comparable<Transaction> {
     private String customerID;
     private Date transactionTime;
     private List<Product> products;
-    private int costGBP;
+    private float costGBP;
 
     public Transaction(){
 
@@ -28,6 +28,9 @@ public class Transaction implements Comparable<Transaction> {
     public Date getTransactionTime() {
         return transactionTime;
     }
+    public List<Product> getProducts() {return products;}
+    public float getCostGBP() {return costGBP;}
+
 
     /**...
      * This method compares this transaction with another transaction for collection ordering
@@ -41,10 +44,10 @@ public class Transaction implements Comparable<Transaction> {
      */
     @Override
     public int compareTo(Transaction o) {
-        ///As o is being compared to this the sort will put newer dates before older
+        ///As o is being compared to this, the sort will put newer dates before older
         ///This is due to the Compare function returning a + - or =
         ///If the first transaction in this case o comes before the second transaction an - is return and the opposite for coming after
 
-        return o.getTransactionTime().compareTo(getTransactionTime());
+        return this.getTransactionTime().compareTo(o.getTransactionTime());
     }
 }

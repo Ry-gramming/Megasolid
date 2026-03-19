@@ -13,7 +13,7 @@ public class JSONWriter implements IFileWriter{
      *
      */
 
-    ObjectMapper mapper = new ObjectMapper();
+    ObjectMapper mapper;
 
     public JSONWriter(ObjectMapper objectMapper) {
         this.mapper = objectMapper;
