@@ -29,6 +29,13 @@ public class JSONReader implements IFileReader {
     /// https://www.geeksforgeeks.org/java/generics-in-java/
     /// For Callum, Ryan
     ///
+    /**...
+     * Method converts the a
+     * @param objectType - The type of objects stored within the file
+     * @param file - The JSON file to be converted into a List of objects
+     * @return - A list of objects created using data stored within the file
+     * @param <T> - A class chosen by the method caller to indicate which type of JAVA object the store JSON objects should be created into.
+     */
     public  <T> List<T> convertCurrentFile(Class<T> objectType, File file) {
 
         List<T> jsonList = new ArrayList<>();
@@ -36,6 +43,9 @@ public class JSONReader implements IFileReader {
             InputStream inputStream = new FileInputStream(file);
 
             /// A List of Transaction Objects are stored, getTypeFactory
+            /// objectMapper -  used to parse  and convert JSON into java object
+            /// getTypeFactory - provides a way to define generic types so jackson knows what object to create
+            /// constructCollectionType - used to define Collection type and tpye of objects stored in the collection.
             jsonList = objectMapper.readValue(inputStream, objectMapper.getTypeFactory().constructCollectionType(List.class, objectType));
             inputStream.close();
 
