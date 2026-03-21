@@ -1,6 +1,10 @@
 package com.example.ginosassignment2app;
 
 import com.example.ginosassignment2app.controllers.LoginController;
+import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.utils.JSONReader;
+import com.example.ginosassignment2app.utils.JSONWriter;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,7 +13,9 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.kordamp.bootstrapfx.BootstrapFX;
 
+import java.io.File;
 import java.io.IOException;
+import java.util.List;
 
 public class App extends Application {
 
@@ -25,6 +31,7 @@ public class App extends Application {
         }
 
     }
+
 
     public static void changeScene(String fxml) {
         try {
