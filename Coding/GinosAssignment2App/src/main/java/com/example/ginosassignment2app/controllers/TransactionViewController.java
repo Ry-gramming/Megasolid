@@ -12,7 +12,6 @@ import java.util.List;
 
 public class TransactionViewController {
 
-
     private final ServiceContainer serviceContainer;
 
     public  TransactionViewController(ServiceContainer serviceContainer) {
@@ -24,24 +23,31 @@ public class TransactionViewController {
     private VBox transactionList;
 
 
+    /**...
+     * Initializes the transaction viewer
+     * Retrieves all transactions and displays them on a scroll pane within text flows.
+     */
     @FXML
     protected void initialize(){
-        ITransactionLogService transactionLogService = serviceContainer.getTransactionLogService();
+        try {
+            ITransactionLogService transactionLogService = serviceContainer.getTransactionLogService();
 
-        List<Transaction> transactions = transactionLogService.generateTransactionList();
+            List<Transaction> transactions = transactionLogService.generateTransactionList();
 
-        for (Transaction transaction : transactions){
-            TextFlow flow = new TextFlow();
+            for (Transaction transaction : transactions) {
+                TextFlow flow = new TextFlow();
 
-            Text date = new Text(transaction.getTransactionTime().toString() + " ");
+                Text date = new Text(transaction.getTransactionTime().toString() + " ");
 
-            Text customer = new Text("Customer: " + transaction.getCustomerID() + " ");
+                Text customer = new Text("Customer: " + transaction.getCustomerID() + " ");
 
-            flow.getChildren().addAll(date, customer);
+                flow.getChildren().addAll(date, customer);
 
-            transactionList.getChildren().add(flow);
+                transactionList.getChildren().add(flow);
+            }
+        }catch (NullPointerException e){
+            System.out.println("Unable to access Log File");
         }
-
 /// https://stackoverflow.com/questions/5927109/sort-objects-in-arraylist-by-date
 
     }

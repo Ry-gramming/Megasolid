@@ -1,9 +1,11 @@
 package com.example.ginosassignment2app.utils;
 
+import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,12 +38,11 @@ public class JSONReader implements IFileReader {
      * @return - A list of objects created using data stored within the file
      * @param <T> - A class chosen by the method caller to indicate which type of JAVA object the store JSON objects should be created into.
      */
-    public  <T> List<T> convertCurrentFile(Class<T> objectType, File file) {
+    public  <T> List<T> convertCurrentFile(Class<T> objectType, File file) throws IOException {
 
-        List<T> jsonList = new ArrayList<>();
-        try {
+        List<T> jsonList;
+
             InputStream inputStream = new FileInputStream(file);
-
             /// A List of Transaction Objects are stored, getTypeFactory
             /// objectMapper -  used to parse  and convert JSON into java object
             /// getTypeFactory - provides a way to define generic types so jackson knows what object to create
@@ -51,10 +52,6 @@ public class JSONReader implements IFileReader {
 
             return jsonList;
 
-        }catch (Exception e) {
-            e.printStackTrace();
-        }
-         return jsonList;
-    }
 
+        }
 }

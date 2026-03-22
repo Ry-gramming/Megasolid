@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.AdminHomeController">
+   <children>
+      <Label layoutX="33.0" layoutY="34.0" prefHeight="39.0" prefWidth="494.0" text="Welcome To Gino's, {user}">
+         <font>
+            <Font name="System Bold" size="31.0" />
+         </font>
+      </Label>
+      <TextFlow layoutX="45.0" layoutY="109.0" prefHeight="220.0" prefWidth="234.0">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text " wrappingWidth="195.041015625">
+               <font>
+                  <Font size="24.0" />
+               </font></Text>
+         </children>
+      </TextFlow>
+      <Region layoutX="374.0" layoutY="106.0" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: red;" />
+      <Button layoutX="408.0" layoutY="142.0" mnemonicParsing="false" text="View Transaction Log" onAction="#goToTransactionViewer"/>
+      <Button layoutX="500.0" layoutY="234.0" mnemonicParsing="false" text="Logout" />
+      <Button layoutX="397.0" layoutY="234.0" mnemonicParsing="false" text="Preferences" />
+   </children>
+</AnchorPane>

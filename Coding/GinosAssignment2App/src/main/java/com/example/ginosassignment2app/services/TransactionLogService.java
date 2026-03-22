@@ -27,6 +27,7 @@ public class TransactionLogService implements ITransactionLogService {
     private final IFileWriter fileWriter;
     private final IFileReader fileReader;
 
+    /// SET The file to be used for logging (This could be changed if another file was used)
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/TransactionLog.JSON");
 
 
@@ -51,12 +52,10 @@ public class TransactionLogService implements ITransactionLogService {
             transactions = generateTransactionList();
             transactions.add(transaction);
 
-
             fileWriter.writeValueToJSON(transactions, file);
             return "TransactionLog Successfully Created";
-
-        }catch (Exception e){
-            return "TransactionLog Failed";
+        }catch (IOException e){
+            return "Unable to Log Transaction";
         }
     }
 
@@ -64,19 +63,20 @@ public class TransactionLogService implements ITransactionLogService {
      * This is a private method to generate a List of transaction objects using the existing transactison log.
      * @return A list of transactions currently stored in the JSON
      */
-    public List<Transaction> generateTransactionList() {
+    public List<Transaction> generateTransactionList() throws NullPointerException{
 
-        List<Transaction> transactions = new ArrayList<>();
-        Transaction transaction = new Transaction();
-        transactions.add(transaction);
+        try {
+            List<Transaction> transactions;
 
+            /// Converts the
+            transactions = fileReader.convertCurrentFile(Transaction.class, file);
 
-        /// Converts the
-        transactions = fileReader.convertCurrentFile(Transaction.class,file);
-
-        ///Sorts the transaction list using the compareTo function within the transaction class
-        Collections.sort(transactions);
-        return transactions;
+            ///Sorts the transaction list using the compareTo function within the transaction class
+            Collections.sort(transactions);
+            return transactions;
+        }catch (IOException e){
+            return null;
+        }
     }
 
 

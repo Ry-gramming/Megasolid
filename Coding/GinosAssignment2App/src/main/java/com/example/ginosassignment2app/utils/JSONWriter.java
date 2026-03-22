@@ -19,11 +19,17 @@ public class JSONWriter implements IFileWriter{
         this.mapper = objectMapper;
     }
 
-    public <T> void writeValueToJSON(List<T> updatedList, File file){
-        try {
+    /// Object mapper is used by jackson library to serialize the list into JSON format
+
+    /**...
+     * This method overwrites the select log file with new objects
+     * @param updatedList - The List of objects to be written to the file
+     * @param file - The file to be updated/overwritten
+     * @param <T> - The type of objects stored in the list
+     * @throws IOException - Throws and exception if file cannot be accessed/updated.
+     */
+    public <T> void writeValueToJSON(List<T> updatedList, File file) throws IOException{
             mapper.writerWithDefaultPrettyPrinter().writeValue(file, updatedList);
-        }catch (IOException e){
-            e.printStackTrace();
         }
     }
-}
+

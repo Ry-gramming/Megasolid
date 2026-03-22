@@ -36,7 +36,7 @@ public class ServiceContainer {
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
         transactionLogService = new TransactionLogService(jsonReader, jsonWriter);
-        authenicationService = new AuthenticatorService(jsonReader, jsonWriter);
+        authenicationService = new AuthenticatorService(jsonReader);
         menuService = new MenuService();
     }
 

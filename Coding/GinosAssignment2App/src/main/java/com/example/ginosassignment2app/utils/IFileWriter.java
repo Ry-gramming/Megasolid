@@ -1,8 +1,9 @@
 package com.example.ginosassignment2app.utils;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 public interface IFileWriter {
-    <T> void writeValueToJSON(List<T> updatedList, File file);
+    <T> void writeValueToJSON(List<T> updatedList, File file) throws IOException;
 }

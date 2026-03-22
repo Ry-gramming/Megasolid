@@ -8,6 +8,6 @@ import java.util.List;
 
 public interface ITransactionLogService {
     String logTransaction(Transaction transaction);
-    List<Transaction> generateTransactionList();
+    List<Transaction> generateTransactionList() throws NullPointerException;
 
 }

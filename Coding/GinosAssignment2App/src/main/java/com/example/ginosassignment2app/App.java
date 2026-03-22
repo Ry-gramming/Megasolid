@@ -32,7 +32,8 @@ public class App extends Application {
 
     }
 
-
+/// https://stackoverflow.com/questions/37200845/how-to-switch-scenes-in-javafx
+/// Adapted from this
     public static void changeScene(String fxml) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml));

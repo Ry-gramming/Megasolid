@@ -9,6 +9,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
@@ -27,12 +28,13 @@ public class WelcomeController {
         JSONReader reader = new JSONReader(mapper);
         File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Products.JSON");
         List<Product> products;
-        products = reader.convertCurrentFile(Product.class,file);
         try {
+            products = reader.convertCurrentFile(Product.class, file);
             String json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(products);
             System.out.println(json);
-        }catch (Exception e){
+        }catch (IOException e){
             e.printStackTrace();
+            System.out.println("Unable to read file");
         }
     }
 
