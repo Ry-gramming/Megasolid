@@ -21,7 +21,7 @@
       </TextFlow>
       <Region layoutX="374.0" layoutY="106.0" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: red;" />
       <Button layoutX="397.0" layoutY="142.0" mnemonicParsing="false" text="Menu" />
-      <Button layoutX="497.0" layoutY="142.0" mnemonicParsing="false" text="Account" />
+      <Button layoutX="497.0" layoutY="142.0" mnemonicParsing="false" text="Account" onAction="#goToAccountView" />
       <Button layoutX="500.0" layoutY="234.0" mnemonicParsing="false" text="Logout" />
       <Button layoutX="397.0" layoutY="234.0" mnemonicParsing="false" text="Preferences" />
    </children>

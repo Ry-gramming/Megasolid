@@ -7,15 +7,17 @@ public class User implements IUser{
     private String username;
     private String password;
     private AccessLevel accessLevel;
+    private float loyaltyPoints;
 
     public User(){
 
     }
 
-    public User(String pusername, String ppassword, AccessLevel paccessLevel){
+    public User(String pusername, String ppassword, AccessLevel paccessLevel, float pLoyaltyPoints){
         this.username = pusername;
         this.password = ppassword;
         this.accessLevel = paccessLevel;
+        this.loyaltyPoints = pLoyaltyPoints;
     }
 
     @Override
@@ -28,7 +30,17 @@ public class User implements IUser{
     }
 
     @Override
-    public String getAccessLevel() {
-        return accessLevel.toString();
+    public AccessLevel getAccessLevel() {
+        return accessLevel;
+    }
+
+    @Override
+    public float getLoyaltyPoints() {
+        if (accessLevel == AccessLevel.CUSTOMER){
+            return loyaltyPoints;
+        }
+        else{
+            return 0;
+        }
     }
 }

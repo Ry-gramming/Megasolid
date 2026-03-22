@@ -11,7 +11,7 @@ public class AdminHomeController {
         ///  RYAN MAINLY (Transaction VIEW)
     }
 
-
+    @FXML
     private void goToTransactionViewer(){
         App.changeScene("/com/example/ginosassignment2app/FXML/transactionViewer.fxml");
     }

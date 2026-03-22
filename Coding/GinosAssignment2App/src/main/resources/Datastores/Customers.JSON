@@ -1,6 +1,7 @@
 [{
   "username" : "SHIT",
   "password" : "FUCK",
-  "accessLevel" : "CUSTOMER"
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : "100.0"
 }
 ]

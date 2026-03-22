@@ -3,5 +3,6 @@ package com.example.ginosassignment2app.models;
 public interface IUser {
     String getUsername();
     String getPassword();
-    String getAccessLevel();
+    AccessLevel getAccessLevel();
+    float getLoyaltyPoints();
 }

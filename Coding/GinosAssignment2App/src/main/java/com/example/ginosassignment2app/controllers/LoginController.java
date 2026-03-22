@@ -1,20 +1,17 @@
 package com.example.ginosassignment2app.controllers;
 
 
+import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.ServiceContainer;
-import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.SessionManager;
+import com.example.ginosassignment2app.models.AccessLevel;
+import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
-import com.example.ginosassignment2app.utils.JSONReader;
-import com.example.ginosassignment2app.utils.JSONWriter;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-
-import java.io.File;
-import java.util.List;
 
 public class LoginController
 
@@ -23,7 +20,7 @@ public class LoginController
 
     public LoginController(ServiceContainer serviceContainer) {
         /// CALLUM
-        authenticationService = serviceContainer.getAuthenicationService();
+        authenticationService = serviceContainer.getAuthenticationService();
     }
 
     @FXML
@@ -37,7 +34,15 @@ public class LoginController
 
     @FXML
     private void login(ActionEvent event){
+
         authenticationService.login(usernameInput.getText(), passwordInput.getText());
 
+        IUser user = SessionManager.INSTANCE.getCurrentUser();
+        if (user.getAccessLevel() == AccessLevel.CUSTOMER){
+            App.changeScene("FXML/customerHome.fxml");
+        }
+        if (user.getAccessLevel() == AccessLevel.ADMIN){
+            App.changeScene("FXML/adminHome.fxml");
+        }
     }
 }

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.AccountManagementController">
+   <children>
+      <TabPane layoutY="38.0" prefHeight="361.0" prefWidth="601.0" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+          <Tab text="My Account">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="601.0">
+                     <children>
+                        <Label fx:id="Username" layoutX="53.0" layoutY="45.0" text="Name" />
+                        <Button layoutX="108.0" layoutY="41.0" mnemonicParsing="false" text="Update Name" />
+                        <Label layoutX="35.0" layoutY="96.0" text="Password" />
+                        <Button layoutX="98.0" layoutY="92.0" mnemonicParsing="false" text="Change Password" />
+                     </children></AnchorPane>
+            </content>
+          </Tab>
+          <Tab onSelectionChanged="#getLoyaltyPoints" text="View Loyalty Points">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <TextFlow layoutX="201.0" layoutY="175.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
+                           <children>
+                              <Text fx:id="loyaltyPoints" strokeType="OUTSIDE" strokeWidth="0.0" text="num" />
+                           </children></TextFlow>
+                        <TextFlow layoutX="201.0" layoutY="64.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Hello {User}" fx:id="userGreeting"/>
+                           </children>
+                        </TextFlow>
+                        <TextFlow layoutX="201.0" layoutY="104.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Current Loyalty Points" />
+                           </children>
+                        </TextFlow>
+                     </children></AnchorPane>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+      <ToolBar prefHeight="40.0" prefWidth="601.0">
+        <items>
+          <Button mnemonicParsing="false" text="Home" />
+            <Button layoutX="10.0" layoutY="13.0" mnemonicParsing="false" onAction="#logout" text="Logout" />
+        </items>
+      </ToolBar>
+   </children>
+</AnchorPane>

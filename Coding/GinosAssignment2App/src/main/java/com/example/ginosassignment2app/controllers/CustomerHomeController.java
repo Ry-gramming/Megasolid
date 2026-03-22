@@ -1,11 +1,13 @@
 package com.example.ginosassignment2app.controllers;
 
+import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
@@ -26,6 +28,10 @@ public class CustomerHomeController  {
         welcomeText.setText("Welcome to JavaFX Application!");
     }
 
+    @FXML
+    private void goToAccountView(ActionEvent actionEvent){
+        App.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
+    }
 
 
 

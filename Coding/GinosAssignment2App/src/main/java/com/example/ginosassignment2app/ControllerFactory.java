@@ -20,6 +20,7 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
     public Object call(Class<?> controllerType)
     {
         if (controllerType == AccountCreationController.class) return new AccountCreationController(serviceContainer);
+        if (controllerType == AccountManagementController.class) return new AccountManagementController(serviceContainer);
         if (controllerType == CheckoutController.class) return new CheckoutController(serviceContainer);
         if (controllerType == AdminHomeController.class) return new AdminHomeController(serviceContainer);
         if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer);

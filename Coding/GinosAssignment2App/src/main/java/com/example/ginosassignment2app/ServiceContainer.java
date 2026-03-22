@@ -15,12 +15,14 @@ public class ServiceContainer {
 
 
     //Declares Interface Variables for each service
-    private final IAuthenticationService authenicationService;
+    private final IAuthenticationService authenticationService;
     private final IAccountManagementService accountManagementService;
     private final IAccountCreationService accountCreationService;
     private final ICheckoutService checkoutService;
     private final ITransactionLogService transactionLogService;
     private final IMenuService menuService;
+    private final ILoyaltyService loyaltyService;
+
 
     //
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -36,8 +38,9 @@ public class ServiceContainer {
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
         transactionLogService = new TransactionLogService(jsonReader, jsonWriter);
-        authenicationService = new AuthenticatorService(jsonReader);
+        authenticationService = new AuthenticatorService(jsonReader);
         menuService = new MenuService();
+        loyaltyService = new LoyaltyService();
     }
 
 
@@ -46,8 +49,8 @@ public class ServiceContainer {
      * This allows all controllers to access the same AuthenicationService object
      * @return AuthenicationService
      */
-    public IAuthenticationService getAuthenicationService() {
-        return authenicationService;
+    public IAuthenticationService getAuthenticationService() {
+        return authenticationService;
     }
     /**...
      * Method returns the IAccountManagementService instance stored in the ServiceContainer
@@ -94,4 +97,5 @@ public class ServiceContainer {
         return objectMapper;
     }
 
+    public ILoyaltyService getLoyaltyService(){return loyaltyService;}
 }
