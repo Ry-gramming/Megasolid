@@ -23,4 +23,14 @@
   "password" : "AHH",
   "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 0.0
+}, {
+  "username" : "hegfhruehgbdfh",
+  "password" : "test",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+}, {
+  "username" : "testagain",
+  "password" : "12345",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
 } ]

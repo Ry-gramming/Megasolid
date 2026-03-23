@@ -63,7 +63,7 @@ public class AccountCreationService implements IAccountCreationService {
             customer.add((User)user);
 
             //Write list to JSON file
-            fileWriter.writeToFile(customer, file);
+            fileWriter.writeValueToJSON(customer, file);
             return true;
         } catch(Exception e){
             System.out.println("Unable to read/write file during registration.");

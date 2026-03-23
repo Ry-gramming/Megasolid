@@ -35,17 +35,7 @@ public class JSONWriter implements IFileWriter{
     }
 
 
-    //writes a list of User objects to the Customer.JSON file
-    @Override
-    public boolean writeToFile(List<User> users, File file)  throws IOException{
-        try{
-            writeValueToJSON(users, file);
-            return true;
-        } catch(IOException e){
-            e.printStackTrace();
-            return false;
-        }
-    }
+
 
 
 
