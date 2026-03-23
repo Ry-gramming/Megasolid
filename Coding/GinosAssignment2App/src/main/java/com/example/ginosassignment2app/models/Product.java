@@ -1,8 +1,11 @@
 package com.example.ginosassignment2app.models;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 /**...
  * This class is used to create product objects
@@ -47,5 +50,11 @@ public class Product {
 
     public String getProductDescription(){
         return productDescription;
+    }
+
+    @SuppressWarnings("unchecked")
+    @JsonProperty("additions")
+    private void unpackNested(Map<String, Object> addition){
+        additions = (List<Addition>) addition.get("additions");
     }
 }

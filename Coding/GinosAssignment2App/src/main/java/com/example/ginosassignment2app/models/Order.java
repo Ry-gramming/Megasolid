@@ -7,5 +7,8 @@ public class Order {
     /// Holds List Of Products
     /// Cost Of Order
     /// Customer ID
+    public Order(){
+
+    }
 
 }

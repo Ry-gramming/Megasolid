@@ -43,7 +43,7 @@ public class WelcomeController {
     @FXML
     private void proceedToLogin(ActionEvent event){
         System.out.println("clicked");
-        App.changeScene("/com/example/ginosassignment2app/FXML/login.fxml");
+        App.changeScene("/com/example/ginosassignment2app/FXML/menuView.fxml");
     }
     @FXML
     private void proceedToRegister(ActionEvent event){

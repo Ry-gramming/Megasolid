@@ -1,4 +1,3 @@
-
 [
   {
     "productName": "Cappuccino",
@@ -21,7 +20,125 @@
         "description": "Sweet vanilla flavour"
       }
     ]
+  },
+  {
+    "productName": "Latte",
+    "costGBP": 3.00,
+    "productDescription": "A smooth coffee with steamed milk",
+    "additions": [
+      {
+        "additionName": "Caramel Syrup",
+        "additionCost": 0.50,
+        "description": "Adds a sweet caramel flavour"
+      },
+      {
+        "additionName": "Almond Milk",
+        "additionCost": 0.60,
+        "description": "Dairy-free milk alternative"
+      }
+    ]
+  },
+  {
+    "productName": "Americano",
+    "costGBP": 2.50,
+    "productDescription": "Espresso diluted with hot water",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds an extra espresso shot"
+      },
+      {
+        "additionName": "Cinnamon Powder",
+        "additionCost": 0.30,
+        "description": "Adds a warm cinnamon flavour"
+      }
+    ]
+  },
+  {
+    "productName": "Mocha",
+    "costGBP": 3.75,
+    "productDescription": "Coffee with chocolate and steamed milk",
+    "additions": [
+      {
+        "additionName": "Whipped Cream",
+        "additionCost": 0.50,
+        "description": "Creamy topping for sweetness"
+      },
+      {
+        "additionName": "Chocolate Syrup",
+        "additionCost": 0.40,
+        "description": "Extra chocolate flavour"
+      }
+    ]
+  },
+  {
+    "productName": "Flat White",
+    "costGBP": 3.25,
+    "productDescription": "Smooth espresso with thin layer of milk foam",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds an extra espresso shot"
+      },
+      {
+        "additionName": "Oat Milk",
+        "additionCost": 0.60,
+        "description": "Dairy-free milk alternative"
+      }
+    ]
+  },
+  {
+    "productName": "Macchiato",
+    "costGBP": 2.75,
+    "productDescription": "Espresso with a small amount of foamed milk",
+    "additions": [
+      {
+        "additionName": "Caramel Drizzle",
+        "additionCost": 0.50,
+        "description": "Adds sweet caramel topping"
+      }
+    ]
+  },
+  {
+    "productName": "Iced Coffee",
+    "costGBP": 3.50,
+    "productDescription": "Chilled coffee served with ice",
+    "additions": [
+      {
+        "additionName": "Vanilla Syrup",
+        "additionCost": 0.40,
+        "description": "Adds sweet vanilla flavour"
+      },
+      {
+        "additionName": "Soy Milk",
+        "additionCost": 0.50,
+        "description": "Dairy-free milk alternative"
+      },
+      {
+        "additionName": "Whipped Cream",
+        "additionCost": 0.50,
+        "description": "Creamy topping for sweetness"
+      }
+    ]
+  },
+  {
+    "productName": "Chai Latte",
+    "costGBP": 3.25,
+    "productDescription": "Spiced tea with steamed milk",
+    "additions": [
+      {
+        "additionName": "Extra Spice",
+        "additionCost": 0.30,
+        "description": "Adds more cinnamon and cardamom"
+      },
+      {
+        "additionName": "Almond Milk",
+        "additionCost": 0.60,
+        "description": "Dairy-free milk alternative"
+      }
+    ]
   }
 ]
-
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="50.0" prefWidth="150.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.ProductController">
+   <children>
+      <Label fx:id="productName" layoutX="14.0" layoutY="14.0" text="Product" />
+      <Label fx:id="productCost" layoutX="65.0" layoutY="14.0" text="Cost" />
+      <ChoiceBox fx:id="milkType" layoutX="14.0" layoutY="40.0" prefWidth="150.0" />
+      <Spinner fx:id="orderCount" layoutX="99.0" layoutY="10.0" prefHeight="25.0" prefWidth="97.0" />
+      <CheckBox fx:id="addAddition" layoutX="20.0" layoutY="69.0" mnemonicParsing="false" text="CheckBox" />
+      <CheckBox fx:id="addAddition1" layoutX="111.0" layoutY="69.0" mnemonicParsing="false" text="CheckBox" />
+   </children>
+</AnchorPane>

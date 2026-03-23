@@ -20,9 +20,11 @@ public class Transaction implements Comparable<Transaction> {
 
     }
 
-    public Transaction(String pCustomerID, Date transactionTime, List<Product> pProducts, float pCostGBP) {
+    public Transaction(String pCustomerID, Date transactionTime, List<Order> order) {
         customerID = pCustomerID;
         this.transactionTime = transactionTime;
+      //  this.products = order.getProducts();
+       // this.costGBP = order.getCost();
 
     }
 
