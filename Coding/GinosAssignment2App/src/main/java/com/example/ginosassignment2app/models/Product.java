@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonUnwrapped;
 
 import java.util.List;
 
+/**...
+ * This class is used to create product objects
+ */
 public class Product {
     /// HOLDS PRODUCTS INFORMATION
     /// COST

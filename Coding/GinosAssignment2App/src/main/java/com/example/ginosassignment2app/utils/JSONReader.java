@@ -10,6 +10,9 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
+/***...
+ * This class handles all reading of JSON files
+ */
 public class JSONReader implements IFileReader {
     private final ObjectMapper objectMapper;
     private File file;
@@ -32,7 +35,7 @@ public class JSONReader implements IFileReader {
     /// For Callum, Ryan
     ///
     /**...
-     * Method converts the a
+     * Method converts JSON objects into java objects.
      * @param objectType - The type of objects stored within the file
      * @param file - The JSON file to be converted into a List of objects
      * @return - A list of objects created using data stored within the file

@@ -10,9 +10,13 @@ import javafx.scene.text.TextFlow;
 
 import java.util.List;
 
+/**...
+ * This class handles all interactions between the user and system while in TransactionView
+ */
 public class TransactionViewController {
 
     private final ServiceContainer serviceContainer;
+
 
     public  TransactionViewController(ServiceContainer serviceContainer) {
         this.serviceContainer = serviceContainer;

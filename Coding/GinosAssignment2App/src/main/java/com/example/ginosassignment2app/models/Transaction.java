@@ -4,9 +4,13 @@ import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
+/**...
+ * This class handles the construction and of transaction objects
+ * The class implements the comparable interface to allow for use of collection.sort.
+ */
 public class Transaction implements Comparable<Transaction> {
     /// Holds - CustomerID, TransactionTime, Items Purchased, Cost Of Purchase
-
+/// Variables for transaction fields
     private String customerID;
     private Date transactionTime;
     private List<Product> products;
@@ -16,7 +20,7 @@ public class Transaction implements Comparable<Transaction> {
 
     }
 
-    public Transaction(String pCustomerID, Date transactionTime) {
+    public Transaction(String pCustomerID, Date transactionTime, List<Product> pProducts, float pCostGBP) {
         customerID = pCustomerID;
         this.transactionTime = transactionTime;
 

@@ -4,6 +4,10 @@ import com.example.ginosassignment2app.models.IUser;
 
 /// https://www.baeldung.com/java-singleton
 /// ENUM singleton is thread safe - only one instance can be available
+
+/**...
+ * This enum holds the current application user for retrieval by other classes.
+ */
 public enum SessionManager {
     INSTANCE;
 
