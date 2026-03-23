@@ -13,9 +13,9 @@ public class User implements IUser{
 
     }
 
-    public User(String pusername, String ppassword, AccessLevel paccessLevel, float pLoyaltyPoints){
-        this.username = pusername;
-        this.password = ppassword;
+    public User(String pUsername, String pPassword, AccessLevel paccessLevel, float pLoyaltyPoints){
+        this.username = pUsername;
+        this.password = pPassword;
         this.accessLevel = paccessLevel;
         this.loyaltyPoints = pLoyaltyPoints;
     }

@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.SessionManager;
 import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
+import com.example.ginosassignment2app.utils.Encryptor;
 import com.example.ginosassignment2app.utils.IFileReader;
 import com.example.ginosassignment2app.utils.IFileWriter;
 import com.sun.source.tree.TryTree;
@@ -56,12 +57,12 @@ public class AuthenticatorService implements IAuthenticationService {
         return null;
     }
     private boolean validatePassword(IUser customer, String password) throws NullPointerException{
-        if(customer.getPassword().equals(password)){
+        String userPassword = customer.getPassword().trim();
+        if(Encryptor.verifyPassword (password,userPassword)){
             System.out.println("Login successful");
             ///Ensures The logged-in user can be found globally
             SessionManager.INSTANCE.setCurrentUser(customer);
             return true;
-
         }
         else{
             System.out.println("Password does not match");

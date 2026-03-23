@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.example.ginosassignment2app.controllers.AccountCreationController"
-            prefHeight="400.0" prefWidth="600.0">
-
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.AccountCreationController">
+   <children>
+      <Label layoutX="229.0" layoutY="79.0" text="Register">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Label>
+      <Button layoutX="270.0" layoutY="267.0" mnemonicParsing="false" text="Register" onAction="#register"/>
+      <Label layoutX="228.0" layoutY="212.0" text="Confirm Password" />
+      <PasswordField fx:id="passwordCompare" layoutX="226.0" layoutY="229.0" />
+      <PasswordField fx:id="passwordInput" layoutX="324.0" layoutY="167.0" />
+      <TextField fx:id="usernameInput" layoutX="127.0" layoutY="167.0" />
+      <Label layoutX="127.0" layoutY="150.0" text="Username" />
+      <Label layoutX="324.0" layoutY="150.0" text="Password" />
+   </children>
 </AnchorPane>

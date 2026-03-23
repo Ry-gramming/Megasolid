@@ -20,7 +20,7 @@ public enum SessionManager {
         this.currentUser = currentUser;
     }
 
-    public IUser getCurrentUser(){
+    public IUser getCurrentUser() throws NullPointerException{
         return currentUser;
     }
 

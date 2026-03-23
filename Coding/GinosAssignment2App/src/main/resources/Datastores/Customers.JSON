@@ -1,7 +1,6 @@
-[{
-  "username" : "SHIT",
-  "password" : "FUCK",
+[ {
+  "username" : "ryan",
+  "password" : "$2a$10$7TVvMYB49BZbJBMyUbt04eWOOB31Lv5V/wLuWgRwQ2.9RauYWZi3u",
   "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : "100.0"
-}
-]
+  "loyaltyPoints" : 0.0
+} ]
