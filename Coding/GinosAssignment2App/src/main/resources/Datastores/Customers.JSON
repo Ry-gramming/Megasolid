@@ -1,7 +1,21 @@
-[{
+[ {
   "username" : "SHIT",
   "password" : "FUCK",
   "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : "100.0"
-}
-]
+  "loyaltyPoints" : 100.0
+}, {
+  "username" : "korb",
+  "password" : "hello",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+}, {
+  "username" : "notkorb",
+  "password" : "123",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+}, {
+  "username" : "korb1",
+  "password" : "1234",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+} ]

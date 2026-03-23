@@ -1,5 +1,6 @@
 package com.example.ginosassignment2app.utils;
 
+import com.example.ginosassignment2app.models.User;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
@@ -28,8 +29,25 @@ public class JSONWriter implements IFileWriter{
      * @param <T> - The type of objects stored in the list
      * @throws IOException - Throws and exception if file cannot be accessed/updated.
      */
+    @Override
     public <T> void writeValueToJSON(List<T> updatedList, File file) throws IOException{
             mapper.writerWithDefaultPrettyPrinter().writeValue(file, updatedList);
+    }
+
+
+    //writes a list of User objects to the Customer.JSON file
+    @Override
+    public boolean writeToFile(List<User> users, File file)  throws IOException{
+        try{
+            writeValueToJSON(users, file);
+            return true;
+        } catch(IOException e){
+            e.printStackTrace();
+            return false;
         }
+    }
+
+
+
     }
 

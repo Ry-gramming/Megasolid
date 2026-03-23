@@ -20,6 +20,18 @@ public class User implements IUser{
         this.loyaltyPoints = pLoyaltyPoints;
     }
 
+    //overloaded constructor
+    //allows the creation of a user with only a username and password
+    // automatically sets accesslevel to customer and loyalty points to 0
+    // made with the help of https://www.geeksforgeeks.org/java/constructor-overloading-java/
+    public User(String username, String password) {
+        this(username, password, AccessLevel.CUSTOMER, 0f);
+    }
+
+
+
+
+
     @Override
     public String getUsername() {
         return username;
@@ -42,5 +54,22 @@ public class User implements IUser{
         else{
             return 0;
         }
+    }
+
+    //Setters - Korben (will set up javadocs at somepoint)
+
+    //Allows updating of password
+    public void SetPassword(String password){
+        this.password = password;
+    }
+
+    //allows changing users access level
+    public void SetAccessLevel(AccessLevel accessLevel){
+        this.accessLevel = accessLevel;
+    }
+
+    //allows updating loyalty points
+    public void SetLoyaltyPoints(float loyaltyPoints){
+        this.loyaltyPoints = loyaltyPoints;
     }
 }
