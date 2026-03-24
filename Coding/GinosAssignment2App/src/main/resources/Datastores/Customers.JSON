@@ -33,4 +33,24 @@
   "password" : "12345",
   "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 0.0
+}, {
+  "username" : "encyptionTest",
+  "password" : "Encrypted",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+}, {
+  "username" : "ENCTEST2",
+  "password" : "$2a$10$f/nmZ.4bactVeYAXz2Kume5FBkLR9qnl/vhRKdBr3IGcvvrfVqs9.",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+}, {
+  "username" : "help",
+  "password" : "$2a$10$XaWmFGFIqLBo6MkFZTYrf.CT7T/ovfz5Gr.KPGbKoXddnx4ZH5Y66",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+}, {
+  "username" : "123",
+  "password" : "$2a$10$4Gs5WesTPMESIK4FQqnbv.mdM2RcGjmLKMXB50o1tRHLSZNKAg9kO",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
 } ]

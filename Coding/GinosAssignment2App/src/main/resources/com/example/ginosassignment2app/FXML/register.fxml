@@ -22,9 +22,9 @@
    <PasswordField fx:id="passwordConfirmInput" layoutX="216.0" layoutY="289.0" promptText="Confirm Password" />
    <Label layoutX="217.0" layoutY="271.0" text="Confirm Password" />
 
-   <Label fx:id="errorLabel" layoutX="216.0" layoutY="320.0" textFill="red" />
+   <Label fx:id="errorLabel" maxWidth="300" wrapText="true" layoutX="216.0" layoutY="320.0" textFill="red" />
    <Label fx:id="successLabel" layoutX="216.0" layoutY="320.0" textFill="green" />
 
 
-   <Button layoutX="261.0" layoutY="350.0" mnemonicParsing="false" onAction="#register" text="Register" />
+   <Button layoutX="261.0" layoutY="360.0" mnemonicParsing="false" onAction="#register" text="Register" />
 </AnchorPane>

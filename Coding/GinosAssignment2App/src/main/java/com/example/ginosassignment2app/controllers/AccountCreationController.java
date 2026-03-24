@@ -55,17 +55,16 @@ public class AccountCreationController {
             showError("Passwords do not match");
             return;
         }
-        //Creation of a new User object
-        User newUser = new User(username,password);
+
 
         //makes sure the user enters each fields
-        if (!accountCreationService.validate(newUser)){
-            showError("Please fill in all fields");
+        if (!accountCreationService.validate(username, password)){
+            showError(accountCreationService.getLastError());
             return;
         }
 
         //checks if account username doesn't already exist
-         boolean registered = accountCreationService.register(newUser);
+         boolean registered = accountCreationService.register(username,  password);
 
         if(!registered){
             showError("Username already exists");
