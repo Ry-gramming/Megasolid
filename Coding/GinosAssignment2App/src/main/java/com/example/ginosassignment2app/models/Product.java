@@ -29,6 +29,10 @@ public class Product {
         productDescription = pProductDescription;
     }
 
+    @Override
+    public String toString() {
+        return productName;
+    }
 
     public String getProductName() {
         return productName;

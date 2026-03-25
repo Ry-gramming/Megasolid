@@ -40,7 +40,7 @@ public class ServiceContainer {
         accountCreationService = new AccountCreationService(jsonReader, jsonWriter);
         transactionLogService = new TransactionLogService(jsonReader, jsonWriter);
         authenticationService = new AuthenticatorService(jsonReader);
-        menuService = new MenuService();
+        menuService = new MenuService(jsonReader);
         loyaltyService = new LoyaltyService();
     }
 
