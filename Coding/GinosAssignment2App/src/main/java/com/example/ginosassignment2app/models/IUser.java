@@ -8,4 +8,5 @@ public interface IUser {
     String getPassword();
     AccessLevel getAccessLevel();
     float getLoyaltyPoints();
+    void setPassword(String password);
 }

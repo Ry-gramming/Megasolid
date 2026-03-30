@@ -1,5 +1,6 @@
 package com.example.ginosassignment2app.services;
 
+import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 
@@ -18,6 +19,25 @@ public class AccountManagementService implements IAccountManagementService {
         return sessionManager.getCurrentUser().getUsername();
     }
     /// KORBEN AND CALLUM (Account Deletion) (Password Changing)
-    /// Password deletioin confirmation
+    /// Password deletion/Change confirmation
     /// regular expression for password requirement (ask Korben)
+
+    /// Change of password using string
+    public boolean changePassword(String newPassword, String confirmPassword) {
+        /// checking that the fields are both filled
+        if (newPassword == null || confirmPassword == null || newPassword.isEmpty() || confirmPassword.isEmpty()) {
+            System.out.println("Please fill in all fields");
+            return false;
+        }
+        /// Check that the password matches
+        if (!newPassword.equals(confirmPassword)) {
+            System.out.println("Passwords do not match");
+            return false;
+        }
+
+        sessionManager.getCurrentUser().setPassword(newPassword);
+
+        System.out.println("Password changed successfully");
+        return true;
+    }
 }

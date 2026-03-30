@@ -40,6 +40,10 @@ public class User implements IUser{
     public String getPassword() {
         return password;
     }
+    @Override
+    public void setPassword(String password){
+        this.password = password;
+    }
 
     @Override
     public AccessLevel getAccessLevel() {

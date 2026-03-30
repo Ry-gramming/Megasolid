@@ -19,13 +19,7 @@ public class AccountManagementController {
     private final ILoyaltyService loyaltyService;
     private final ISessionManager sessionManager;
 
-    /**
-     * ...
-     * This Constructor sets the accountManagementService and loyaltyService to the objects created within the serviceContainer
-     *
-     * @param -              The service container object
-     * @param sessionManager
-     */
+
     public AccountManagementController(IAccountManagementService pAccountManagementService, ILoyaltyService pLoyaltyService, ISessionManager sessionManager) {
         this.accountManagementService = pAccountManagementService;
         this.loyaltyService = pLoyaltyService;
