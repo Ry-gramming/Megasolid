@@ -23,7 +23,6 @@ public class MenuService implements IMenuService {
     private final IFileReader fileReader;
 
     private List<Product> products;
-    private List<Product> cart = new ArrayList<>();
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Products.JSON");
 
 
@@ -49,30 +48,8 @@ public class MenuService implements IMenuService {
     public List<Product> getAllProducts(){
         return products;
     }
-    //add products to the cart
-    public void addToCart(Product product){
-        if (product!=null){ //product must exist to be added to cart
-            cart.add(product);
-        }
-    }
-    //return all items in cart
-    public List<Product> getCart(){
-        return cart;
-    }
 
-    //calculates the total cost of the cart / CURRENTLY NOT DISPLAYED
-    public float getCartTotal(){
-        float total=0;
-        for(Product product:cart){
-            float productTotal = product.getCostGBP();
-            if(product.getAdditions()!=null){
-                for(Addition add :product.getAdditions()){
-                    productTotal += add.getAdditionCost();
-                }
-            }
-            total += productTotal;
-        }
-        return total;
-    }
+
+
 
 }

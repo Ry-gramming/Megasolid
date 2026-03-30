@@ -30,10 +30,11 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         if (controllerType == AdminHomeController.class) return new AdminHomeController(serviceContainer,serviceContainer.getSessionManager());
         if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer,serviceContainer.getSessionManager());
         if (controllerType == LoginController.class) return new LoginController(serviceContainer.getAuthenticationService(),serviceContainer.getSessionManager());
-        if (controllerType == MenuController.class) return new MenuController(serviceContainer.getMenuService(),serviceContainer.getSessionManager());
+        if (controllerType == MenuController.class) return new MenuController(serviceContainer.getMenuService(),serviceContainer.getSessionManager(), serviceContainer.getCartService());
         if (controllerType == WelcomeController.class) return  new WelcomeController();
         if (controllerType == TransactionViewController.class) return new TransactionViewController(serviceContainer.getTransactionLogService(),serviceContainer.getSessionManager());
         if (controllerType == MenuBarController.class) return new MenuBarController(getServiceContainer().getSessionManager());
+        if (controllerType == CartController.class) return new CartController(serviceContainer.getCartService());
 
         return null;
     }

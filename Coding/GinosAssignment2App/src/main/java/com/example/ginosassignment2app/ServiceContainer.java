@@ -24,6 +24,7 @@ public class ServiceContainer {
     private final IMenuService menuService;
     private final ILoyaltyService loyaltyService;
     private final ISessionManager sessionManager;
+    private final ICartService cartService;
 
 
 
@@ -44,6 +45,7 @@ public class ServiceContainer {
         authenticationService = new AuthenticatorService(jsonReader,sessionManager);
         menuService = new MenuService(jsonReader,sessionManager);
         loyaltyService = new LoyaltyService(sessionManager);
+        cartService = new CartService();
     }
 
 
@@ -99,4 +101,6 @@ public class ServiceContainer {
     public ILoyaltyService getLoyaltyService(){return loyaltyService;}
 
     public ISessionManager getSessionManager(){return sessionManager;}
+
+    public ICartService getCartService() {return cartService;}
 }

@@ -1,8 +1,10 @@
 package com.example.ginosassignment2app.controllers;
 
+import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.models.Addition;
 import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.IMenuService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.fxml.FXML;
@@ -14,11 +16,15 @@ import javafx.scene.layout.VBox;
 public class MenuController {
     ///KORBEN
     IMenuService menuService;
+
+    //cartService accessed here so items can be added to the cart from the menu
+    ICartService cartService;
     private ISessionManager sessionManager;
 
-    public MenuController(IMenuService pMenuService, ISessionManager pSessionManager) {
+    public MenuController(IMenuService pMenuService, ISessionManager pSessionManager, ICartService pCartService) {
         this.menuService = pMenuService;
         this.sessionManager = pSessionManager;
+        this.cartService = pCartService;
     }
 
     @FXML
@@ -46,14 +52,13 @@ public class MenuController {
         productListView.getItems().addAll(menuService.getAllProducts());
 
         //listener added to look for any selection changes into the listView
-        productListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> showProductDetails(newValue));
+        productListView.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, newValue) -> showProductDetails(newValue));
 
 
-        //NEEDS TO BE CHANGED, WILL MAKE CART INTO SEPERATE FILE, JUST WANTED TO TEST BUT CART CURRENTLY DOESNT SHOW IN THE MENU PAGE
         addToCartButton.setOnAction(event -> {
             Product selectedProduct = productListView.getSelectionModel().getSelectedItem();
             if(selectedProduct != null){
-                menuService.addToCart(selectedProduct);
+                cartService.add(selectedProduct);
             }
         });
     }
@@ -79,6 +84,7 @@ public class MenuController {
     }
     @FXML
     private void goToCart(){
+        App.changeScene("/com/example/ginosassignment2app/FXML/cart.fxml");
 
     }
 

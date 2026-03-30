@@ -1,0 +1,64 @@
+package com.example.ginosassignment2app.controllers;
+
+import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.services.interfaces.ICartService;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+
+public class CartController {
+
+    ICartService cartService;
+
+
+    public CartController(ICartService pCarService) {
+        this.cartService = pCarService;
+    }
+
+    @FXML
+    private ListView<Product> cartListView;
+
+    @FXML
+    private Label totalLabel;
+
+    //automatically displays all items in cart on screen when loaded
+    public void initialize() {
+        cartListView.setItems(cartService.getItems());
+
+        updateTotal();
+    }
+    //price will be updated whenever an item is added or removed
+    private void updateTotal(){
+        float total = cartService.getTotal();
+        totalLabel.setText(String.format("£%.2f", total));
+    }
+
+    @FXML
+    //removes selected item from the cart
+    private void removeItem(){
+        Product selectedItem = cartListView.getSelectionModel().getSelectedItem();
+        if(selectedItem != null){
+            cartService.remove(selectedItem);
+            updateTotal();
+        }
+
+    }
+
+    @FXML
+    //removes all items from the cart
+    private void clearCart(){
+        cartService.clear();
+        updateTotal();
+    }
+
+
+    @FXML
+    private void goToCheckout(){
+        App.changeScene("/com/example/ginosassignment2app/FXML/checkout.fxml");
+    }
+    @FXML
+    private void backToMenu(){
+        App.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+    }
+}
