@@ -22,6 +22,7 @@ public class CustomerHomeController  {
     public CustomerHomeController(ServiceContainer serviceContainer, ISessionManager pSessionManager) {
         /// GROUP EFFORT
         this.sessionManager = pSessionManager;
+
     }
     @FXML
     private Label welcomeText;

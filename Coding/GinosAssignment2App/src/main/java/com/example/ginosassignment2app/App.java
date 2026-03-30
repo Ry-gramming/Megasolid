@@ -22,7 +22,7 @@ import java.util.List;
 public class App extends Application {
 
     private static Stage stage;
-    private static ServiceContainer serviceContainer = new ServiceContainer();
+    private static final ServiceContainer serviceContainer = new ServiceContainer();
     @Override
     public void start(Stage stage) throws IOException {
         try{App.stage = stage;

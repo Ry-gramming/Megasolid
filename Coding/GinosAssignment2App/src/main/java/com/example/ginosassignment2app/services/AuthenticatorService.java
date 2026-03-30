@@ -62,6 +62,7 @@ public class AuthenticatorService implements IAuthenticationService {
             System.out.println(customer.getUsername());
             ///Ensures The logged-in user can be found globally
             sessionManager.setCurrentUser(customer);
+            System.out.println(sessionManager);
             return true;
 
         }

@@ -21,6 +21,7 @@ public class MenuBarController{
     private void initialize(){
         if(sessionManager.getCurrentUser() == null){
             toolBar.isDisable();
+
         }
     }
 

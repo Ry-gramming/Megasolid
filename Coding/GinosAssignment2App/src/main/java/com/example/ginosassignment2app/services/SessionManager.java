@@ -15,12 +15,12 @@ public class SessionManager implements ISessionManager {
     public void setCurrentUser(IUser pCurrentUser)
     {
         this.currentUser = pCurrentUser;
-        System.out.println(SessionManager.this);
+
     }
 
     public IUser getCurrentUser()
     {
-        System.out.println(SessionManager.this);
+
         return currentUser;
     }
 

@@ -34,6 +34,7 @@ public class MenuService implements IMenuService {
     //IFileReader interface loads the JSON file
     private void loadProductsFromFile(){
         try{
+
             //uses interface method to convert the JSON into project objects
             products = fileReader.convertCurrentFile(Product.class, file);
         } catch(IOException e){
