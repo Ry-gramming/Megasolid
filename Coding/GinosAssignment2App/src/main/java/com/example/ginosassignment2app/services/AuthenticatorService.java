@@ -26,7 +26,7 @@ public class AuthenticatorService implements IAuthenticationService {
         this.sessionManager = pSessionManager;
     }
 
-    /// CALLUM
+    /// CALLUM - add proper error checking (Try and catches)
 
     @Override
     public boolean login(String username, String password) {

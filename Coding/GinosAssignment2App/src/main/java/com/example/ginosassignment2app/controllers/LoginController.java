@@ -9,6 +9,7 @@ import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
@@ -18,8 +19,13 @@ public class LoginController
     private final IAuthenticationService authenticationService;
     private final ISessionManager sessionManager;
 
+    /**....
+     * write in here what is happening here
+     * @param pAuthenticationService
+     * @param pSessionManager
+     */
     public LoginController(IAuthenticationService pAuthenticationService, ISessionManager pSessionManager) {
-        /// CALLUM
+        /// CALLUM - comments and error checking
         authenticationService = pAuthenticationService;
         sessionManager = pSessionManager;
     }
@@ -31,11 +37,21 @@ public class LoginController
     private PasswordField passwordInput;
 
     @FXML
+    private Label errorLabel;
+
+    @FXML
     private Button loginButton;
 
     @FXML
     private void login(ActionEvent event){
+        String username = usernameInput.getText();
+        String password = passwordInput.getText();
 
+        ///Check that on Login all the fields are filled before continuing
+        if(username.isEmpty() || password.isEmpty()){
+            errorLabel.setText("Please fill in all fields");
+            return;
+        }
         authenticationService.login(usernameInput.getText(), passwordInput.getText());
 
         IUser user = sessionManager.getCurrentUser();

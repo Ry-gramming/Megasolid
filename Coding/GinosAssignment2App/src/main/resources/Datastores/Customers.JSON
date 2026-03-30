@@ -63,4 +63,9 @@
   "password" : "$2a$10$wYWuUYePq.g.Cym4iKHXZOL5U/vi0eD1MN1GyrOMzuhseUNisK8Dy",
   "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 0.0
+}, {
+  "username" : "Callum",
+  "password" : "$2a$10$52MR1JaYkLei3LoHskL4keWuh/wYUgCt6YGrB/tWxayzfhTpQBLgS",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
 } ]

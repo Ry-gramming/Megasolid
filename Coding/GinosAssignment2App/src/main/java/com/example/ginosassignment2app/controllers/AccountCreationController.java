@@ -47,11 +47,18 @@ public class AccountCreationController {
         String password = passwordInput.getText();
         String confirm =  passwordConfirmInput.getText();
 
+        ///Check that on registration the fields are filled before continuing
+        if(username.isEmpty() || password.isEmpty() || confirm.isEmpty()){
+            showError("Please Fill in all Fields");
+            return;
+        }
+
         //checks to see if the confirmPassword and password are the same
         if (!password.equals(confirm)){
             showError("Passwords do not match");
             return;
         }
+
 
 
         //makes sure the user enters each fields
