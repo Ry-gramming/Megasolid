@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.SessionManager;
 import com.example.ginosassignment2app.models.IUser;
+import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import javafx.event.Event;
@@ -24,9 +25,9 @@ public class AccountManagementController {
      * This Constructor sets the accountManagementService and loyaltyService to the objects created within the serviceContainer
      * @param serviceContainer - The service container object
      */
-    public AccountManagementController(ServiceContainer serviceContainer) {
-        this.accountManagementService = serviceContainer.getAccountManagementService();
-        this.loyaltyService = serviceContainer.getLoyaltyService();
+    public AccountManagementController(IAccountManagementService pAccountManagementService, ILoyaltyService pLoyaltyService) {
+        this.accountManagementService = pAccountManagementService;
+        this.loyaltyService = pLoyaltyService;
     }
 
     @FXML

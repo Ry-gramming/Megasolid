@@ -18,9 +18,9 @@ public class LoginController
 {
     private IAuthenticationService authenticationService;
 
-    public LoginController(ServiceContainer serviceContainer) {
+    public LoginController(IAuthenticationService pAuthenticationService) {
         /// CALLUM
-        authenticationService = serviceContainer.getAuthenticationService();
+        authenticationService = pAuthenticationService;
     }
 
     @FXML

@@ -6,6 +6,7 @@ import com.example.ginosassignment2app.SessionManager;
 import com.example.ginosassignment2app.models.AccessLevel;
 import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.User;
+import com.example.ginosassignment2app.services.AccountCreationService;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,8 +17,8 @@ import javafx.scene.control.TextField;
 public class AccountCreationController {
     private final IAccountCreationService accountCreationService;
 
-    public AccountCreationController(ServiceContainer serviceContainer) {
-        this.accountCreationService = serviceContainer.getAccountCreationService();
+    public AccountCreationController(IAccountCreationService accountCreationService) {
+        this.accountCreationService = accountCreationService;
     }
 
     /// CALLUM AND KORBEN

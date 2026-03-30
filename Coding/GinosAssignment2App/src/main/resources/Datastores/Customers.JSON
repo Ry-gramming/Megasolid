@@ -58,4 +58,9 @@
   "password" : "$2a$10$1S8M7NEi12eLOan5Pl6UM.7xr3Sg3tHccNJeME9gkx.qvrp/JzROq",
   "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 0.0
+}, {
+  "username" : "Ryan",
+  "password" : "$2a$10$wYWuUYePq.g.Cym4iKHXZOL5U/vi0eD1MN1GyrOMzuhseUNisK8Dy",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
 } ]

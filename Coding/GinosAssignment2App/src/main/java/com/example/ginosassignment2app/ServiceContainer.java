@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app;
 
 import com.example.ginosassignment2app.services.*;
+import com.example.ginosassignment2app.services.SessionManager;
 import com.example.ginosassignment2app.services.interfaces.*;
 import com.example.ginosassignment2app.utils.IFileReader;
 import com.example.ginosassignment2app.utils.IFileWriter;
@@ -22,6 +23,7 @@ public class ServiceContainer {
     private final ITransactionLogService transactionLogService;
     private final IMenuService menuService;
     private final ILoyaltyService loyaltyService;
+    private final ISessionManager sessionManager;
 
 
 
@@ -32,7 +34,7 @@ public class ServiceContainer {
     //Service Container Constructor
     //Instantiates all services and holds them within variables.
     public ServiceContainer() {
-
+        sessionManager = new SessionManager();
         accountManagementService = new AccountManagementService();
         checkoutService = new CheckoutService();
         IFileWriter jsonWriter = new JSONWriter(objectMapper);

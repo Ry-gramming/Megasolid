@@ -11,6 +11,4 @@ public class Cart {
     /// List to be updated by the Service
     /// Stores the current cost total
     /// Items can be added and removed
-
-
 }

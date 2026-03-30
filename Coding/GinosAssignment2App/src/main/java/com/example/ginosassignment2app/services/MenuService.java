@@ -18,12 +18,9 @@ public class MenuService implements IMenuService {
     /// KORBEN
     ///
     /// ALL CART RELATED CODE WITHIN THIS CLASS WILL BE CHANGED. I WILL MAKE A SEPERATE CART  PAGE TO DISPLAY THE CART AND THEN TO REDIRECT TO CHECKOUT
-    /// CURRENT CART CART DOESNT ACTUALLY DISPLAY ANYWHERE
+    /// CURRENT CART DOESNT ACTUALLY DISPLAY ANYWHERE
 
     private final IFileReader fileReader;
-
-    //Jackson object used to convert the JSON into java objects
-    private final ObjectMapper mapper = new ObjectMapper();
 
     private List<Product> products;
     private List<Product> cart = new ArrayList<>();

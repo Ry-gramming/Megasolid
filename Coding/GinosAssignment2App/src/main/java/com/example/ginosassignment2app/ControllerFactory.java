@@ -24,15 +24,15 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
     @Override
     public Object call(Class<?> controllerType)
     {
-        if (controllerType == AccountCreationController.class) return new AccountCreationController(serviceContainer);
-        if (controllerType == AccountManagementController.class) return new AccountManagementController(serviceContainer);
+        if (controllerType == AccountCreationController.class) return new AccountCreationController(serviceContainer.getAccountCreationService());
+        if (controllerType == AccountManagementController.class) return new AccountManagementController(serviceContainer.getAccountManagementService(), serviceContainer.getLoyaltyService());
         if (controllerType == CheckoutController.class) return new CheckoutController(serviceContainer);
         if (controllerType == AdminHomeController.class) return new AdminHomeController(serviceContainer);
         if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer);
-        if (controllerType == LoginController.class) return new LoginController(serviceContainer);
-        if (controllerType == MenuController.class) return new MenuController(serviceContainer);
+        if (controllerType == LoginController.class) return new LoginController(serviceContainer.getAuthenticationService());
+        if (controllerType == MenuController.class) return new MenuController(serviceContainer.getMenuService());
         if (controllerType == WelcomeController.class) return  new WelcomeController(serviceContainer);
-        if (controllerType == TransactionViewController.class) return new TransactionViewController(serviceContainer);
+        if (controllerType == TransactionViewController.class) return new TransactionViewController(serviceContainer.getTransactionLogService());
 
 
         return null;

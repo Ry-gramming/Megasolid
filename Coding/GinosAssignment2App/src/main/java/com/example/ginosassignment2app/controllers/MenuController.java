@@ -12,11 +12,10 @@ import javafx.scene.layout.VBox;
 
 public class MenuController {
     ///KORBEN
-
     IMenuService menuService;
 
-    public MenuController(ServiceContainer serviceContainer) {
-        this.menuService = serviceContainer.getMenuService();
+    public MenuController(IMenuService pMenuService) {
+        this.menuService = pMenuService;
     }
 
     @FXML
@@ -74,6 +73,10 @@ public class MenuController {
 
             }
         }
+    }
+    @FXML
+    private void goToCart(){
+
     }
 
 }

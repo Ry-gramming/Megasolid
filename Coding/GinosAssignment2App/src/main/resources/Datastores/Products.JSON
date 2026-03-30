@@ -21,6 +21,72 @@
         "description": "Sweet vanilla flavour"
       }
     ]
+  },
+  {
+    "productName": "Cappuccino",
+    "costGBP": 3.50,
+    "productDescription": "A hot coffee with steamed milk foam",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds an extra espresso shot"
+      },
+      {
+        "additionName": "Soy Milk",
+        "additionCost": 0.50,
+        "description": "Dairy-free milk alternative"
+      },
+      {
+        "additionName": "Vanilla Syrup",
+        "additionCost": 0.40,
+        "description": "Sweet vanilla flavour"
+      }
+    ]
+  },
+  {
+    "productName": "Cappuccino",
+    "costGBP": 3.50,
+    "productDescription": "A hot coffee with steamed milk foam",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds an extra espresso shot"
+      },
+      {
+        "additionName": "Soy Milk",
+        "additionCost": 0.50,
+        "description": "Dairy-free milk alternative"
+      },
+      {
+        "additionName": "Vanilla Syrup",
+        "additionCost": 0.40,
+        "description": "Sweet vanilla flavour"
+      }
+    ]
+  },
+  {
+    "productName": "Cappuccino",
+    "costGBP": 3.50,
+    "productDescription": "A hot coffee with steamed milk foam",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds an extra espresso shot"
+      },
+      {
+        "additionName": "Soy Milk",
+        "additionCost": 0.50,
+        "description": "Dairy-free milk alternative"
+      },
+      {
+        "additionName": "Vanilla Syrup",
+        "additionCost": 0.40,
+        "description": "Sweet vanilla flavour"
+      }
+    ]
   }
 ]
 

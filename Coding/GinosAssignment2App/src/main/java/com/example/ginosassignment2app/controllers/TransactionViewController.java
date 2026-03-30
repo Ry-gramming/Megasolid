@@ -15,11 +15,12 @@ import java.util.List;
  */
 public class TransactionViewController {
 
-    private final ServiceContainer serviceContainer;
+    private final ITransactionLogService transactionLogService;
 
 
-    public  TransactionViewController(ServiceContainer serviceContainer) {
-        this.serviceContainer = serviceContainer;
+    public  TransactionViewController(ITransactionLogService pTransactionLogService)
+    {
+        this.transactionLogService = pTransactionLogService;
     }
 
 
@@ -34,7 +35,7 @@ public class TransactionViewController {
     @FXML
     protected void initialize(){
         try {
-            ITransactionLogService transactionLogService = serviceContainer.getTransactionLogService();
+
 
             List<Transaction> transactions = transactionLogService.generateTransactionList();
 
