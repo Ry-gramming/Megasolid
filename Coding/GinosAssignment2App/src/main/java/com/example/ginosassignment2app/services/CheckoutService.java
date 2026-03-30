@@ -7,6 +7,7 @@ public class CheckoutService implements ICheckoutService {
     ///  This class will contain logic for checkouts
     /// Class will be used by the CheckoutController
 
+    private ISessionManager sessionManager;
     /// YEHOR
     public CheckoutService (ISessionManager  sessionManager){
 
