@@ -2,6 +2,8 @@ package com.example.ginosassignment2app;
 
 import com.example.ginosassignment2app.controllers.LoginController;
 import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.services.SessionManager;
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.JSONReader;
 import com.example.ginosassignment2app.utils.JSONWriter;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -20,6 +22,7 @@ import java.util.List;
 public class App extends Application {
 
     private static Stage stage;
+    private static ServiceContainer serviceContainer = new ServiceContainer();
     @Override
     public void start(Stage stage) throws IOException {
         try{App.stage = stage;
@@ -37,7 +40,8 @@ public class App extends Application {
     public static void changeScene(String fxml) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml));
-            fxmlLoader.setControllerFactory(new ControllerFactory());
+
+            fxmlLoader.setControllerFactory(new ControllerFactory(serviceContainer));
             Parent root = fxmlLoader.load();
             stage.setScene(new Scene(root));
             stage.show();

@@ -1,12 +1,9 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
-import com.example.ginosassignment2app.ServiceContainer;
-import com.example.ginosassignment2app.SessionManager;
-import com.example.ginosassignment2app.models.IUser;
-import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.text.Text;
@@ -20,14 +17,18 @@ public class AccountManagementController {
     /// Variables created to store reference to the services from the service container.
     IAccountManagementService accountManagementService;
     private final ILoyaltyService loyaltyService;
-
-    /**...
+    private final ISessionManager sessionManager;
+    /**
+     * ...
      * This Constructor sets the accountManagementService and loyaltyService to the objects created within the serviceContainer
-     * @param serviceContainer - The service container object
+     *
+     * @param -              The service container object
+     * @param sessionManager
      */
-    public AccountManagementController(IAccountManagementService pAccountManagementService, ILoyaltyService pLoyaltyService) {
+    public AccountManagementController(IAccountManagementService pAccountManagementService, ILoyaltyService pLoyaltyService, ISessionManager sessionManager) {
         this.accountManagementService = pAccountManagementService;
         this.loyaltyService = pLoyaltyService;
+        this.sessionManager = sessionManager;
     }
 
     @FXML
@@ -42,12 +43,12 @@ public class AccountManagementController {
      * @param event - JavaFX event
      */
     @FXML
-    private void getLoyaltyPoints(Event event){
-        IUser user = SessionManager.INSTANCE.getCurrentUser();
+    private void displayLoyaltyPoints(Event event){
 
-        String points = loyaltyService.retrieveLoyaltyPoints(user);
 
-        userGreeting.setText("Hello, " + user.getUsername() );
+        String points = loyaltyService.retrieveLoyaltyPoints();
+
+        userGreeting.setText("Hello, " + accountManagementService.getUsername() );
         loyaltyPoints.setText(points + " Loyalty Points");
     }
 
@@ -56,7 +57,7 @@ public class AccountManagementController {
      */
     @FXML
     private void logout(){
-        SessionManager.INSTANCE.logout();
+        sessionManager.logout();
         App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
     }
 }

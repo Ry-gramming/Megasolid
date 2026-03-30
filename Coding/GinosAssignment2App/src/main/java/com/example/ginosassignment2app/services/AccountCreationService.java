@@ -1,13 +1,12 @@
 package com.example.ginosassignment2app.services;
-import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.Encryptor;
 import com.example.ginosassignment2app.utils.IFileReader;
 import com.example.ginosassignment2app.utils.IFileWriter;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.List;
 
 
@@ -34,11 +33,14 @@ public class AccountCreationService implements IAccountCreationService {
         return errorMessage;
     }
 
-    /**...
-     * @param fileReader - Takes a IFileReader object defined in the service container
-     * @param fileWriter - Takes a IFileWriter object defined in the service container
+    /**
+     * ...
+     *
+     * @param fileReader     - Takes a IFileReader object defined in the service container
+     * @param fileWriter     - Takes a IFileWriter object defined in the service container
+     * @param sessionManager
      */
-    public AccountCreationService(IFileReader fileReader, IFileWriter fileWriter) {
+    public AccountCreationService(IFileReader fileReader, IFileWriter fileWriter, ISessionManager sessionManager) {
         this.fileReader = fileReader;
         this.fileWriter = fileWriter;
     }

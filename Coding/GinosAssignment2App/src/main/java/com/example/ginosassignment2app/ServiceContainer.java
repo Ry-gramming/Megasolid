@@ -35,15 +35,15 @@ public class ServiceContainer {
     //Instantiates all services and holds them within variables.
     public ServiceContainer() {
         sessionManager = new SessionManager();
-        accountManagementService = new AccountManagementService();
-        checkoutService = new CheckoutService();
+        accountManagementService = new AccountManagementService(sessionManager);
+        checkoutService = new CheckoutService(sessionManager);
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
-        accountCreationService = new AccountCreationService(jsonReader, jsonWriter);
-        transactionLogService = new TransactionLogService(jsonReader, jsonWriter);
-        authenticationService = new AuthenticatorService(jsonReader);
-        menuService = new MenuService(jsonReader);
-        loyaltyService = new LoyaltyService();
+        accountCreationService = new AccountCreationService(jsonReader, jsonWriter,sessionManager);
+        transactionLogService = new TransactionLogService(jsonReader, jsonWriter,sessionManager);
+        authenticationService = new AuthenticatorService(jsonReader,sessionManager);
+        menuService = new MenuService(jsonReader,sessionManager);
+        loyaltyService = new LoyaltyService(sessionManager);
     }
 
 
@@ -96,9 +96,7 @@ public class ServiceContainer {
         return menuService;
     }
 
-    public ObjectMapper getObjectMapper() {
-        return objectMapper;
-    }
-
     public ILoyaltyService getLoyaltyService(){return loyaltyService;}
+
+    public ISessionManager getSessionManager(){return sessionManager;}
 }

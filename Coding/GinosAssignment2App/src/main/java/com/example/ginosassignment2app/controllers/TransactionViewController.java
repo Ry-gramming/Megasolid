@@ -2,6 +2,7 @@ package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.models.Transaction;
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
@@ -16,11 +17,12 @@ import java.util.List;
 public class TransactionViewController {
 
     private final ITransactionLogService transactionLogService;
+    private final ISessionManager sessionManager;
 
-
-    public  TransactionViewController(ITransactionLogService pTransactionLogService)
+    public  TransactionViewController(ITransactionLogService pTransactionLogService, ISessionManager pSessionManager)
     {
         this.transactionLogService = pTransactionLogService;
+        this.sessionManager = pSessionManager;
     }
 
 

@@ -11,8 +11,8 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
     /**...
      * This constructor instantiates the service container object for use by all controllers.
      */
-    public ControllerFactory() {
-        this.serviceContainer = new ServiceContainer();
+    public ControllerFactory(ServiceContainer pServiceContainer) {
+        this.serviceContainer = pServiceContainer;
     }
 
 
@@ -24,15 +24,15 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
     @Override
     public Object call(Class<?> controllerType)
     {
-        if (controllerType == AccountCreationController.class) return new AccountCreationController(serviceContainer.getAccountCreationService());
-        if (controllerType == AccountManagementController.class) return new AccountManagementController(serviceContainer.getAccountManagementService(), serviceContainer.getLoyaltyService());
-        if (controllerType == CheckoutController.class) return new CheckoutController(serviceContainer);
-        if (controllerType == AdminHomeController.class) return new AdminHomeController(serviceContainer);
-        if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer);
-        if (controllerType == LoginController.class) return new LoginController(serviceContainer.getAuthenticationService());
-        if (controllerType == MenuController.class) return new MenuController(serviceContainer.getMenuService());
-        if (controllerType == WelcomeController.class) return  new WelcomeController(serviceContainer);
-        if (controllerType == TransactionViewController.class) return new TransactionViewController(serviceContainer.getTransactionLogService());
+        if (controllerType == AccountCreationController.class) return new AccountCreationController(serviceContainer.getAccountCreationService(), serviceContainer.getSessionManager());
+        if (controllerType == AccountManagementController.class) return new AccountManagementController(serviceContainer.getAccountManagementService(), serviceContainer.getLoyaltyService(),serviceContainer.getSessionManager());
+        if (controllerType == CheckoutController.class) return new CheckoutController(serviceContainer,serviceContainer.getSessionManager());
+        if (controllerType == AdminHomeController.class) return new AdminHomeController(serviceContainer,serviceContainer.getSessionManager());
+        if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer,serviceContainer.getSessionManager());
+        if (controllerType == LoginController.class) return new LoginController(serviceContainer.getAuthenticationService(),serviceContainer.getSessionManager());
+        if (controllerType == MenuController.class) return new MenuController(serviceContainer.getMenuService(),serviceContainer.getSessionManager());
+        if (controllerType == WelcomeController.class) return  new WelcomeController();
+        if (controllerType == TransactionViewController.class) return new TransactionViewController(serviceContainer.getTransactionLogService(),serviceContainer.getSessionManager());
 
 
         return null;

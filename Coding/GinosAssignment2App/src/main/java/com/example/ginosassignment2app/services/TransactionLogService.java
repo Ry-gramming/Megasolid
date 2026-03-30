@@ -1,15 +1,12 @@
 package com.example.ginosassignment2app.services;
 
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.IFileReader;
 import com.example.ginosassignment2app.utils.IFileWriter;
-import com.example.ginosassignment2app.utils.JSONReader;
-import com.example.ginosassignment2app.utils.JSONWriter;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.*;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -31,12 +28,15 @@ public class TransactionLogService implements ITransactionLogService {
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/TransactionLog.JSON");
 
 
-    /**...
+    /**
+     * ...
      * TransctionLog Service Constructor
-     * @param fileReader - Takes a IFileReader object defined in the service container
-     * @param fileWriter - Takes a IFileWriter object defined in the service container
+     *
+     * @param fileReader     - Takes a IFileReader object defined in the service container
+     * @param fileWriter     - Takes a IFileWriter object defined in the service container
+     * @param sessionManager
      */
-    public TransactionLogService(IFileReader fileReader, IFileWriter fileWriter) {
+    public TransactionLogService(IFileReader fileReader, IFileWriter fileWriter, ISessionManager sessionManager) {
         this.fileReader = fileReader;
         this.fileWriter = fileWriter;
     }

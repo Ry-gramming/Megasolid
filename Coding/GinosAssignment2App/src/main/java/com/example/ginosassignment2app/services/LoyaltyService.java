@@ -1,19 +1,26 @@
 package com.example.ginosassignment2app.services;
 
-import com.example.ginosassignment2app.SessionManager;
 import com.example.ginosassignment2app.models.AccessLevel;
 import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 
 public class LoyaltyService implements ILoyaltyService {
+
+    private ISessionManager sessionManager;
 
     /***...
      * This method returns loyalty points value of the user.
      * @param user - The IUser object to get loyaltyPoints off
      * @return - Returns invalid customer, no user logged in or the Loyaltypoints held by the customer.
      */
-    public String retrieveLoyaltyPoints(IUser user){
+    public LoyaltyService(ISessionManager pSessionManager){
+        this.sessionManager = pSessionManager;
+    }
 
+    public String retrieveLoyaltyPoints(){
+
+        IUser user = sessionManager.getCurrentUser();
         if (user == null){
             return "No User Logged in";
         }

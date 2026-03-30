@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.models.Addition;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.IMenuService;
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -13,9 +14,11 @@ import javafx.scene.layout.VBox;
 public class MenuController {
     ///KORBEN
     IMenuService menuService;
+    private ISessionManager sessionManager;
 
-    public MenuController(IMenuService pMenuService) {
+    public MenuController(IMenuService pMenuService, ISessionManager pSessionManager) {
         this.menuService = pMenuService;
+        this.sessionManager = pSessionManager;
     }
 
     @FXML

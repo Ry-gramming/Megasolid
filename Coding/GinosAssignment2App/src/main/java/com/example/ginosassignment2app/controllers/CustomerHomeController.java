@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.models.Transaction;
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,8 +18,10 @@ import java.util.List;
 
 public class CustomerHomeController  {
 
-    public CustomerHomeController(ServiceContainer serviceContainer) {
+    private ISessionManager sessionManager;
+    public CustomerHomeController(ServiceContainer serviceContainer, ISessionManager pSessionManager) {
         /// GROUP EFFORT
+        this.sessionManager = pSessionManager;
     }
     @FXML
     private Label welcomeText;

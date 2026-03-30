@@ -19,7 +19,7 @@
                      </children></AnchorPane>
             </content>
           </Tab>
-          <Tab onSelectionChanged="#getLoyaltyPoints" text="View Loyalty Points">
+          <Tab onSelectionChanged="#displayLoyaltyPoints" text="View Loyalty Points">
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>

@@ -10,5 +10,4 @@ public enum DrinkSize {
      DrinkSize(float costMultipler){
         this.costMultipler = (float) costMultipler;
     }
-
 }

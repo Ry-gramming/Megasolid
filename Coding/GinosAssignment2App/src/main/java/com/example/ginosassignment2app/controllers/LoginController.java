@@ -2,11 +2,10 @@ package com.example.ginosassignment2app.controllers;
 
 
 import com.example.ginosassignment2app.App;
-import com.example.ginosassignment2app.ServiceContainer;
-import com.example.ginosassignment2app.SessionManager;
 import com.example.ginosassignment2app.models.AccessLevel;
 import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -16,11 +15,13 @@ import javafx.scene.control.TextField;
 public class LoginController
 
 {
-    private IAuthenticationService authenticationService;
+    private final IAuthenticationService authenticationService;
+    private final ISessionManager sessionManager;
 
-    public LoginController(IAuthenticationService pAuthenticationService) {
+    public LoginController(IAuthenticationService pAuthenticationService, ISessionManager pSessionManager) {
         /// CALLUM
         authenticationService = pAuthenticationService;
+        sessionManager = pSessionManager;
     }
 
     @FXML
@@ -37,7 +38,7 @@ public class LoginController
 
         authenticationService.login(usernameInput.getText(), passwordInput.getText());
 
-        IUser user = SessionManager.INSTANCE.getCurrentUser();
+        IUser user = sessionManager.getCurrentUser();
         if (user.getAccessLevel() == AccessLevel.CUSTOMER){
             App.changeScene("FXML/customerHome.fxml");
         }

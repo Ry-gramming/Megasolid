@@ -15,7 +15,7 @@ import java.util.List;
 
 public class WelcomeController {
 
-    public WelcomeController(ServiceContainer serviceContainer) {
+    public WelcomeController() {
 
     }
 

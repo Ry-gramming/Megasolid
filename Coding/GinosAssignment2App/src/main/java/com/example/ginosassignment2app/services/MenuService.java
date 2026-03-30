@@ -3,8 +3,8 @@ package com.example.ginosassignment2app.services;
 import com.example.ginosassignment2app.models.Addition;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.IMenuService;
+import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.IFileReader;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.IOException;
@@ -27,7 +27,7 @@ public class MenuService implements IMenuService {
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Products.JSON");
 
 
-    public MenuService(IFileReader fileReader) {
+    public MenuService(IFileReader fileReader, ISessionManager sessionManager) {
         this.fileReader = fileReader;
         loadProductsFromFile();
     }
