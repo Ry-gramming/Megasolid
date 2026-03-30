@@ -16,7 +16,9 @@ public class AccountManagementService implements IAccountManagementService {
     }
 
     public String getUsername(){
+        System.out.println(sessionManager);
         return sessionManager.getCurrentUser().getUsername();
+
     }
     /// KORBEN AND CALLUM (Account Deletion) (Password Changing)
     /// Password deletion/Change confirmation

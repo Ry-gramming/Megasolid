@@ -4,7 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="607cb5dc-f107-4698-86e3-83e7e736e38f" name="Changes" comment="Checks that username and password fields are not empty before login.&#10;&quot;Please fill in all fields&quot; on register and on login, also added the main parts to the changing of account passwords but not working on the fxml or interface yet" />
+    <list default="true" id="607cb5dc-f107-4698-86e3-83e7e736e38f" name="Changes" comment="Changed Controller Constructors">
+      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CartController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/CartService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/ICartService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ServiceContainer.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ServiceContainer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/MenuController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/MenuController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/MenuService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/MenuService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/IMenuService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/IMenuService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/cart.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/cart.fxml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,8 +24,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
+        <option value="Enum" />
+        <option value="FxmlFile" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -40,12 +53,16 @@
     &quot;assignee&quot;: &quot;Ry-gramming&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Ry-gramming/Megasolid.git",
-    "accountId": "62cb3846-b9d7-4b3e-ab29-4697b30fa002"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Ry-gramming/Megasolid.git&quot;,
+    &quot;accountId&quot;: &quot;dc8784d2-1413-4985-a203-6f1f1c8afe20&quot;
   }
-}]]></component>
+}</component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -57,31 +74,46 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.App.executor": "Run",
-    "Application.Launcher.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/rmcd2/Desktop/University Archive/Github/Megasolid",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.App.executor&quot;: &quot;Run&quot;,
+    &quot;Application.CustomerHomeController.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/rmcd2/Desktop/University Archive/Github/Megasolid/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources\com\example\ginosassignment2app\FXML" />
+      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources" />
       <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources\com\example\ginosassignment2app\XML" />
     </key>
     <key name="ExtractSuperBase.RECENT_KEYS">
+      <recent name="com.example.ginosassignment2app.repos" />
       <recent name="com.example.ginosassignment2app.services" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
@@ -89,31 +121,14 @@
     </key>
   </component>
   <component name="RunManager">
-    <configuration name="App" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.example.ginosassignment2app.App" />
+    <configuration name="App" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="com.example.ginosassignment2app.Launcher" />
       <module name="GinosAssignment2App" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.example.ginosassignment2app.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
+      <option name="VM_PARAMETERS" value="-Dprism.order=sw " />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="Application.App" />
-      </list>
-    </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.26199.169" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -122,6 +137,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1773099249973</updated>
+      <workItem from="1773911470143" duration="620000" />
+      <workItem from="1773912154936" duration="1026000" />
     </task>
     <task id="LOCAL-00001" summary="Edit">
       <option name="closed" value="true" />
@@ -171,40 +188,107 @@
       <option name="project" value="LOCAL" />
       <updated>1773171277642</updated>
     </task>
-    <task id="LOCAL-00007" summary="Added &quot;please fill in all fields&quot; to both login and register">
+    <task id="LOCAL-00007" summary="ADDED ALL EMPTY CLASSES FOR SERIVCES AND CONTROLLERS">
       <option name="closed" value="true" />
-      <created>1774895340468</created>
+      <created>1773347324929</created>
       <option name="number" value="00007" />
       <option name="presentableId" value="LOCAL-00007" />
       <option name="project" value="LOCAL" />
-      <updated>1774895340468</updated>
+      <updated>1773347324929</updated>
     </task>
-    <task id="LOCAL-00008" summary="Added &quot;please fill in all fields&quot; to both login and register">
+    <task id="LOCAL-00008" summary="Updated Comments In Classes">
       <option name="closed" value="true" />
-      <created>1774895366228</created>
+      <created>1773410750568</created>
       <option name="number" value="00008" />
       <option name="presentableId" value="LOCAL-00008" />
       <option name="project" value="LOCAL" />
-      <updated>1774895366228</updated>
+      <updated>1773410750568</updated>
     </task>
-    <task id="LOCAL-00009" summary="Added &quot;please fill in all fields&quot; to both login and register">
+    <task id="LOCAL-00009" summary="Updated Comments In Classes">
       <option name="closed" value="true" />
-      <created>1774895398061</created>
+      <created>1773414607267</created>
       <option name="number" value="00009" />
       <option name="presentableId" value="LOCAL-00009" />
       <option name="project" value="LOCAL" />
-      <updated>1774895398061</updated>
+      <updated>1773414607267</updated>
     </task>
-    <task id="LOCAL-00010" summary="Checks that username and password fields are not empty before login.&#10;&quot;Please fill in all fields&quot; on register and on login, also added the main parts to the changing of account passwords but not working on the fxml or interface yet">
+    <task id="LOCAL-00010" summary="Completed The Base Of Transaction Logger">
       <option name="closed" value="true" />
-      <created>1774908832291</created>
+      <created>1773428586570</created>
       <option name="number" value="00010" />
       <option name="presentableId" value="LOCAL-00010" />
       <option name="project" value="LOCAL" />
-      <updated>1774908832291</updated>
+      <updated>1773428586570</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Added &#10;JSONReader.java&#10;JSONWriter.java&#10;&#10;Use these classes for all JSON file calls they work with any classtype&#10;&#10;They use generics which i put a link too in the comments&#10;Dont worry too much about them ill explain them to brad since they are a year 3 topic">
+      <option name="closed" value="true" />
+      <created>1773493787384</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1773493787384</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Added &#10;Added WelcomePage + LoginPage FXML">
+      <option name="closed" value="true" />
+      <created>1773583149546</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1773583149546</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Added COMMENTS TO JSONReader">
+      <option name="closed" value="true" />
+      <created>1774034601983</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1774034601983</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Added Test Product JSON METHOD">
+      <option name="closed" value="true" />
+      <created>1774131110199</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1774131110199</updated>
+    </task>
+    <task id="LOCAL-00015" summary="register.fxml">
+      <option name="closed" value="true" />
+      <created>1774277162053</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1774277162053</updated>
+    </task>
+    <task id="LOCAL-00016" summary="ACCOUNT CREATION PAGE">
+      <option name="closed" value="true" />
+      <created>1774287691738</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1774287691738</updated>
+    </task>
+    <task id="LOCAL-00017" summary="TEST">
+      <option name="closed" value="true" />
+      <created>1774288072183</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1774288072183</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Changed Controller Constructors">
+      <option name="closed" value="true" />
+      <created>1774872783309</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1774872783309</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
@@ -219,8 +303,38 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Edit" />
-    <MESSAGE value="Added &quot;please fill in all fields&quot; to both login and register" />
-    <MESSAGE value="Checks that username and password fields are not empty before login.&#10;&quot;Please fill in all fields&quot; on register and on login, also added the main parts to the changing of account passwords but not working on the fxml or interface yet" />
-    <option name="LAST_COMMIT_MESSAGE" value="Checks that username and password fields are not empty before login.&#10;&quot;Please fill in all fields&quot; on register and on login, also added the main parts to the changing of account passwords but not working on the fxml or interface yet" />
+    <MESSAGE value="ADDED ALL EMPTY CLASSES FOR SERIVCES AND CONTROLLERS" />
+    <MESSAGE value="Updated Comments In Classes" />
+    <MESSAGE value="Completed The Base Of Transaction Logger" />
+    <MESSAGE value="Added &#10;JSONReader.java&#10;JSONWriter.java&#10;&#10;Use these classes for all JSON file calls they work with any classtype&#10;&#10;They use generics which i put a link too in the comments&#10;Dont worry too much about them ill explain them to brad since they are a year 3 topic" />
+    <MESSAGE value="Added &#10;Added WelcomePage + LoginPage FXML" />
+    <MESSAGE value="Added Example Of Input Retrieval within LoginController" />
+    <MESSAGE value="Added COMMENTS TO JSONReader" />
+    <MESSAGE value="Added Test Product JSON METHOD" />
+    <MESSAGE value="register.fxml" />
+    <MESSAGE value="ACCOUNT CREATION PAGE" />
+    <MESSAGE value="TEST" />
+    <MESSAGE value="Changed Controller Constructors" />
+    <option name="LAST_COMMIT_MESSAGE" value="Changed Controller Constructors" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/JSONReader.java</url>
+          <line>50</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+    <watches-manager>
+      <configuration name="Application">
+        <watch expression="((java.util.ArrayList)((Product)jsonList.get(0)).additions).get(0)" custom="com.example.ginosassignment2app.models.Product,java.util.ArrayList" />
+      </configuration>
+    </watches-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

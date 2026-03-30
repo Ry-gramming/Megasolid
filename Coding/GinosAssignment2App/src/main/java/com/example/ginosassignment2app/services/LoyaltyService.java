@@ -26,6 +26,7 @@ public class LoyaltyService implements ILoyaltyService {
         }
         /// If the logged-in user is a customer return the loyalty points held
         if (user.getAccessLevel() == AccessLevel.CUSTOMER) {
+            System.out.println(sessionManager);
             return String.valueOf(user.getLoyaltyPoints());
         }
         return "User is not a valid customer";

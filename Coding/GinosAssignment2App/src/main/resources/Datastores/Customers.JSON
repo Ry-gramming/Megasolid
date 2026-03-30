@@ -61,7 +61,7 @@
 }, {
   "username" : "Ryan",
   "password" : "$2a$10$wYWuUYePq.g.Cym4iKHXZOL5U/vi0eD1MN1GyrOMzuhseUNisK8Dy",
-  "accessLevel" : "CUSTOMER",
+  "accessLevel" : "ADMIN",
   "loyaltyPoints" : 0.0
 }, {
   "username" : "Callum",
