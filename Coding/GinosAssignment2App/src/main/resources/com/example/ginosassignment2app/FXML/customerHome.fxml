@@ -5,9 +5,9 @@
 <?import javafx.scene.text.*?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.CustomerHomeController">
-    <fx:include source="menuBar.fxml"/>
    <children>
-      <Label layoutX="33.0" layoutY="34.0" prefHeight="39.0" prefWidth="494.0" text="Welcome To Gino's, {user}">
+       <fx:include source="menuBar.fxml" />
+      <Label layoutX="33.0" layoutY="54.0" prefHeight="39.0" prefWidth="494.0" text="Welcome To Gino's, {user}">
          <font>
             <Font name="System Bold" size="31.0" />
          </font>
@@ -21,8 +21,8 @@
          </children>
       </TextFlow>
       <Region layoutX="374.0" layoutY="106.0" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: red;" />
-      <Button layoutX="397.0" layoutY="142.0" mnemonicParsing="false" text="Menu" onAction="#goToMenuView" />
-      <Button layoutX="497.0" layoutY="142.0" mnemonicParsing="false" text="Account" onAction="#goToAccountView" />
+      <Button layoutX="397.0" layoutY="142.0" mnemonicParsing="false" onAction="#goToMenuView" text="Menu" />
+      <Button layoutX="497.0" layoutY="142.0" mnemonicParsing="false" onAction="#goToAccountView" text="Account" />
       <Button layoutX="500.0" layoutY="234.0" mnemonicParsing="false" text="Logout" />
       <Button layoutX="397.0" layoutY="234.0" mnemonicParsing="false" text="Preferences" />
    </children>

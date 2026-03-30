@@ -4,11 +4,10 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<?import com.example.ginosassignment2app.controllers.MenuBarController?>
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.AccountManagementController">
     <children>
-      <fx:include source="menuBar.fxml"/>
-      <TabPane layoutY="38.0" prefHeight="361.0" prefWidth="601.0" tabClosingPolicy="UNAVAILABLE">
+      <fx:include source="menuBar.fxml" />
+      <TabPane layoutY="50.0" prefHeight="349.0" prefWidth="601.0" tabClosingPolicy="UNAVAILABLE">
         <tabs>
           <Tab text="My Account">
             <content>
@@ -31,7 +30,7 @@
                            </children></TextFlow>
                         <TextFlow layoutX="201.0" layoutY="64.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
                            <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Hello {User}" fx:id="userGreeting"/>
+                              <Text fx:id="userGreeting" strokeType="OUTSIDE" strokeWidth="0.0" text="Hello {User}" />
                            </children>
                         </TextFlow>
                         <TextFlow layoutX="201.0" layoutY="104.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">

@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ToolBar prefHeight="40.0" prefWidth="601.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuBarController">
+<ToolBar fx:id="toolBar" prefWidth="601.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuBarController">
       <items>
           <Button mnemonicParsing="false" onAction="#goHome" text="Home" />
           <Button mnemonicParsing="false" onAction="#goMenu" text="Menu" />

@@ -33,7 +33,7 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         if (controllerType == MenuController.class) return new MenuController(serviceContainer.getMenuService(),serviceContainer.getSessionManager());
         if (controllerType == WelcomeController.class) return  new WelcomeController();
         if (controllerType == TransactionViewController.class) return new TransactionViewController(serviceContainer.getTransactionLogService(),serviceContainer.getSessionManager());
-        if (controllerType == MenuBarController.class) return new MenuBarController(getServiceContainer().getAuthenticationService());
+        if (controllerType == MenuBarController.class) return new MenuBarController(getServiceContainer().getSessionManager());
 
         return null;
     }

@@ -3,13 +3,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="450" prefWidth="700" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuController">
-
+<AnchorPane prefHeight="450" prefWidth="436.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuController">
+    <fx:include source="menuBar.fxml" />
     <!-- LEFT: Product List -->
-    <ListView fx:id="productListView" layoutX="10" layoutY="10" prefHeight="430" prefWidth="250" />
+    <ListView fx:id="productListView" layoutX="10" layoutY="57.0" prefHeight="383.0" prefWidth="250" />
 
     <!-- RIGHT: Details Panel -->
-    <VBox layoutX="270" layoutY="10" prefHeight="430" prefWidth="310.0" spacing="10" AnchorPane.bottomAnchor="10" AnchorPane.rightAnchor="120.0" AnchorPane.topAnchor="10">
+    <VBox layoutX="277.0" layoutY="57.0" prefHeight="430" prefWidth="310.0" spacing="10" AnchorPane.bottomAnchor="-37.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="57.0">
 
         <Label fx:id="nameLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Product Name" />
 
@@ -24,6 +24,5 @@
         <Button fx:id="addToCartButton" text="Add to Cart" />
 
     </VBox>
-   <Button layoutX="634.0" layoutY="10.0" mnemonicParsing="false" text="Cart" onAction="#goToCart"/>
 
 </AnchorPane>

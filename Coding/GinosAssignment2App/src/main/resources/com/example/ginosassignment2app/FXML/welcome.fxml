@@ -9,8 +9,10 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
             prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.ginosassignment2app.controllers.WelcomeController">
+
     <Button fx:id="loginBtn" layoutX="238.0" layoutY="189.0" mnemonicParsing="false" prefHeight="54.0" prefWidth="124.0"
             text="Login" onAction="#proceedToLogin"/>
+
     <Label layoutX="208.0" layoutY="92.0" text="Gino's Cafe">
         <font>
           <Font size="37.0"/>
