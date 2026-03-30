@@ -4,25 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="607cb5dc-f107-4698-86e3-83e7e736e38f" name="Changes" comment="ADDED U SINGLETON SESSIONMANAGER, ADDED LOYALTYPOINT VIEWING WITHIN accountManagementView.fxml">
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/Additions.JSON" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/accountCreationView.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/checkoutView.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/menuView.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/SessionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/SessionManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/TransactionViewController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/TransactionViewController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/AccessLevel.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/AccessLevel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/IUser.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/IUser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Product.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Product.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Transaction.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/LoyaltyService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/LoyaltyService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/MenuService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/MenuService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/JSONReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/JSONReader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/Products.JSON" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/Products.JSON" afterDir="false" />
+    <list default="true" id="607cb5dc-f107-4698-86e3-83e7e736e38f" name="Changes" comment="TEST">
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AccountCreationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AccountCreationService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,10 +15,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Enum" />
         <option value="Interface" />
         <option value="Class" />
         <option value="FxmlFile" />
-        <option value="Enum" />
       </list>
     </option>
   </component>
@@ -64,7 +47,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/Ry-gramming/Megasolid.git&quot;,
-    &quot;accountId&quot;: &quot;dc8784d2-1413-4985-a203-6f1f1c8afe20&quot;
+    &quot;accountId&quot;: &quot;64246b33-3706-4c53-9006-71893f8389cf&quot;
   }
 }</component>
   <component name="KubernetesApiPersistence">{}</component>
@@ -72,7 +55,7 @@
   &quot;isMigrated&quot;: true
 }</component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="DEPENDENCY_CHECKER_PROBLEMS_TAB" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
@@ -87,7 +70,6 @@
     &quot;Application.App.executor&quot;: &quot;Run&quot;,
     &quot;Application.CustomerHomeController.executor&quot;: &quot;Run&quot;,
     &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
@@ -107,7 +89,7 @@
     &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
     &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -129,15 +111,12 @@
       <recent name="com.example.ginosassignment2app.services" />
     </key>
   </component>
-  <component name="RunManager">
-    <configuration name="App" type="Application" factoryName="Application" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.example.ginosassignment2app.App" />
-      <module name="GinosAssignment2App" />
-      <option name="VM_PARAMETERS" value="-Dprism.order=sw" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.32098.37" />
+      </set>
+    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -261,23 +240,31 @@
       <option name="project" value="LOCAL" />
       <updated>1774131110199</updated>
     </task>
-    <task id="LOCAL-00015" summary="added try,catch and comments to&#10;JSON READER/WRITER, TransactionViewController TransactionLogService">
+    <task id="LOCAL-00015" summary="register.fxml">
       <option name="closed" value="true" />
-      <created>1774182973485</created>
+      <created>1774277162053</created>
       <option name="number" value="00015" />
       <option name="presentableId" value="LOCAL-00015" />
       <option name="project" value="LOCAL" />
-      <updated>1774182973485</updated>
+      <updated>1774277162053</updated>
     </task>
-    <task id="LOCAL-00016" summary="ADDED U SINGLETON SESSIONMANAGER, ADDED LOYALTYPOINT VIEWING WITHIN accountManagementView.fxml">
+    <task id="LOCAL-00016" summary="ACCOUNT CREATION PAGE">
       <option name="closed" value="true" />
-      <created>1774201851583</created>
+      <created>1774287691738</created>
       <option name="number" value="00016" />
       <option name="presentableId" value="LOCAL-00016" />
       <option name="project" value="LOCAL" />
-      <updated>1774201851583</updated>
+      <updated>1774287691738</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="TEST">
+      <option name="closed" value="true" />
+      <created>1774288072183</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1774288072183</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -304,22 +291,18 @@
     <MESSAGE value="Added Example Of Input Retrieval within LoginController" />
     <MESSAGE value="Added COMMENTS TO JSONReader" />
     <MESSAGE value="Added Test Product JSON METHOD" />
-    <MESSAGE value="added try,catch and comments to&#10;JSON READER/WRITER, TransactionViewController TransactionLogService" />
-    <MESSAGE value="ADDED U SINGLETON SESSIONMANAGER, ADDED LOYALTYPOINT VIEWING WITHIN accountManagementView.fxml" />
-    <option name="LAST_COMMIT_MESSAGE" value="ADDED U SINGLETON SESSIONMANAGER, ADDED LOYALTYPOINT VIEWING WITHIN accountManagementView.fxml" />
+    <MESSAGE value="register.fxml" />
+    <MESSAGE value="ACCOUNT CREATION PAGE" />
+    <MESSAGE value="TEST" />
+    <option name="LAST_COMMIT_MESSAGE" value="TEST" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/JSONReader.java</url>
-          <line>53</line>
+          <line>50</line>
           <option name="timeStamp" value="2" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/App.java</url>
-          <line>39</line>
-          <option name="timeStamp" value="3" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

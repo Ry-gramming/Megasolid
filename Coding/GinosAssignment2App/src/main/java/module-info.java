@@ -11,6 +11,7 @@ module com.example.ginosassignment2app {
     requires com.fasterxml.jackson.core;
     requires jdk.compiler;
     requires java.naming;
+    requires jbcrypt;
 
     opens com.example.ginosassignment2app to javafx.fxml;
     exports com.example.ginosassignment2app;

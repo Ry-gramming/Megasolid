@@ -24,6 +24,7 @@ public class ServiceContainer {
     private final ILoyaltyService loyaltyService;
 
 
+
     //
     private final ObjectMapper objectMapper = new ObjectMapper();
 
@@ -33,13 +34,13 @@ public class ServiceContainer {
     public ServiceContainer() {
 
         accountManagementService = new AccountManagementService();
-        accountCreationService = new AccountCreationService();
         checkoutService = new CheckoutService();
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
+        accountCreationService = new AccountCreationService(jsonReader, jsonWriter);
         transactionLogService = new TransactionLogService(jsonReader, jsonWriter);
         authenticationService = new AuthenticatorService(jsonReader);
-        menuService = new MenuService();
+        menuService = new MenuService(jsonReader);
         loyaltyService = new LoyaltyService();
     }
 

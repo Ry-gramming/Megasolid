@@ -1,10 +1,23 @@
 package com.example.ginosassignment2app.controllers;
 
+import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.ServiceContainer;
+import com.example.ginosassignment2app.SessionManager;
+import com.example.ginosassignment2app.models.AccessLevel;
+import com.example.ginosassignment2app.models.IUser;
+import com.example.ginosassignment2app.models.User;
+import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 
 public class AccountCreationController {
-    public AccountCreationController(ServiceContainer serviceContainer) {
+    private final IAccountCreationService accountCreationService;
 
+    public AccountCreationController(ServiceContainer serviceContainer) {
+        this.accountCreationService = serviceContainer.getAccountCreationService();
     }
 
     /// CALLUM AND KORBEN
@@ -12,6 +25,80 @@ public class AccountCreationController {
 
     //HANDLES UPDATING AND DISPLAYING ACCOUNT CREATION VIEW
     //This class will be used to send the userinput to the IAccountCreationService Later
+
+
+    //START OF KORBEN
+    @FXML
+    private TextField usernameInput;
+    @FXML
+    private PasswordField passwordInput;
+
+    @FXML
+    private PasswordField passwordConfirmInput;
+
+    @FXML
+    private Label errorLabel;
+
+    @FXML
+    private Label successLabel;
+
+    @FXML
+    private void register(ActionEvent event){
+
+        //Reads user input from the GUI
+        String username = usernameInput.getText();
+        String password = passwordInput.getText();
+        String confirm =  passwordConfirmInput.getText();
+
+        //checks to see if the confirmPassword and password are the same
+        if (!password.equals(confirm)){
+            showError("Passwords do not match");
+            return;
+        }
+
+
+        //makes sure the user enters each fields
+        if (!accountCreationService.validate(username, password)){
+            showError(accountCreationService.getLastError());
+            return;
+        }
+
+        //checks if account username doesn't already exist
+         boolean registered = accountCreationService.register(username,  password);
+
+        if(!registered){
+            showError("Username already exists");
+            return;
+        }
+        showSuccess("Account created successfully!");
+        App.changeScene("FXML/customerHome.fxml");
+
+    }
+
+
+
+
+    //following classes allow error and success messages to appear
+
+    private void showSuccess(String message){
+        if (successLabel != null){
+            successLabel.setText(message);
+        }
+        if (errorLabel != null){
+            errorLabel.setText("");
+        }
+    }
+
+    private void showError(String message){
+        if (errorLabel != null){
+            errorLabel.setText(message);
+        }
+        if (successLabel != null){
+            successLabel.setText("");
+        }
+    }
+    //END OF KORBEN
+
 
 
 }

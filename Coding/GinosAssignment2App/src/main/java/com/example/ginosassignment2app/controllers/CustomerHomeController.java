@@ -32,6 +32,10 @@ public class CustomerHomeController  {
     private void goToAccountView(ActionEvent actionEvent){
         App.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
     }
+    @FXML
+    private void goToMenuView(ActionEvent actionEvent){
+        App.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+    }
 
 
 

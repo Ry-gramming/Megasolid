@@ -16,5 +16,5 @@
         </font>
     </Label>
     <Button fx:id="registerBtn" layoutX="238.0" layoutY="268.0" mnemonicParsing="false" prefHeight="54.0"
-            prefWidth="124.0" text="Register"/>
+            prefWidth="124.0" text="Register" onAction="#proceedToRegister"/>
 </AnchorPane>
