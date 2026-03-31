@@ -32,7 +32,7 @@ public class MenuBarController{
 
     @FXML
     private void goMenu(){
-        App.changeScene("com/example/ginosassignment2app/FXML/productMenu.fxml");
+        App.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
     }
 
     @FXML
