@@ -55,7 +55,7 @@ public class CartController {
 
     @FXML
     private void goToCheckout(){
-        App.changeScene("/com/example/ginosassignment2app/FXML/checkout.fxml");
+        App.changeScene("/com/example/ginosassignment2app/FXML/checkoutView.fxml");
     }
     @FXML
     private void backToMenu(){

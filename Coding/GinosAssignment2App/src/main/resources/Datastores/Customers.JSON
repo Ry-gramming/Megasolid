@@ -68,4 +68,9 @@
   "password" : "$2a$10$52MR1JaYkLei3LoHskL4keWuh/wYUgCt6YGrB/tWxayzfhTpQBLgS",
   "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 0.0
+}, {
+  "username" : "Tester1212",
+  "password" : "$2a$10$RJmt9ag8l7aPCTmS.SD0tu3cakniwgwVnOMV7h9yO8g9/oMXQWa5u",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
 } ]
