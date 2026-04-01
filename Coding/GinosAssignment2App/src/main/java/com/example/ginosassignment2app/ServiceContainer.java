@@ -37,7 +37,7 @@ public class ServiceContainer {
     public ServiceContainer() {
         sessionManager = new SessionManager();
         accountManagementService = new AccountManagementService(sessionManager);
-        checkoutService = new CheckoutService(sessionManager);
+        cartService = new CartService();
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
         accountCreationService = new AccountCreationService(jsonReader, jsonWriter,sessionManager);
@@ -45,7 +45,7 @@ public class ServiceContainer {
         authenticationService = new AuthenticatorService(jsonReader,sessionManager);
         menuService = new MenuService(jsonReader,sessionManager);
         loyaltyService = new LoyaltyService(sessionManager);
-        cartService = new CartService();
+        checkoutService = new CheckoutService(sessionManager, cartService, transactionLogService);
     }
 
 

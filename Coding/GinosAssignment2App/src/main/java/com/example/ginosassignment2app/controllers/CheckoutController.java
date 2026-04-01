@@ -1,26 +1,18 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
-import com.example.ginosassignment2app.ServiceContainer;
-import com.example.ginosassignment2app.models.Product;
-import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
-import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+import com.example.ginosassignment2app.services.interfaces.ICheckoutService;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
-import java.util.ArrayList;
-import java.util.Date;
-
 public class CheckoutController {
 
-    private final ISessionManager sessionManager;
+    private final ICheckoutService checkoutService;
     private final ICartService cartService;
-    private final ITransactionLogService transactionLogService;
 
     @FXML
     private VBox mainVBox;
@@ -31,11 +23,9 @@ public class CheckoutController {
     @FXML
     private Label statusLabel;
 
-    public CheckoutController(ServiceContainer serviceContainer, ISessionManager pSessionManager) {
-        // #!# Added dependencies from ServiceContainer to handle cart and transactions
-        this.sessionManager = pSessionManager;
-        this.cartService = serviceContainer.getCartService();
-        this.transactionLogService = serviceContainer.getTransactionLogService();
+    public CheckoutController(ICheckoutService checkoutService, ICartService cartService) {
+        this.checkoutService = checkoutService;
+        this.cartService = cartService;
     }
 
     @FXML
@@ -56,7 +46,9 @@ public class CheckoutController {
     @FXML
     private void confirmCashPayment() {
         // User selects "Confirm Payment Method".
-        if (sessionManager.getCurrentUser() == null) {
+        boolean success = checkoutService.processCashPayment();
+
+        if (!success) {
             // System fails to access Customer Account Datastore
             System.err.println("Error: Could not access customer account.");
             // System displays "My Account Temporarily Unavailable" to the customer.
@@ -73,17 +65,6 @@ public class CheckoutController {
         // system marks the order as a "Pending Cash Payment"
         statusLabel.setText("Pending Cash Payment");
         statusLabel.setStyle("-fx-text-fill: green;");
-
-        // System generates id and update Transaction Log.
-        Transaction t = new Transaction(
-                sessionManager.getCurrentUser().getUsername(),
-                new Date(),
-                new ArrayList<>(cartService.getItems()),
-                cartService.getTotal());
-        transactionLogService.logTransaction(t);
-
-        // Customer order is recorded, and the system prepares to track loyalty points.
-        cartService.clear();
 
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
         delay.setOnFinished(e -> App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml"));
