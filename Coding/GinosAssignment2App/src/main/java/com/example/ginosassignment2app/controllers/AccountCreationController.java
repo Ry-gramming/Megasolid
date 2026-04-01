@@ -18,7 +18,6 @@ public class AccountCreationController {
     }
 
     /// CALLUM AND KORBEN
-//
 
     //HANDLES UPDATING AND DISPLAYING ACCOUNT CREATION VIEW
     //This class will be used to send the userinput to the IAccountCreationService Later
