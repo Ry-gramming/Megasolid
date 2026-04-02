@@ -26,7 +26,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         try{App.stage = stage;
-        stage.setResizable(false);
+        stage.setResizable(true);
         changeScene("FXML/welcome.fxml");
         stage.setTitle("Gino's Cafe");
         }catch (Exception e){
@@ -43,8 +43,25 @@ public class App extends Application {
 
             fxmlLoader.setControllerFactory(new ControllerFactory(serviceContainer));
             Parent root = fxmlLoader.load();
-            stage.setScene(new Scene(root));
+
+            Scene scene = new Scene(root);
+
+            stage.setScene(scene);
+
+
+            root.applyCss();
+            root.layout();
+
+            double sceneWidth = root.prefWidth(-1);
+            double sceneHeight = root.prefHeight(-1);
+            stage.setMinWidth(sceneWidth+ 20);
+            stage.setMinHeight(sceneHeight + 70);
+
+            stage.setHeight(sceneHeight + 70);
+            stage.setWidth(sceneWidth + 20);
             stage.show();
+
+
         }catch (IOException e){
             e.printStackTrace();
         }

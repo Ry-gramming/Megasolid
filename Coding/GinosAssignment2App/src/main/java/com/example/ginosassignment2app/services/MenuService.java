@@ -14,10 +14,10 @@ import java.util.List;
 public class MenuService implements IMenuService {
     ///  This class will contain logic for MenuActions
     /// Class will be used by the MenuController
-
+    ///
     /// KORBEN
     ///
-    /// ALL CART RELATED CODE WITHIN THIS CLASS WILL BE CHANGED. I WILL MAKE A SEPERATE CART  PAGE TO DISPLAY THE CART AND THEN TO REDIRECT TO CHECKOUT
+    /// ALL CART RELATED CODE WITHIN THIS CLASS WILL BE CHANGED. I WILL MAKE A SEPERATE CART PAGE TO DISPLAY THE CART AND THEN TO REDIRECT TO CHECKOUT
     /// CURRENT CART DOESNT ACTUALLY DISPLAY ANYWHERE
 
     private final IFileReader fileReader;
@@ -34,7 +34,6 @@ public class MenuService implements IMenuService {
     //IFileReader interface loads the JSON file
     private void loadProductsFromFile(){
         try{
-
             //uses interface method to convert the JSON into project objects
             products = fileReader.convertCurrentFile(Product.class, file);
         } catch(IOException e){

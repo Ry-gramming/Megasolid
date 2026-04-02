@@ -1,28 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.AccountManagementController">
-    <children>
-      <fx:include source="menuBar.fxml" />
+<BorderPane stylesheets="@styles.css" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.AccountManagementController">
+    <top>
+        <fx:include source="menuBar.fxml" />
+    </top>
+
+    <center>
       <TabPane layoutY="50.0" prefHeight="349.0" prefWidth="601.0" tabClosingPolicy="UNAVAILABLE">
         <tabs>
           <Tab text="My Account">
             <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="601.0">
+              <GridPane alignment="CENTER" vgap="10.0">
                      <children>
-                        <Label fx:id="Username" layoutX="53.0" layoutY="45.0" text="Name" />
-                        <Button layoutX="108.0" layoutY="41.0" mnemonicParsing="false" text="Update Name" />
-                        <Label layoutX="35.0" layoutY="96.0" text="Password" />
-                        <Button layoutX="98.0" layoutY="92.0" mnemonicParsing="false" text="Change Password" />
-                     </children></AnchorPane>
+                        <VBox>
+                           <children>
+                              <Label text="Password" />
+                              <Button mnemonicParsing="false" text="Change Password" />
+                           </children>
+                        </VBox>
+                        <VBox GridPane.rowIndex="1">
+                           <children>
+                              <Label fx:id="Username" text="Name" />
+                              <Button mnemonicParsing="false" text="Update Name" />
+                           </children>
+                        </VBox>
+                     </children>
+                     <columnConstraints>
+                        <ColumnConstraints minWidth="-Infinity" />
+                        <ColumnConstraints />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                     </rowConstraints>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+              </GridPane>
             </content>
           </Tab>
           <Tab onSelectionChanged="#displayLoyaltyPoints" text="View Loyalty Points">
             <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+              <VBox alignment="CENTER">
                      <children>
                         <TextFlow layoutX="201.0" layoutY="175.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
                            <children>
@@ -38,10 +62,11 @@
                               <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Current Loyalty Points" />
                            </children>
                         </TextFlow>
-                     </children></AnchorPane>
+                     </children>
+              </VBox>
             </content>
           </Tab>
         </tabs>
       </TabPane>
-   </children>
-</AnchorPane>
+    </center>
+</BorderPane>
