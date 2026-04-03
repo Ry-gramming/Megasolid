@@ -12,7 +12,7 @@ import javafx.scene.control.TextField;
 import java.io.IOException;
 
 /**
- * This class handles all interactions between the user and the AccountCreationView.
+ * This class handles all interactions between the user and AccountCreationView to services (buisness logic).
  */
 public class AccountCreationController {
     private final IAccountCreationService accountCreationService;

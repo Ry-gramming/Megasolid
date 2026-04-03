@@ -15,6 +15,9 @@ import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
+/**
+ * This class handles all interactions between the user and LoginView to services (buisness logic).
+ */
 public class LoginController
 
 {

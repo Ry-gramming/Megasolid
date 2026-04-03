@@ -9,6 +9,9 @@ import javafx.scene.control.ListView;
 
 import java.io.IOException;
 
+/**
+ * This Class Handles interactions between the user and cartView to services (buisness logic).
+ */
 public class CartController {
 
     ICartService cartService;

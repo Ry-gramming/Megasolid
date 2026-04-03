@@ -11,6 +11,9 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 
+/**
+ * This class handles all interactions between the user and CheckoutView to services (buisness logic).
+ */
 public class CheckoutController {
 
     private final ICheckoutService checkoutService;

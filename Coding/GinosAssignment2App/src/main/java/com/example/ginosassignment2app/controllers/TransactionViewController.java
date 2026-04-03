@@ -12,7 +12,7 @@ import javafx.scene.text.TextFlow;
 import java.util.List;
 
 /**
- * This class handles all interactions between the user and system while in TransactionView
+ * This class handles all interactions between the user and TransactionView to services (buisness logic).
  *
  */
 public class TransactionViewController {

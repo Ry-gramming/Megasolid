@@ -13,6 +13,9 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 
+/**
+ * This class handles all interactions between the user and MenuView to services (buisness logic).
+ */
 public class MenuController {
     ///KORBEN
     IMenuService menuService;

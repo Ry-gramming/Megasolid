@@ -6,6 +6,9 @@ import com.example.ginosassignment2app.services.interfaces.IMenuService;
 import javafx.fxml.FXML;
 import org.controlsfx.control.CheckComboBox;
 
+/**
+ * This class is the controller to manage interaction between the productMenu Items and the user.
+ */
 public class ProductController {
 
     public ProductController(IMenuService menuService){

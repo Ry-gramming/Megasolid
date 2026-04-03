@@ -14,7 +14,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * This class handles all interactions between the user and the WelcomeView
+ * This class handles all interactions between the user and WelcomeView
  * This is the first screen present on application load.
  */
 public class WelcomeController {

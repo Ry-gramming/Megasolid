@@ -10,7 +10,7 @@ import javafx.scene.control.TableRow;
 import java.io.IOException;
 
 /**
- * This class is the controller for the admin home screen.
+ * This class handles all interactions between the user and AdminHomeView to services (buisness logic).
  */
 public class AdminHomeController {
 

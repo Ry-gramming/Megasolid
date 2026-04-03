@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * This class handles all interactions between the user and the CustomerHomeView
+ * This class handles all interactions between the user and CustomerHomeView to services (buisness logic).
  */
 public class CustomerHomeController  {
 
