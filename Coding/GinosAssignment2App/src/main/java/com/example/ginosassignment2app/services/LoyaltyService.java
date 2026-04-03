@@ -5,14 +5,14 @@ import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 
-/***...
+/***
  * This class contains logic for loyalty points retrieval and updating.
  */
 public class LoyaltyService implements ILoyaltyService {
 
     private ISessionManager sessionManager;
 
-    /**...
+    /**
      * This constructor retrieves the sessionManager from the service container and assigns it to the controller variable.
      * @param pSessionManager - The ISessionManager object from the service container
      */
@@ -20,7 +20,7 @@ public class LoyaltyService implements ILoyaltyService {
         this.sessionManager = pSessionManager;
     }
 
-    /***...
+    /***
      * This method retrieves the loyalty points of the currently logged in user.
      * @return - The loyalty points of the currently logged in user
      * @throws IllegalArgumentException - exception thrown if no user is logged in or the user is not a customer

@@ -16,14 +16,14 @@ import java.io.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**...
+/**
  * This class handles all interactions between the user and the CustomerHomeView
  */
 public class CustomerHomeController  {
 
     private ISessionManager sessionManager;
 
-    /**...
+    /**
      * This constructor retrieves the sessionManager from the service container and assigns it to the controller variable.
      * @param pSessionManager - The ISessionManager object from the service container
      */
@@ -32,7 +32,7 @@ public class CustomerHomeController  {
         this.sessionManager = pSessionManager;
     }
 
-    /**...
+    /**
      * This method is executed on scene load.
      * If no user is found in the sessionManager the user is redirected to the welcome screen.
      */
@@ -47,7 +47,7 @@ public class CustomerHomeController  {
         }
     }
 
-    /**...
+    /**
      * This method is executed when the user clicks the account button.
      * The user is redirected to the account management view.
      * @param actionEvent - onClick event
@@ -61,7 +61,7 @@ public class CustomerHomeController  {
         }
     }
 
-    /**...
+    /**
      * This method is executed when the user clicks the menu button.
      * The user is redirected to the product menu.
      * @param actionEvent - onClick event

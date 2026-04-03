@@ -9,7 +9,7 @@ import javafx.scene.control.ToolBar;
 
 import java.io.IOException;
 
-/**...
+/**
  * This class is the controller for the menu bar.
  * The menu bar containers the toolbar present on all screens.
  */
@@ -20,7 +20,7 @@ public class MenuBarController{
     @FXML
     private ToolBar toolBar;
 
-    /**...
+    /**
      * This constructor retrieves the sessionManager from the service container and assigns it to the controller variable.
      * @param pSessionManager - The ISessionManager object from the service container
      */
@@ -28,7 +28,7 @@ public class MenuBarController{
         this.sessionManager = pSessionManager;
     }
 
-    /**...
+    /**
      * This method is executed on scene load.
      * If no user is found in the sessionManager the toolbar is disabled.
      * Ensures the user is logged in before allowing them to access the menu bar.
@@ -40,7 +40,7 @@ public class MenuBarController{
         }
     }
 
-    /**...
+    /**
      * This method is executed when the user clicks the home button.
      * The user is redirected to the customer home screen.
      */
@@ -63,7 +63,7 @@ public class MenuBarController{
 
     }
 
-    /**...
+    /**
      * This method is executed when the user clicks the cart button.
      * The user is redirected to the cart screen.
      */
@@ -76,7 +76,7 @@ public class MenuBarController{
         }
     }
 
-    /**...
+    /**
      * This method is executed when the user clicks the account button.
      * The user is redirected to the account management screen.
      */
@@ -89,7 +89,7 @@ public class MenuBarController{
         }
     }
 
-    /**...
+    /**
      * This method is executed when the user clicks the logout button.
      * Calls the logout method from the sessionManager and redirects the user to the welcome screen.
      */

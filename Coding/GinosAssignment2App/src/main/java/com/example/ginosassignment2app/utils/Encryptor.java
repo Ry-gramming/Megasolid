@@ -3,14 +3,14 @@ import org.mindrot.jbcrypt.BCrypt;
 
 /// https://youtu.be/RqXpQMUkGto
 
-/**...
+/**
  * This class is used to encrypt passwords
  * It uses BCrypt to hash passwords
  * It also verifies passwords
  */
 public class Encryptor {
 
-    /**...
+    /**
      * This method hashes a password using BCrypt
      * Static for global access
      * @param password - The password to be hashed
@@ -20,7 +20,7 @@ public class Encryptor {
         return BCrypt.hashpw(password, BCrypt.gensalt());
     }
 
-    /***...
+    /***
      * This method verifies a password using BCrypt
      * Static for global access
      * @param password - The password to be verified

@@ -11,14 +11,14 @@ import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
-/**...
+/**
  * This class handles all interactions between the user and the AccountCreationView.
  */
 public class AccountCreationController {
     private final IAccountCreationService accountCreationService;
     private final ISessionManager sessionManager;
 
-    /**...
+    /**
      * This constructor retrieves the services from the service container and assigns them to the controller variables.
      * @param accountCreationService - The IAccountCreationService object from the service container
      * @param pSessionManager - The ISessionManager object from the service container
@@ -49,7 +49,7 @@ public class AccountCreationController {
     @FXML
     private Label successLabel;
 
-    /**...
+    /**
      *
      * @param event
      */

@@ -1,6 +1,6 @@
 package com.example.ginosassignment2app.models;
 
-/***...
+/***
  * This enum is used to define the size of a drink
  * The cost multiplier is used to calculate the cost of a drink
  */
@@ -11,7 +11,7 @@ public enum DrinkSize {
 
     private final float costMultipler;
 
-    /**...
+    /**
      * Constructor for the enum
      * @param costMultipler - The cost multiplier for the drink size
      */

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonUnwrapped;
 
 import java.util.List;
 
-/**...
+/**
  * This class is used to create product objects
  */
 public class Product {
@@ -25,7 +25,7 @@ public class Product {
     }
 
 
-    /***...
+    /***
      * Constructor for Product Objects
      * @param pProductName - The Name Of The Product
      * @param pCostGBP - The Cost Of The Product

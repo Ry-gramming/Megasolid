@@ -8,14 +8,14 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-/**...
+/**
  * This class handles the writing of JSON files
  */
 public class JSONWriter implements IFileWriter{
 
     private ObjectMapper mapper;
 
-    /**...
+    /**
      * This constructor sets the object mapper to be used by the class
      * @param objectMapper - The object mapper held in the service container
      */
@@ -25,15 +25,7 @@ public class JSONWriter implements IFileWriter{
 
     /// Object mapper is used by jackson library to serialize the list into JSON format
 
-    /**...
-     * This method overwrites the select log file with new objects
-     * @param updatedList - The List of objects to be written to the file
-     * @param file - The file to be updated/overwritten
-     * @param <T> - The type of objects stored in the list
-     * @throws IOException - Throws and exception if file cannot be accessed/updated.
-     */
-
-    /**...
+    /**
      * This method is used to overwrite a list of objects to a JSON file
      * @param updatedList - The list of objects to be written to the file
      * @param file - The file to be overwritten

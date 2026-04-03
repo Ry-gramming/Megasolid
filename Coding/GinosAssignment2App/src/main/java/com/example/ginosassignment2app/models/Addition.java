@@ -1,6 +1,6 @@
 package com.example.ginosassignment2app.models;
 
-/**...
+/**
  * This class is used to create addition objects
  * these additions are referenced in product objects to add extras to products
  */
@@ -17,7 +17,7 @@ public class Addition {
 
     }
 
-    /***...
+    /***
      * Constructor for Addition Objects
      * @param pAdditionName - The Name Of The Addition
      * @param pAdditionCost - The Cost Of The Addition
@@ -29,7 +29,7 @@ public class Addition {
         description = pDescription;
     }
 
-    /***...
+    /***
      * Getter for Addition Cost
      * @return - The Cost Of The Addition
      */
@@ -37,7 +37,7 @@ public class Addition {
         return additionCost;
     }
 
-    /***...
+    /***
      * Getter for Addition Name
      * @return - The Name Of The Addition
      */
@@ -45,7 +45,7 @@ public class Addition {
         return additionName;
     }
 
-    /***...
+    /***
      * Getter for Addition Description
      * @return - The Description Of The Addition
      */

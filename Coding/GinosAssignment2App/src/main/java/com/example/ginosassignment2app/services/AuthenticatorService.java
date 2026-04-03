@@ -12,7 +12,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-/**...
+/**
  * This class handles the authentication of users
  * It is used by the AuthenticationService
  */
@@ -25,7 +25,7 @@ public class AuthenticatorService implements IAuthenticationService {
     private final IUserController sessionManager;
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
 
-    /**...
+    /**
      * The constructor for the authentication service
      * @param pFileReader - The IFileReader object defined in the service container
      * @param pSessionManager - The ISessionManager object from the service container
@@ -38,7 +38,7 @@ public class AuthenticatorService implements IAuthenticationService {
 
     /// CALLUM - add proper error checking (Try and catches)
 
-    /**...
+    /**
      * This method is used to authenticate a user
      * @param username - The username of the user
      * @param password - The password of the user
@@ -60,7 +60,7 @@ public class AuthenticatorService implements IAuthenticationService {
 
     }
 
-    /**...
+    /**
      * This method is used to find a user in the JSON file
      * @param username - The username of the user
      * @return - Returns the user if found, null otherwise
@@ -78,7 +78,7 @@ public class AuthenticatorService implements IAuthenticationService {
     }
 
 
-    /**...
+    /**
      *  This method is used to validate the password of a user
      *  It uses the Encryptor class to verify the password
      *  If the password is valid, the user set

@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-/**...
+/**
  * This class handles all interactions between the user and the WelcomeView
  * This is the first screen present on application load.
  */
@@ -21,7 +21,7 @@ public class WelcomeController {
 
     public WelcomeController() {}
 
-    /**...
+    /**
      * This method is executed when the user clicks the proceed to login button.
      * The user is redirected to the login screen.
      * @param event - onClick event
@@ -36,7 +36,7 @@ public class WelcomeController {
         }
     }
 
-    /**...
+    /**
      * This method is executed when the user clicks the proceed to register button.
      * The user is redirected to the register screen.
      * @param event

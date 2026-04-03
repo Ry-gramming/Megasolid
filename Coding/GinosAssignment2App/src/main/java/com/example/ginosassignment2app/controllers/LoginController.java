@@ -21,7 +21,7 @@ public class LoginController
     private final IAuthenticationService authenticationService;
     private final ISessionManager sessionManager;
 
-    /**...
+    /**
      * write in here what is happening here
      * @param pAuthenticationService
      * @param pSessionManager

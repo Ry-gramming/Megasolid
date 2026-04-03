@@ -1,6 +1,6 @@
 package com.example.ginosassignment2app.models;
 
-/**...
+/**
  * This class handles the construction and of user objects
  * The class implements the IUser interface to allow for use of the methods defined in the interface.
  * The class implements the Recordable interface marking it as a class that can be written to a JSON file.
@@ -18,7 +18,7 @@ public class User implements IUser, Recordable {
 
     }
 
-    /**...
+    /**
      * Constructor for User Objects
      * @param pusername - The username of the user
      * @param ppassword - The password of the user
@@ -37,7 +37,7 @@ public class User implements IUser, Recordable {
     // automatically sets accesslevel to customer and loyalty points to 0
     // made with the help of https://www.geeksforgeeks.org/java/constructor-overloading-java/
 
-    /**...
+    /**
      * Overloaded User Constructor used for registration
      * Chains the primary constructor to set the access level to customer and loyalty points to 0
      * @param username - The username of the user

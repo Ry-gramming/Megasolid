@@ -19,8 +19,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-/***...
- * This class is the main class of the application.
+/***
+ *  This class is the main class of the application.
  */
 public class App extends Application {
 
@@ -29,7 +29,7 @@ public class App extends Application {
     /// SERVICE CONTAINER USED IN APPLICATION
     private static final ServiceContainer serviceContainer = new ServiceContainer();
 
-    /**...
+    /**
      * This method is called by the JavaFX runtime to start the application.
      * @param stage the primary stage for this application, onto which
      * the application scene can be set.
@@ -51,7 +51,7 @@ public class App extends Application {
 /// https://stackoverflow.com/questions/37200845/how-to-switch-scenes-in-javafx
 /// Adapted from this
 
-    /**...
+    /**
      * This method is used to change the scene of the application.
      * @param fxml - The fxml file to be loaded into the scene
      * @throws IOException - Throws an exception if the fxml file cannot be accessed.

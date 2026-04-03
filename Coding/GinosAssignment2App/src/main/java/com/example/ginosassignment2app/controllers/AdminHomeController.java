@@ -9,7 +9,7 @@ import javafx.scene.control.TableRow;
 
 import java.io.IOException;
 
-/**...
+/**
  * This class is the controller for the admin home screen.
  */
 public class AdminHomeController {
@@ -21,7 +21,7 @@ public class AdminHomeController {
         this.sessionManager = pSessionManager;
     }
 
-    /**...
+    /**
      * This method is executed on scene load.
      * If no user is found in the sessionManager the user is redirected to the welcome screen.
      */
@@ -36,7 +36,7 @@ public class AdminHomeController {
         }
     }
 
-    /**...
+    /**
      * This method is executed when the user clicks the view transaction log button.
      * The user is redirected to the transaction log viewer.
      */

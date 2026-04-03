@@ -11,7 +11,7 @@ import javafx.scene.text.Text;
 
 import java.io.IOException;
 
-/**...
+/**
  * This Class Handles interactions between the user and the AccountManagementView.
  */
 public class AccountManagementController {
@@ -23,7 +23,7 @@ public class AccountManagementController {
     private final ILoyaltyService loyaltyService;
     private final ISessionManager sessionManager;
 
-    /**...
+    /**
      * This constructor retrieves the services from the service container and assigns them to the controller variables.
      * @param pAccountManagementService - The IAccountManagementService object from the service container
      * @param pLoyaltyService - The ILoyaltyService object from the service container
@@ -43,7 +43,7 @@ public class AccountManagementController {
     private Text loyaltyPointsTitle;
 
 
-    /**...
+    /**
      * This method retrieves the loyalty points of the current user from the loyalty service.
      * If the user is not logged in or the user is not a customer, an error message is displayed.
      * @param event - JavaFX Event
@@ -69,7 +69,7 @@ public class AccountManagementController {
     }
 
     /**
-     * ...
+     *
      * This method runs the logout method within the SessionManager and sets the view back to the welcome menu.
      */
     @FXML

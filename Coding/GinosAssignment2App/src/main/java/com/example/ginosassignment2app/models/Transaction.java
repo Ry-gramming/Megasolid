@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
-/**...
+/**
  * This class handles the construction and of transaction objects
  * The class implements the comparable interface to allow for use of collection.sort.
  */
@@ -20,7 +20,7 @@ public class Transaction implements Comparable<Transaction>, Recordable {
 
     }
 
-    /**...
+    /**
      * Constructor for Transaction Objects
      * @param pCustomerID - The ID of the customer who made the transaction
      * @param transactionTime - The time the transaction was made
@@ -36,7 +36,7 @@ public class Transaction implements Comparable<Transaction>, Recordable {
     }
 
 
-    /**...
+    /**
      * The getter for the customerID
      * @return - The customerID
      */
@@ -44,7 +44,7 @@ public class Transaction implements Comparable<Transaction>, Recordable {
         return customerID;
     }
 
-    /**...
+    /**
      * The getter for the transactionTime
      * @return - The transactionTime
      */
@@ -52,7 +52,7 @@ public class Transaction implements Comparable<Transaction>, Recordable {
         return transactionTime;
     }
 
-    /**...
+    /**
      * The getter for the products
      * @return - The products
      */
@@ -61,7 +61,7 @@ public class Transaction implements Comparable<Transaction>, Recordable {
         return products;
     }
 
-    /**...
+    /**
      * The getter for the costGBP
      * @return - The costGBP
      */
@@ -71,7 +71,7 @@ public class Transaction implements Comparable<Transaction>, Recordable {
     }
 
 
-    /**...
+    /**
      * This method is used to sort the transaction list by date
      * The method compares the date of this object with the date of object o (The another object in the collection)
      * The method returns a negative or positive integer or zero, indicating if object o should go before or after this object

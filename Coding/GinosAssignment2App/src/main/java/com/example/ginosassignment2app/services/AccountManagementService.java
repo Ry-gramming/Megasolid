@@ -11,7 +11,7 @@ public class AccountManagementService implements IAccountManagementService {
 
     private ISessionManager sessionManager;
 
-    /**...
+    /**
      * The constructor for the account management service
      * @param pSessionManager - The session manager object from the service container
      */
@@ -20,7 +20,7 @@ public class AccountManagementService implements IAccountManagementService {
         this.sessionManager = pSessionManager;
     }
 
-    /**...
+    /**
      * Getter for the currently logged in user's username
      * @return - Returns the username of the currently logged in user
      */
