@@ -41,7 +41,7 @@ public class JSONReader implements IFileReader {
      * @return - A list of objects created using data stored within the file
      * @param <T> - A class chosen by the method caller to indicate which type of JAVA object the store JSON objects should be created into.
      */
-    public  <T> List<T> convertCurrentFile(Class<T> objectType, File file) throws IOException {
+    public <T> List<T> convertCurrentFile(Class<T> objectType, File file) throws IOException {
 
         List<T> jsonList;
 

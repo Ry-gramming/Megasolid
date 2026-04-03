@@ -1,5 +1,7 @@
 package com.example.ginosassignment2app.models;
 
+import javafx.fxml.FXML;
+
 /**
  * This class is used to create addition objects
  * these additions are referenced in product objects to add extras to products
@@ -51,5 +53,14 @@ public class Addition {
      */
     public String getDescription() {
             return description;
+    }
+
+    /**
+     * Overrides the toString method to return the addition name rather than the object instance
+     * @return - The addition name
+     */
+    @Override
+    public String toString() {
+        return additionName;
     }
 }

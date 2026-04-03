@@ -1,5 +1,9 @@
 package com.example.ginosassignment2app.models;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
@@ -11,9 +15,15 @@ import java.util.List;
 public class Transaction implements Comparable<Transaction>, Recordable {
     /// Holds - CustomerID, TransactionTime, Items Purchased, Cost Of Purchase
 /// Variables for transaction fields
+
+    @JsonProperty ("customerID")
     private String customerID;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+    @JsonProperty ("transactionTime")
     private Date transactionTime;
-    private List<Product> products;
+    @JsonProperty ("products")
+    private List<CartItem> products;
+    @JsonProperty ("costGBP")
     private float costGBP;
 
     public Transaction(){
@@ -27,12 +37,11 @@ public class Transaction implements Comparable<Transaction>, Recordable {
      * @param pProducts - The products purchased including additions
      * @param pCostGBP - The cost of the transaction
      */
-    public Transaction(String pCustomerID, Date transactionTime, List<Product> pProducts, float pCostGBP) {
+    public Transaction(String pCustomerID, Date transactionTime, List<CartItem> pProducts, float pCostGBP) {
         customerID = pCustomerID;
         this.transactionTime = transactionTime;
         this.products = pProducts;
         this.costGBP = pCostGBP;
-
     }
 
 
@@ -56,7 +65,7 @@ public class Transaction implements Comparable<Transaction>, Recordable {
      * The getter for the products
      * @return - The products
      */
-    public List<Product> getProducts()
+    public List<CartItem> getProducts()
     {
         return products;
     }

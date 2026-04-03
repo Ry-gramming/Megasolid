@@ -45,7 +45,8 @@ public class MenuService implements IMenuService {
     }
     //return all products from the JSON file into the product list
     @Override
-    public List<Product> getAllProducts(){
+    public List<Product> getAllProducts()
+    {
         return products;
     }
 

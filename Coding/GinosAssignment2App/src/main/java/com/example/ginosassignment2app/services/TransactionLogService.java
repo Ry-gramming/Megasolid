@@ -66,14 +66,15 @@ public class TransactionLogService implements ITransactionLogService {
 
         try {
             List<Transaction> transactions;
-
-
             transactions = fileReader.convertCurrentFile(Transaction.class, file);
 
             ///Sorts the transaction list using the compareTo function within the transaction class
             Collections.sort(transactions);
+
             return transactions;
         }catch (IOException e){
+
+
             return null;
         }
     }

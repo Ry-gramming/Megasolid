@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.ServiceContainer;
+import com.example.ginosassignment2app.models.CartItem;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
@@ -50,11 +51,18 @@ public class TransactionViewController {
             for (Transaction transaction : transactions) {
                 TextFlow flow = new TextFlow();
 
-                Text date = new Text(transaction.getTransactionTime().toString() + " ");
+                Text date = new Text(transaction.getTransactionTime().toString() +"\n");
 
-                Text customer = new Text("Customer: " + transaction.getCustomerID() + " ");
+                Text customer = new Text("Customer: " + transaction.getCustomerID() + "\n ");
 
-                flow.getChildren().addAll(date, customer);
+                Text cost = new Text("Cost: " + transaction.getCostGBP() +"\n");
+
+                Text products = new Text("Products: \n ");
+                for(CartItem item : transaction.getProducts()){
+                    products.setText(products.getText() + item + "\n");
+                }
+
+                flow.getChildren().addAll(date, customer, cost, products);
 
                 transactionList.getChildren().add(flow);
             }

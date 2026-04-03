@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.models.CartItem;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import javafx.fxml.FXML;
@@ -8,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
 import java.io.IOException;
+import java.util.List;
 
 /**
  * This Class Handles interactions between the user and cartView to services (buisness logic).
@@ -22,13 +24,15 @@ public class CartController {
     }
 
     @FXML
-    private ListView<Product> cartListView;
+    private ListView<CartItem> cartListView;
 
     @FXML
     private Label totalLabel;
 
     //automatically displays all items in cart on screen when loaded
     public void initialize() {
+        List<CartItem> cartItems = cartService.getItems();
+
         cartListView.setItems(cartService.getItems());
 
         updateTotal();
@@ -36,13 +40,14 @@ public class CartController {
     //price will be updated whenever an item is added or removed
     private void updateTotal(){
         float total = cartService.getTotal();
+
         totalLabel.setText(String.format("£%.2f", total));
     }
 
     @FXML
     //removes selected item from the cart
     private void removeItem(){
-        Product selectedItem = cartListView.getSelectionModel().getSelectedItem();
+        CartItem selectedItem = cartListView.getSelectionModel().getSelectedItem();
         if(selectedItem != null){
             cartService.remove(selectedItem);
             updateTotal();

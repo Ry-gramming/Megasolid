@@ -1,7 +1,5 @@
 package com.example.ginosassignment2app.models;
 
-import com.fasterxml.jackson.annotation.JsonUnwrapped;
-
 import java.util.List;
 
 /**
@@ -21,10 +19,6 @@ public class Product {
 
     private String productDescription;
 
-    public Product(){
-    }
-
-
     /***
      * Constructor for Product Objects
      * @param pProductName - The Name Of The Product
@@ -39,6 +33,9 @@ public class Product {
         productDescription = pProductDescription;
     }
 
+    public Product(){
+
+    }
 
     public String toString() {
         return productName;

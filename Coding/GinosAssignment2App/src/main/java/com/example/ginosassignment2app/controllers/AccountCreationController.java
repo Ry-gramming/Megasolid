@@ -16,16 +16,13 @@ import java.io.IOException;
  */
 public class AccountCreationController {
     private final IAccountCreationService accountCreationService;
-    private final ISessionManager sessionManager;
 
     /**
      * This constructor retrieves the services from the service container and assigns them to the controller variables.
      * @param accountCreationService - The IAccountCreationService object from the service container
-     * @param pSessionManager - The ISessionManager object from the service container
      */
-    public AccountCreationController(IAccountCreationService accountCreationService, ISessionManager pSessionManager) {
+    public AccountCreationController(IAccountCreationService accountCreationService) {
         this.accountCreationService = accountCreationService;
-        this.sessionManager = pSessionManager;
     }
 
     /// CALLUM AND KORBEN

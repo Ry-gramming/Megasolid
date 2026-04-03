@@ -12,7 +12,7 @@ import javafx.scene.text.Text;
 import java.io.IOException;
 
 /**
- * This Class Handles interactions between the user and AccountManagementView to services (buisness logic).
+ * This Class Handles interactions between the user and AccountManagementView to services (business logic).
  */
 public class AccountManagementController {
 
