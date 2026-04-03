@@ -25,6 +25,13 @@ public class Product {
     }
 
 
+    /***...
+     * Constructor for Product Objects
+     * @param pProductName - The Name Of The Product
+     * @param pCostGBP - The Cost Of The Product
+     * @param pAdditions - The Additions Of The Product
+     * @param pProductDescription - The Description Of The Product
+     */
     public Product(String pProductName, float pCostGBP, List<Addition> pAdditions, String pProductDescription) {
         productName = pProductName;
         costGBP = pCostGBP;
@@ -32,7 +39,7 @@ public class Product {
         productDescription = pProductDescription;
     }
 
-    @Override
+
     public String toString() {
         return productName;
     }

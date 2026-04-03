@@ -9,6 +9,10 @@ import com.example.ginosassignment2app.services.interfaces.ITransactionLogServic
 import java.util.ArrayList;
 import java.util.Date;
 
+/***...
+ * This class is used to process checkouts.
+ *
+ */
 public class CheckoutService implements ICheckoutService {
     ///  This class will contain logic for checkouts
     /// Class will be used by the CheckoutController

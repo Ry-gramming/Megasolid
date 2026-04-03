@@ -23,7 +23,7 @@ public class ServiceContainer {
     private final ITransactionLogService transactionLogService;
     private final IMenuService menuService;
     private final ILoyaltyService loyaltyService;
-    private final ISessionManager sessionManager;
+    private final SessionManager sessionManager;
     private final ICartService cartService;
 
 

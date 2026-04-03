@@ -1,0 +1,41 @@
+[ {
+  "customerID" : "Ryan",
+  "transactionTime" : 1775128285674,
+  "products" : [ ],
+  "costGBP" : 0.0
+}, {
+  "customerID" : "Ryan",
+  "transactionTime" : 1775128268684,
+  "products" : [ ],
+  "costGBP" : 0.0
+}, {
+  "customerID" : "Ryan",
+  "transactionTime" : 1774996788995,
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "Ryan",
+  "transactionTime" : 1774996787254,
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "123451",
+  "transactionTime" : 1773492782112,
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "123451",
+  "transactionTime" : 1773425599430,
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "123451",
+  "transactionTime" : 1773425596724,
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "Ryan",
+  "transactionTime" : 1775216047266,
+  "products" : [ ],
+  "costGBP" : 0.0
+} ]

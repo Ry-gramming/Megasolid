@@ -59,7 +59,7 @@
                         </TextFlow>
                         <TextFlow layoutX="201.0" layoutY="104.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
                            <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Current Loyalty Points" />
+                              <Text fx:id="loyaltyPointsTitle" strokeType="OUTSIDE" strokeWidth="0.0" text="Current Loyalty Points" />
                            </children>
                         </TextFlow>
                      </children>

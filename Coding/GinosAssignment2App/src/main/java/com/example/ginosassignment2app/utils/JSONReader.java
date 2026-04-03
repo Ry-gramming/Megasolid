@@ -32,8 +32,8 @@ public class JSONReader implements IFileReader {
     /// Java erases types at run time therefore to get the type of the object recieved Class<T>
     ///
     /// https://www.geeksforgeeks.org/java/generics-in-java/
-    /// For Callum, Ryan
     ///
+
     /**...
      * Method converts JSON objects into java objects.
      * @param objectType - The type of objects stored within the file

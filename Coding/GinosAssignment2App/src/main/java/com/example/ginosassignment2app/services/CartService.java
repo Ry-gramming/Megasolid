@@ -20,7 +20,8 @@ public class CartService implements ICartService {
         }
     }
     //removes item from cart
-    public void remove(Product product){
+    public void remove(Product product)
+    {
         cart.remove(product);
     }
     //returns all items currently in the cart

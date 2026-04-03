@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
+import java.io.IOException;
+
 public class CartController {
 
     ICartService cartService;
@@ -54,11 +56,20 @@ public class CartController {
 
 
     @FXML
-    private void goToCheckout(){
-        App.changeScene("/com/example/ginosassignment2app/FXML/checkoutView.fxml");
+    private void goToCheckout()
+    {
+        try {
+            App.changeScene("/com/example/ginosassignment2app/FXML/checkoutView.fxml");
+        }catch (IOException e){
+
+        }
     }
     @FXML
     private void backToMenu(){
-        App.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+        try {
+            App.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
 }

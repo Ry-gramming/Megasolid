@@ -27,6 +27,8 @@
          <PasswordField fx:id="passwordInput" promptText="Password" />
          <Label text="Confirm Password" />
          <PasswordField fx:id="passwordConfirmInput" promptText="Confirm Password" />
+          <Label fx:id="errorLabel"> </Label>
+          <Label fx:id="successLabel"> </Label>
       </children>
    </VBox>
 

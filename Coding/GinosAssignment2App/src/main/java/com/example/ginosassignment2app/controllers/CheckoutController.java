@@ -9,6 +9,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
+import java.io.IOException;
+
 public class CheckoutController {
 
     private final ICheckoutService checkoutService;
@@ -57,7 +59,15 @@ public class CheckoutController {
 
             // System returns back to home screen
             PauseTransition returnDelay = new PauseTransition(Duration.seconds(2));
-            returnDelay.setOnFinished(e -> App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml"));
+
+            returnDelay.setOnFinished(e -> {
+                try {
+                    App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+                } catch (IOException ex)
+                {
+                    ex.printStackTrace();
+                }
+            });
             returnDelay.play();
             return;
         }
@@ -67,7 +77,13 @@ public class CheckoutController {
         statusLabel.setStyle("-fx-text-fill: green;");
 
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
-        delay.setOnFinished(e -> App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml"));
+        delay.setOnFinished(e -> {
+            try {
+                App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+        });
         delay.play();
     }
 
@@ -80,6 +96,10 @@ public class CheckoutController {
 
     @FXML
     private void handleBack() {
-        App.changeScene("/com/example/ginosassignment2app/FXML/cart.fxml");
+        try {
+            App.changeScene("/com/example/ginosassignment2app/FXML/cart.fxml");
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
 }

@@ -9,9 +9,20 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
+import java.io.IOException;
+
+/**...
+ * This class handles all interactions between the user and the AccountCreationView.
+ */
 public class AccountCreationController {
     private final IAccountCreationService accountCreationService;
     private final ISessionManager sessionManager;
+
+    /**...
+     * This constructor retrieves the services from the service container and assigns them to the controller variables.
+     * @param accountCreationService - The IAccountCreationService object from the service container
+     * @param pSessionManager - The ISessionManager object from the service container
+     */
     public AccountCreationController(IAccountCreationService accountCreationService, ISessionManager pSessionManager) {
         this.accountCreationService = accountCreationService;
         this.sessionManager = pSessionManager;
@@ -38,6 +49,10 @@ public class AccountCreationController {
     @FXML
     private Label successLabel;
 
+    /**...
+     *
+     * @param event
+     */
     @FXML
     private void register(ActionEvent event){
 
@@ -74,7 +89,12 @@ public class AccountCreationController {
             return;
         }
         showSuccess("Account created successfully!");
-        App.changeScene("FXML/customerHome.fxml");
+        try {
+            App.changeScene("FXML/customerHome.fxml");
+        }catch (IOException e)
+        {
+            /// Add Error code here
+        }
 
     }
 

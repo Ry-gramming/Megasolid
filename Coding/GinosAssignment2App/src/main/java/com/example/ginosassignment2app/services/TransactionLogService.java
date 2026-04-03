@@ -25,7 +25,7 @@ public class TransactionLogService implements ITransactionLogService {
     private final IFileReader fileReader;
 
     /// SET The file to be used for logging (This could be changed if another file was used)
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/TransactionLog.JSON");
+    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Transactions.JSON");
 
 
     /**
@@ -68,7 +68,7 @@ public class TransactionLogService implements ITransactionLogService {
         try {
             List<Transaction> transactions;
 
-            /// Converts the
+
             transactions = fileReader.convertCurrentFile(Transaction.class, file);
 
             ///Sorts the transaction list using the compareTo function within the transaction class
@@ -78,7 +78,4 @@ public class TransactionLogService implements ITransactionLogService {
             return null;
         }
     }
-
-
-
 }

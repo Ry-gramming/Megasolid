@@ -13,13 +13,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
+import java.io.IOException;
+
 public class LoginController
 
 {
     private final IAuthenticationService authenticationService;
     private final ISessionManager sessionManager;
 
-    /**....
+    /**...
      * write in here what is happening here
      * @param pAuthenticationService
      * @param pSessionManager
@@ -56,10 +58,18 @@ public class LoginController
 
         IUser user = sessionManager.getCurrentUser();
         if (user.getAccessLevel() == AccessLevel.CUSTOMER){
-            App.changeScene("FXML/customerHome.fxml");
+            try {
+                App.changeScene("FXML/customerHome.fxml");
+            }catch (Exception e){
+                e.printStackTrace();
+            }
         }
         if (user.getAccessLevel() == AccessLevel.ADMIN){
-            App.changeScene("FXML/adminHome.fxml");
+            try {
+                App.changeScene("FXML/adminHome.fxml");
+            }catch (IOException e){
+                e.printStackTrace();
+            }
         }
     }
 }

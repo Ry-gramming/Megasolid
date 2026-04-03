@@ -13,12 +13,18 @@ import java.util.List;
 
 /**...
  * This class handles all interactions between the user and system while in TransactionView
+ *
  */
 public class TransactionViewController {
 
     private final ITransactionLogService transactionLogService;
     private final ISessionManager sessionManager;
 
+    /**...
+     * This constructor retrieves the services from the service container and assigns them to the controller variables.
+     * @param pTransactionLogService - The ITransactionLogService object from the service container
+     * @param pSessionManager - The ISessionManager object from the service container
+     */
     public  TransactionViewController(ITransactionLogService pTransactionLogService, ISessionManager pSessionManager)
     {
         this.transactionLogService = pTransactionLogService;
