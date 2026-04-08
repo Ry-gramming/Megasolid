@@ -10,7 +10,7 @@ import java.io.*;
 import java.util.Collections;
 import java.util.List;
 
-/**...
+/**
  * Class handles all transaction log operations
  *
  */
@@ -25,11 +25,10 @@ public class TransactionLogService implements ITransactionLogService {
     private final IFileReader fileReader;
 
     /// SET The file to be used for logging (This could be changed if another file was used)
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/TransactionLog.JSON");
+    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Transactions.JSON");
 
 
     /**
-     * ...
      * TransctionLog Service Constructor
      *
      * @param fileReader     - Takes a IFileReader object defined in the service container
@@ -41,7 +40,7 @@ public class TransactionLogService implements ITransactionLogService {
         this.fileWriter = fileWriter;
     }
 
-    /**...
+    /**
      * This public method is used to log a new transaction to the log JSON File
      * @param transaction - THE Transaction To Be Added To The Log
      * @return A message to indicate a success or failure
@@ -59,7 +58,7 @@ public class TransactionLogService implements ITransactionLogService {
         }
     }
 
-    /**...
+    /**
      * This is a private method to generate a List of transaction objects using the existing transactison log.
      * @return A list of transactions currently stored in the JSON
      */
@@ -67,18 +66,16 @@ public class TransactionLogService implements ITransactionLogService {
 
         try {
             List<Transaction> transactions;
-
-            /// Converts the
             transactions = fileReader.convertCurrentFile(Transaction.class, file);
 
             ///Sorts the transaction list using the compareTo function within the transaction class
             Collections.sort(transactions);
+
             return transactions;
         }catch (IOException e){
+
+
             return null;
         }
     }
-
-
-
 }

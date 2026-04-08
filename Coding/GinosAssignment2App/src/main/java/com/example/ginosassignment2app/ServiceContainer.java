@@ -9,7 +9,7 @@ import com.example.ginosassignment2app.utils.JSONReader;
 import com.example.ginosassignment2app.utils.JSONWriter;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-/**...
+/**
  * This Class Holds All Services To Be Used By Controller
  */
 public class ServiceContainer {
@@ -23,7 +23,7 @@ public class ServiceContainer {
     private final ITransactionLogService transactionLogService;
     private final IMenuService menuService;
     private final ILoyaltyService loyaltyService;
-    private final ISessionManager sessionManager;
+    private final SessionManager sessionManager;
     private final ICartService cartService;
 
 
@@ -34,6 +34,12 @@ public class ServiceContainer {
 
     //Service Container Constructor
     //Instantiates all services and holds them within variables.
+
+    /***
+     * Constructor for the ServiceContainer#
+     * Creates all services and stores them in variables.
+     *
+     */
     public ServiceContainer() {
         sessionManager = new SessionManager();
         accountManagementService = new AccountManagementService(sessionManager);
@@ -49,7 +55,7 @@ public class ServiceContainer {
     }
 
 
-    /**...
+    /**
      * Method returns the IAuthenicationService instance stored in the ServiceContainer
      * This allows all controllers to access the same AuthenicationService object
      * @return AuthenicationService
@@ -57,7 +63,7 @@ public class ServiceContainer {
     public IAuthenticationService getAuthenticationService() {
         return authenticationService;
     }
-    /**...
+    /**
      * Method returns the IAccountManagementService instance stored in the ServiceContainer
      * This allows all controllers to access the same IAccountManagementService object
      * @return IAccountManagementService
@@ -65,7 +71,7 @@ public class ServiceContainer {
     public IAccountManagementService getAccountManagementService() {
         return accountManagementService;
     }
-    /**...
+    /**
      * Method returns the IAccountCreationService instance stored in the ServiceContainer
      * This allows all controllers to access the same IAccountCreationService object
      * @return IAccountCreationService
@@ -73,7 +79,7 @@ public class ServiceContainer {
     public IAccountCreationService getAccountCreationService() {
         return accountCreationService;
     }
-    /**...
+    /**
      * Method returns the ICheckoutService instance stored in the ServiceContainer
      * This allows all controllers to access the same ICheckoutService object
      * @return ICheckoutService
@@ -81,7 +87,7 @@ public class ServiceContainer {
     public ICheckoutService getCheckoutService() {
         return checkoutService;
     }
-    /**...
+    /**
      * Method returns the ITransactionLogService instance stored in the ServiceContainer
      * This allows all controllers to access the same ITransactionLogService object
      * @return ITransactionLogService
@@ -89,7 +95,7 @@ public class ServiceContainer {
     public ITransactionLogService getTransactionLogService() {
         return transactionLogService;
     }
-    /**...
+    /**
      * Method returns the IMenuService instance stored in the ServiceContainer
      * This allows all controllers to access the same IMenuService object
      * @return IMenuService

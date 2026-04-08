@@ -3,14 +3,18 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="450" prefWidth="436.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuController">
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuController">
     <fx:include source="menuBar.fxml" />
-    <!-- LEFT: Product List -->
-    <ListView fx:id="productListView" layoutX="10" layoutY="57.0" prefHeight="383.0" prefWidth="250" />
+   <HBox>
+      <children>
+          <!-- LEFT: Product List -->
+          <ListView fx:id="productListView" />
+      
+          <!-- RIGHT: Details Panel -->
+          <VBox spacing="10" fx:id="productDetailsBox">
 
-    <!-- RIGHT: Details Panel -->
-    <VBox fx:id="additionsBox" layoutX="277.0" layoutY="57.0" prefHeight="430" prefWidth="310.0" spacing="10" AnchorPane.bottomAnchor="-37.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="57.0">
+          </VBox>
+      </children>
+   </HBox>
 
-    </VBox>
-
-</AnchorPane>
+</VBox>

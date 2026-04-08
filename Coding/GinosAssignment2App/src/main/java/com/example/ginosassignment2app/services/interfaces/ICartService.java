@@ -1,16 +1,19 @@
 package com.example.ginosassignment2app.services.interfaces;
 
-import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.models.CartItem;
 import javafx.collections.ObservableList;
 
+/***
+ * This interface is used to define the methods that the cart service must implement.
+ */
 public interface ICartService {
-    ObservableList<Product> getItems();
+    ObservableList<CartItem> getItems();
 
     float getTotal();
 
-    void add(Product selectedProduct);
+    void add(CartItem selectedProduct);
 
-    void remove(Product selectedItem);
+    void remove(CartItem selectedItem);
 
     void clear();
 }

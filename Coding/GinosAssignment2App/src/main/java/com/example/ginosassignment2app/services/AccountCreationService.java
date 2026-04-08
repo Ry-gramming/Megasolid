@@ -1,4 +1,5 @@
 package com.example.ginosassignment2app.services;
+import com.example.ginosassignment2app.models.Recordable;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
@@ -25,7 +26,7 @@ public class AccountCreationService implements IAccountCreationService {
 
 
     /// SET The file to be used for storing customer information
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Customers.JSON");
+    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Transcactions.JSON");
 
     private String errorMessage;
     @Override
@@ -34,11 +35,10 @@ public class AccountCreationService implements IAccountCreationService {
     }
 
     /**
-     * ...
-     *
-     * @param fileReader     - Takes a IFileReader object defined in the service container
-     * @param fileWriter     - Takes a IFileWriter object defined in the service container
-     * @param sessionManager
+     * The constructor for the AccountCreationService
+     * @param fileReader     - The IFileReader object defined in the service container
+     * @param fileWriter     - The IFileWriter object defined in the service container
+     * @param sessionManager - The ISessionManager object from the service container
      */
     public AccountCreationService(IFileReader fileReader, IFileWriter fileWriter, ISessionManager sessionManager) {
         this.fileReader = fileReader;
@@ -76,6 +76,12 @@ public class AccountCreationService implements IAccountCreationService {
     @Override
     public boolean register(String username, String password) {
 
+        try {
+            List<User> test = List.of(new User("test", "test"));
+            fileWriter.writeValueToJSON(test, file);
+        }catch (Exception e){
+
+        }
         //validate username and password complexity
         if(!validate(username, password)) {
             return false;

@@ -16,48 +16,62 @@ import java.io.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * This class handles all interactions between the user and CustomerHomeView to services (buisness logic).
+ */
 public class CustomerHomeController  {
 
     private ISessionManager sessionManager;
-    public CustomerHomeController(ServiceContainer serviceContainer, ISessionManager pSessionManager) {
+
+    /**
+     * This constructor retrieves the sessionManager from the service container and assigns it to the controller variable.
+     * @param pSessionManager - The ISessionManager object from the service container
+     */
+    public CustomerHomeController(ISessionManager pSessionManager) {
         /// GROUP EFFORT
         this.sessionManager = pSessionManager;
-
-    }
-    @FXML
-    private Label welcomeText;
-
-    @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
     }
 
+    /**
+     * This method is executed on scene load.
+     * If no user is found in the sessionManager the user is redirected to the welcome screen.
+     */
+    @FXML
+    private void initialize(){
+        if(sessionManager.getCurrentUser() == null){
+            try {
+                App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+        }
+    }
+
+    /**
+     * This method is executed when the user clicks the account button.
+     * The user is redirected to the account management view.
+     * @param actionEvent - onClick event
+     */
     @FXML
     private void goToAccountView(ActionEvent actionEvent){
-        App.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
+        try {
+            App.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
+
+    /**
+     * This method is executed when the user clicks the menu button.
+     * The user is redirected to the product menu.
+     * @param actionEvent - onClick event
+     */
     @FXML
     private void goToMenuView(ActionEvent actionEvent){
-        App.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+        try {
+            App.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
-
-
-
-
-//    ///TESTING ONLY///
-//    public static void main(String[] args) {
-//        LocalDateTime currentDateTime = LocalDateTime.now();
-//
-//        CustomerHomeController test = new CustomerHomeController(new ServiceContainer());
-//
-//        Transaction testTransaction = new Transaction("123451", currentDateTime.toString());
-//
-//        ServiceContainer testServiceContainer = new ServiceContainer();
-//
-//        ITransactionLogService logService = testServiceContainer.getTransactionLogService();
-//
-//        System.out.println(logService.logTransaction(testTransaction));
-//
-//        testTransaction = null;
-//    }
 }

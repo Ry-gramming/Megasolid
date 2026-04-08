@@ -13,44 +13,41 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * This class handles all interactions between the user and WelcomeView
+ * This is the first screen present on application load.
+ */
 public class WelcomeController {
 
-    public WelcomeController() {
+    public WelcomeController() {}
 
-    }
-
-
-
-    /// THIS METHOD WAS USED FOR TESTING DESERIALIZATION OF JSON OBJECT INTO JAVA OBJECTS
-    /// NESTED ARRAYS ARE HANDLED AUTOMATICALLY
-
-    public void viewMenu(){
-        ObjectMapper mapper = new ObjectMapper();
-        JSONReader reader = new JSONReader(mapper);
-        File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Products.JSON");
-        List<Product> products;
-        try {
-            products = reader.convertCurrentFile(Product.class, file);
-            String json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(products);
-            System.out.println(json);
-        }catch (IOException e){
-            e.printStackTrace();
-            System.out.println("Unable to read file");
-        }
-    }
-
-
-
-
+    /**
+     * This method is executed when the user clicks the proceed to login button.
+     * The user is redirected to the login screen.
+     * @param event - onClick event
+     */
     @FXML
     private void proceedToLogin(ActionEvent event){
         System.out.println("clicked");
-        App.changeScene("/com/example/ginosassignment2app/FXML/login.fxml");
+        try {
+            App.changeScene("/com/example/ginosassignment2app/FXML/login.fxml");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
+    /**
+     * This method is executed when the user clicks the proceed to register button.
+     * The user is redirected to the register screen.
+     * @param event
+     */
     @FXML
     private void proceedToRegister(ActionEvent event){
         System.out.println("clicked");
-        App.changeScene("/com/example/ginosassignment2app/FXML/register.fxml");
+        try {
+            App.changeScene("/com/example/ginosassignment2app/FXML/register.fxml");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Cart {
     /// Stores List of products added by customer
-    private final List<Product> items = new ArrayList<>();
+    private final List<CartItem> items = new ArrayList<>();
 
    // public void addItem
     /// List to be updated by the Service
