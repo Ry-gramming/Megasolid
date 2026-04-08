@@ -1,5 +1,6 @@
 package com.example.ginosassignment2app.controllers;
 
+import com.example.ginosassignment2app.models.PaymentResponse;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.ICheckoutService;
@@ -18,6 +19,8 @@ public class CheckoutController {
     private VBox mainVBox;
     @FXML
     private VBox cashConfirmVBox;
+    @FXML
+    private VBox cardTapVBox;
     @FXML
     private Label totalPriceLabel;
     @FXML
@@ -44,17 +47,21 @@ public class CheckoutController {
     }
 
     @FXML
+    private void handlePayWithCard() {
+        // user select "Pay with Card/Contactless"
+        mainVBox.setVisible(false);
+        cardTapVBox.setVisible(true);
+        // saaystema shows "Tap of Card" interface.
+    }
+
+    @FXML
     private void confirmCashPayment() {
         // User selects "Confirm Payment Method".
-        boolean success = checkoutService.processCashPayment();
+        PaymentResponse response = checkoutService.processCashPayment();
+        statusLabel.setText(response.getMessage());
 
-        if (!success) {
-            // System fails to access Customer Account Datastore
-            System.err.println("Error: Could not access customer account.");
-            // System displays "My Account Temporarily Unavailable" to the customer.
-            statusLabel.setText("My Account Temporarily Unavailable");
+        if (!response.isSuccess()) {
             statusLabel.setStyle("-fx-text-fill: red;");
-
             // System returns back to home screen
             PauseTransition returnDelay = new PauseTransition(Duration.seconds(2));
             returnDelay.setOnFinished(e -> App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml"));
@@ -62,10 +69,7 @@ public class CheckoutController {
             return;
         }
 
-        // system marks the order as a "Pending Cash Payment"
-        statusLabel.setText("Pending Cash Payment");
         statusLabel.setStyle("-fx-text-fill: green;");
-
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
         delay.setOnFinished(e -> App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml"));
         delay.play();
@@ -74,8 +78,46 @@ public class CheckoutController {
     @FXML
     private void cancelPayment() {
         cashConfirmVBox.setVisible(false);
+        if (cardTapVBox != null) {
+            cardTapVBox.setVisible(false);
+        }
         mainVBox.setVisible(true);
         statusLabel.setText("");
+        statusLabel.setStyle("-fx-text-fill: red;");
+    }
+
+    @FXML
+    private void simulateCardTap() {
+        processCardPaymentTask(false);
+    }
+
+    @FXML
+    private void simulateCardTimeout() {
+        processCardPaymentTask(true);
+    }
+
+    private void processCardPaymentTask(boolean simulateTimeout) {
+        // sytem will make a couple seconds of delay for a bank transaction simulating
+        statusLabel.setText("Processing payment...");
+        statusLabel.setStyle("-fx-text-fill: blue;");
+        
+        PauseTransition delay = new PauseTransition(Duration.seconds(2));
+        delay.setOnFinished(e -> {
+            PaymentResponse response = checkoutService.processCardPayment(simulateTimeout);
+            statusLabel.setText(response.getMessage());
+            
+            if (!response.isSuccess()) {
+                statusLabel.setStyle("-fx-text-fill: red;");
+            } else {
+                statusLabel.setStyle("-fx-text-fill: green;");
+                
+                // Returning to home screen
+                PauseTransition returnDelay = new PauseTransition(Duration.seconds(2));
+                returnDelay.setOnFinished(ev -> App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml"));
+                returnDelay.play();
+            }
+        });
+        delay.play();
     }
 
     @FXML
