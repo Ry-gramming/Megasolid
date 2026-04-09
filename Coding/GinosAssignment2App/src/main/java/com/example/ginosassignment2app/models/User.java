@@ -92,7 +92,8 @@ public class User implements IUser, Recordable {
     }
 
     //allows updating loyalty points
-    public void SetLoyaltyPoints(float loyaltyPoints){
+    @Override
+    public void setLoyaltyPoints(float loyaltyPoints){
         this.loyaltyPoints = loyaltyPoints;
     }
 }

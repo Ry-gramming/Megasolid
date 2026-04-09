@@ -7,4 +7,5 @@ package com.example.ginosassignment2app.services.interfaces;
  */
 public interface ILoyaltyService {
     String retrieveLoyaltyPoints();
+    float addLoyaltyPoints(float costGBP);
 }

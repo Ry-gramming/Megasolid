@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.models.PaymentResponse;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.ICheckoutService;
+import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 
@@ -21,12 +22,14 @@ public class CheckoutService implements ICheckoutService {
     private ISessionManager sessionManager;
     private ICartService cartService;
     private ITransactionLogService transactionLogService;
+    private ILoyaltyService loyaltyService;
 
     /// YEHOR
-    public CheckoutService(ISessionManager sessionManager, ICartService cartService, ITransactionLogService transactionLogService) {
+    public CheckoutService(ISessionManager sessionManager, ICartService cartService, ITransactionLogService transactionLogService, ILoyaltyService loyaltyService) {
         this.sessionManager = sessionManager;
         this.cartService = cartService;
         this.transactionLogService = transactionLogService;
+        this.loyaltyService = loyaltyService;
     }
 
     @Override
@@ -35,14 +38,22 @@ public class CheckoutService implements ICheckoutService {
             return new PaymentResponse(false, "My Account Temporarily Unavailable");
         }
 
+        float total = cartService.getTotal();
         Transaction t = new Transaction(
                 sessionManager.getCurrentUser().getUsername(),
                 new Date(),
                 new ArrayList<>(cartService.getItems()),
-                cartService.getTotal());
+                total);
         transactionLogService.logTransaction(t);
+        
+        float earned = loyaltyService.addLoyaltyPoints(total);
+        String message = "Pending Cash Payment";
+        if (earned > 0) {
+            message += String.format(". You earned %.2f loyalty points!", earned);
+        }
+        
         cartService.clear();
-        return new PaymentResponse(true, "Pending Cash Payment");
+        return new PaymentResponse(true, message);
     }
 
     @Override
@@ -55,13 +66,21 @@ public class CheckoutService implements ICheckoutService {
             return new PaymentResponse(false, "Transaction Failed");
         }
 
+        float total = cartService.getTotal();
         Transaction t = new Transaction(
                 sessionManager.getCurrentUser().getUsername(),
                 new Date(),
                 new ArrayList<>(cartService.getItems()),
-                cartService.getTotal());
+                total);
         transactionLogService.logTransaction(t);
+
+        float earned = loyaltyService.addLoyaltyPoints(total);
+        String message = "Payment Successful";
+        if (earned > 0) {
+            message += String.format(". You earned %.2f loyalty points!", earned);
+        }
+
         cartService.clear();
-        return new PaymentResponse(true, "Payment Successful");
+        return new PaymentResponse(true, message);
     }
 }
