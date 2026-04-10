@@ -57,9 +57,20 @@ public class LoginController
             errorLabel.setText("Please fill in all fields");
             return;
         }
-        authenticationService.login(usernameInput.getText(), passwordInput.getText());
+        boolean success = authenticationService.login(usernameInput.getText(), passwordInput.getText());
+
+        if (!success) {
+            errorLabel.setText("Invalid username or password");
+            return;
+        }
 
         IUser user = sessionManager.getCurrentUser();
+
+        if (user == null) {
+            errorLabel.setText("System error: User session not found");
+            return;
+        }
+
         if (user.getAccessLevel() == AccessLevel.CUSTOMER){
             try {
                 App.changeScene("FXML/customerHome.fxml");

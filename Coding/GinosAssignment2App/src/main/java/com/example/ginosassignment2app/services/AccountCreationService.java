@@ -26,7 +26,7 @@ public class AccountCreationService implements IAccountCreationService {
 
 
     /// SET The file to be used for storing customer information
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Transcactions.JSON");
+    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
 
     private String errorMessage;
     @Override
@@ -75,13 +75,6 @@ public class AccountCreationService implements IAccountCreationService {
 
     @Override
     public boolean register(String username, String password) {
-
-        try {
-            List<User> test = List.of(new User("test", "test"));
-            fileWriter.writeValueToJSON(test, file);
-        }catch (Exception e){
-
-        }
         //validate username and password complexity
         if(!validate(username, password)) {
             return false;
