@@ -56,7 +56,7 @@ public class LoginController
 
 
         ///Check that on Login all the fields are filled before continuing
-        if(username.isEmpty() && password.isEmpty()){
+        if(username.isEmpty() || password.isEmpty()){
             errorLabel.setText("Please fill in all fields");
             return;
         }
@@ -68,26 +68,33 @@ public class LoginController
             errorLabel.setText("Please enter a password");
             return;
         }
-        authenticationService.login(usernameInput.getText(), passwordInput.getText());
+        boolean success = authenticationService.login(usernameInput.getText(), passwordInput.getText());
 
-        try {
-            IUser user = sessionManager.getCurrentUser();
-            if (user.getAccessLevel() == AccessLevel.CUSTOMER) {
-                try {
-                    App.changeScene("FXML/customerHome.fxml");
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-            if (user.getAccessLevel() == AccessLevel.ADMIN) {
-                try {
-                    App.changeScene("FXML/adminHome.fxml");
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        }catch (Exception e){
+        if (!success) {
             errorLabel.setText("Invalid username or password");
+            return;
+        }
+
+        IUser user = sessionManager.getCurrentUser();
+
+        if (user == null) {
+            errorLabel.setText("System error: User session not found");
+            return;
+        }
+
+        if (user.getAccessLevel() == AccessLevel.CUSTOMER){
+            try {
+                App.changeScene("FXML/customerHome.fxml");
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+        }
+        if (user.getAccessLevel() == AccessLevel.ADMIN){
+            try {
+                App.changeScene("FXML/adminHome.fxml");
+            }catch (IOException e){
+                e.printStackTrace();
+            }
         }
     }
 }

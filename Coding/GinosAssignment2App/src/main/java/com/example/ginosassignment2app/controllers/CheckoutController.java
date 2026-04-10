@@ -132,16 +132,14 @@ public class CheckoutController {
                 
                 // Returning to home screen
                 PauseTransition returnDelay = new PauseTransition(Duration.seconds(2));
-               
-                    returnDelay.setOnFinished(ev -> {
-                        try {
-                            App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
-                        } catch (IOException ex) {
-                            throw new RuntimeException(ex);
-                        }
-                    });
-                    returnDelay.play();
-
+                returnDelay.setOnFinished(ev -> {
+                    try {
+                        App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
+                    } catch (IOException ex) {
+                        ex.printStackTrace();
+                    }
+                });
+                returnDelay.play();
             }
         });
         delay.play();
