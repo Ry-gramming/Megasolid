@@ -67,9 +67,11 @@ public class LoyaltyService implements ILoyaltyService {
         }
 
         float EARN_RATE = 1.0f; // 1 point per £1
+
         double earnedPoints = costGBP * EARN_RATE;
         
         user.setLoyaltyPoints(user.getLoyaltyPoints() + earnedPoints);
+        System.out.println("User earned " + earnedPoints + " points");
         
         try {
             List<User> users = fileReader.convertCurrentFile(User.class, usersFile);

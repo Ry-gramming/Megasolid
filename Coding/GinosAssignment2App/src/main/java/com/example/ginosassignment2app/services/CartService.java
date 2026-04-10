@@ -29,6 +29,7 @@ public class CartService implements ICartService {
         return cart;
     }
     //calculates total cost of the items
+
     public double getTotal(){
         double total = 0;
         

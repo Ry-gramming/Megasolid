@@ -18,6 +18,7 @@ public class CartItem {
     @JsonProperty("quantity")
     private int quantity;
 
+    private boolean fromJSON;
     @JsonCreator
     public CartItem(@JsonProperty("productName") String pProductName,
                     @JsonProperty("quantity") int pQuantity,
@@ -28,6 +29,7 @@ public class CartItem {
         this.costGBP = costGBP;
         this.additions = additions;
         this.quantity = pQuantity;
+        this.fromJSON = true;
     }
 
     public CartItem(Product pProduct, int pQuantity, List<Addition> selectedAdditions)
@@ -36,12 +38,22 @@ public class CartItem {
         this.costGBP = pProduct.getCostGBP();
         this.additions = selectedAdditions;
         this.quantity = pQuantity;
+        this.fromJSON = false;
     }
 
     public double getCostGBP(){
         double cost = costGBP;
+        if(fromJSON){
+            return cost * quantity;
+        }
+        if(additions != null){
+            for (Addition addition : additions) {
+                cost += addition.getAdditionCost();
+            }
+        }
         return cost * quantity;
     }
+
     public int getQuantity(){
         return quantity;
     }
