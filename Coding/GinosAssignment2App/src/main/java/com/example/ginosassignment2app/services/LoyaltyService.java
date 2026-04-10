@@ -57,7 +57,7 @@ public class LoyaltyService implements ILoyaltyService {
      * @return - number of loyalty points which user earned
      */
     @Override
-    public float addLoyaltyPoints(float costGBP) {
+    public double addLoyaltyPoints(double costGBP) {
         IUser user = sessionManager.getCurrentUser();
 
        
@@ -67,7 +67,7 @@ public class LoyaltyService implements ILoyaltyService {
         }
 
         float EARN_RATE = 1.0f; // 1 point per £1
-        float earnedPoints = costGBP * EARN_RATE;
+        double earnedPoints = costGBP * EARN_RATE;
         
         user.setLoyaltyPoints(user.getLoyaltyPoints() + earnedPoints);
         

@@ -43,6 +43,10 @@ public class SessionManager implements ISessionManager, IUserController {
     public void logout()
     {
         currentUser = null;
+
+        //Force garbage collection
+        //Without this, the user is still accessible in memory
+        System.gc();
     }
 
 }

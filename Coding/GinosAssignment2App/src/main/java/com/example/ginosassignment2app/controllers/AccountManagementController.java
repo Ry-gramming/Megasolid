@@ -5,8 +5,15 @@ import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.event.Event;
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
+import javafx.scene.control.Slider;
+import javafx.scene.control.ToolBar;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
@@ -41,6 +48,31 @@ public class AccountManagementController {
     private Text userGreeting;
     @FXML
     private Text loyaltyPointsTitle;
+    @FXML
+    private Slider fontSlider;
+    @FXML
+    private BorderPane root;
+    @FXML
+    private MenuBarController toolBarController;
+
+    @FXML
+    private void initialize() {
+        fontSlider.setMin(16);
+        fontSlider.setMax(32);
+        fontSlider.setBlockIncrement(8);
+        fontSlider.setValue(App.getFontSize());
+
+
+
+        /// https://www.geeksforgeeks.org/java/javafx-slider-class/
+        fontSlider.valueProperty().addListener(new ChangeListener<Number>() {
+            @Override
+            public void changed(ObservableValue<? extends Number> observable,Number oldValue, Number newValue)
+            {
+                App.changeFontSize(newValue.intValue());
+            }
+        });
+    }
 
 
     /**

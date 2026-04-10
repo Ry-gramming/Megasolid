@@ -2,7 +2,6 @@ package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.models.CartItem;
-import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -19,8 +18,8 @@ public class CartController {
     ICartService cartService;
 
 
-    public CartController(ICartService pCarService) {
-        this.cartService = pCarService;
+    public CartController(ICartService pCartService) {
+        this.cartService = pCartService;
     }
 
     @FXML
@@ -39,7 +38,7 @@ public class CartController {
     }
     //price will be updated whenever an item is added or removed
     private void updateTotal(){
-        float total = cartService.getTotal();
+        double total = cartService.getTotal();
 
         totalLabel.setText(String.format("£%.2f", total));
     }
@@ -54,6 +53,7 @@ public class CartController {
         }
 
     }
+
 
     @FXML
     //removes all items from the cart

@@ -39,7 +39,7 @@ public class CheckoutController {
     @FXML
     public void initialize() {
         // Sysstem display total price for all items.
-        float total = cartService.getTotal();
+        double total = cartService.getTotal();
         totalPriceLabel.setText(String.format("Total: £%.2f", total));
     }
 
@@ -132,8 +132,16 @@ public class CheckoutController {
                 
                 // Returning to home screen
                 PauseTransition returnDelay = new PauseTransition(Duration.seconds(2));
-                returnDelay.setOnFinished(ev -> App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml"));
-                returnDelay.play();
+               
+                    returnDelay.setOnFinished(ev -> {
+                        try {
+                            App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
+                        } catch (IOException ex) {
+                            throw new RuntimeException(ex);
+                        }
+                    });
+                    returnDelay.play();
+
             }
         });
         delay.play();

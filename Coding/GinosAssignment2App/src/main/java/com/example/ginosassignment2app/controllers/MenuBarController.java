@@ -6,6 +6,7 @@ import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ToolBar;
+import javafx.scene.layout.Region;
 
 import java.io.IOException;
 
@@ -18,7 +19,10 @@ public class MenuBarController{
     private final ISessionManager sessionManager;
 
     @FXML
-    private ToolBar toolBar;
+    public ToolBar toolBar;
+
+    @FXML
+    private Region spacer;
 
     /**
      * This constructor retrieves the sessionManager from the service container and assigns it to the controller variable.
@@ -35,6 +39,10 @@ public class MenuBarController{
      */
     @FXML
     private void initialize(){
+
+        spacer.setMinHeight(Region.USE_PREF_SIZE);
+        spacer.setMaxHeight(Double.MAX_VALUE);
+        spacer.setPrefHeight(Region.USE_COMPUTED_SIZE);
         if(sessionManager.getCurrentUser() == null){
             toolBar.isDisable();
         }

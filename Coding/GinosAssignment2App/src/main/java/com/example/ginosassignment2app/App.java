@@ -8,6 +8,7 @@ import com.example.ginosassignment2app.utils.JSONReader;
 import com.example.ginosassignment2app.utils.JSONWriter;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -29,6 +30,7 @@ public class App extends Application {
     /// SERVICE CONTAINER USED IN APPLICATION
     private static final ServiceContainer serviceContainer = new ServiceContainer();
 
+    private static String fontSize = "32px";
     /**
      * This method is called by the JavaFX runtime to start the application.
      * @param stage the primary stage for this application, onto which
@@ -38,14 +40,46 @@ public class App extends Application {
     @Override
     public void start(Stage stage) {
         try{
+            Application.setUserAgentStylesheet(null);
             App.stage = stage;
+            /// Loads the fxml file
+            FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("FXML/welcome.fxml"));
+            fxmlLoader.setControllerFactory(new ControllerFactory(serviceContainer));
+
+            Parent root = fxmlLoader.load();
+
+            Scene scene = new Scene(root);
+            //Allows stage to be resized
+
             stage.setResizable(true);
-            changeScene("FXML/welcome.fxml");
+            //Changes initial scene to welcome.fxml
+            stage.setScene(scene);
+
             stage.setTitle("Gino's Cafe");
         }catch (Exception e){
             e.printStackTrace();
         }
+        stage.show();
 
+    }
+
+    public static void changeFontSize(int size){
+        fontSize = size +"px";
+        if (stage.getScene() != null){
+            stage.getScene().getRoot().setStyle("-fx-font-size: " + fontSize);
+            if(!stage.isMaximized()){
+                stage.sizeToScene();
+                stage.centerOnScreen();
+            }
+        }
+    }
+
+    public static int getFontSize(){
+        return Integer.parseInt(fontSize.replace("px", ""));
+    }
+
+    public static boolean isMaximized(){
+        return stage.isMaximized();
     }
 
 /// https://stackoverflow.com/questions/37200845/how-to-switch-scenes-in-javafx
@@ -64,36 +98,28 @@ public class App extends Application {
             /// Sets the controller factory to used the service container as a parameter
             fxmlLoader.setControllerFactory(new ControllerFactory(serviceContainer));
 
-            /// Parses FXML and creates
+            /// Stores the parent node of the scene graph in root
             Parent root = fxmlLoader.load();
 
-            /// Creates a scene using the fxml file
-            Scene scene = new Scene(root);
+            root.setStyle("-fx-font-size: " + fontSize + ";");
+            /// Creates a scene using the parent node
+
 
             /// Sets the scene to the stage
-            stage.setScene(scene);
+            stage.getScene().setRoot(root);
 
-
-            /// Applies the CSS stlying to esnure correct layout calcualtion
             root.applyCss();
-
-            /// Forces layout calculations to be preformed on accurate sizes using fxml scene root to esnure for later size stage calcualtion
             root.layout();
 
-            /// Calculates the preferred screen size based on IU elements
-            double sceneWidth = root.prefWidth(-1);
-            double sceneHeight = root.prefHeight(-1);
 
-            /// Sets minimum size of stage
-            stage.setMinWidth(sceneWidth+ 20);
-            stage.setMinHeight(sceneHeight + 70);
 
-            /// Sets the size of the stage
-            stage.setHeight(sceneHeight + 70);
-            stage.setWidth(sceneWidth + 20);
+            if(!stage.isMaximized()) {
+                stage.sizeToScene();
+                stage.centerOnScreen();
+            }
+
 
             /// Shows the stage
-            stage.show();
 
 
         }catch (IOException e){

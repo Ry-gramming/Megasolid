@@ -6,6 +6,8 @@ import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableRow;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.text.TextFlow;
 
 import java.io.IOException;
 
@@ -21,12 +23,23 @@ public class AdminHomeController {
         this.sessionManager = pSessionManager;
     }
 
+    @FXML
+    private TextFlow textFlow;
+    @FXML
+    private BorderPane borderPane;
+
+    private void updateTextWrap(){
+        textFlow.maxWidthProperty().bind(borderPane.widthProperty().subtract(10));
+        textFlow.minWidth(borderPane.getWidth());
+    }
+
     /**
-     * This method is executed on scene load.
+     * This method is executed on sceneload.
      * If no user is found in the sessionManager the user is redirected to the welcome screen.
      */
     @FXML
     private void initialize(){
+        updateTextWrap();
         if (sessionManager.getCurrentUser() == null){
             try {
                 App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");

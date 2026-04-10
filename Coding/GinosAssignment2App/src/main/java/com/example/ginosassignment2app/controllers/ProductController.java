@@ -1,13 +1,11 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.models.Addition;
-import com.example.ginosassignment2app.models.Cart;
 import com.example.ginosassignment2app.models.CartItem;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import javafx.collections.ListChangeListener;
 import javafx.event.ActionEvent;
-import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
@@ -31,7 +29,7 @@ public class ProductController {
 
     private int quantity;
 
-    private float total;
+    private Double total;
 
     public ProductController(ICartService cartService)
     {

@@ -1,15 +1,13 @@
 package com.example.ginosassignment2app.controllers;
 
-import com.example.ginosassignment2app.ServiceContainer;
-import com.example.ginosassignment2app.models.CartItem;
 import com.example.ginosassignment2app.models.Transaction;
+import com.example.ginosassignment2app.services.TransactionViewService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 import javafx.fxml.FXML;
-import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
-import javafx.scene.text.TextFlow;
+import javafx.scene.control.ListView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -20,21 +18,26 @@ public class TransactionViewController {
 
     private final ITransactionLogService transactionLogService;
     private final ISessionManager sessionManager;
+    private TransactionViewService transactionViewService;
+
 
     /**
      * This constructor retrieves the services from the service container and assigns them to the controller variables.
      * @param pTransactionLogService - The ITransactionLogService object from the service container
      * @param pSessionManager - The ISessionManager object from the service container
      */
-    public  TransactionViewController(ITransactionLogService pTransactionLogService, ISessionManager pSessionManager)
+    public  TransactionViewController(ITransactionLogService pTransactionLogService, ISessionManager pSessionManager, TransactionViewService transactionViewService)
     {
         this.transactionLogService = pTransactionLogService;
         this.sessionManager = pSessionManager;
+        this.transactionViewService = transactionViewService;
     }
 
 
     @FXML
-    private VBox transactionList;
+    private ListView<Transaction> transactionList;
+    @FXML
+    private ListView<String> productsList;
 
 
     /**
@@ -43,35 +46,27 @@ public class TransactionViewController {
      */
     @FXML
     protected void initialize(){
+        transactionList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> showTransactionDetails(newValue));
         try {
-
 
             List<Transaction> transactions = transactionLogService.generateTransactionList();
 
-            for (Transaction transaction : transactions) {
-                TextFlow flow = new TextFlow();
+            transactionList.getItems().addAll(transactions);
 
-                Text date = new Text(transaction.getTransactionTime().toString() +"\n");
-
-                Text customer = new Text("Customer: " + transaction.getCustomerID() + "\n ");
-
-                Text cost = new Text("Cost: " + transaction.getCostGBP() +"\n");
-
-                Text products = new Text("Products: \n ");
-                for(CartItem item : transaction.getProducts()){
-                    products.setText(products.getText() + item + "\n");
-                }
-
-                flow.getChildren().addAll(date, customer, cost, products);
-
-                transactionList.getChildren().add(flow);
-            }
         }catch (NullPointerException e){
             System.out.println("Unable to access Log File");
         }
 /// https://stackoverflow.com/questions/5927109/sort-objects-in-arraylist-by-date
-
     }
+
+    private void showTransactionDetails(Transaction transaction){
+        productsList.getItems().clear();
+       List<String> productList = transactionViewService.getFormattedTransaction(transaction);
+
+       productsList.getItems().addAll(productList);
+    }
+
+
 
 
 

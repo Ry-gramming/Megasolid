@@ -1,7 +1,5 @@
 package com.example.ginosassignment2app.models;
 
-import javafx.fxml.FXML;
-
 /**
  * This class is used to create addition objects
  * these additions are referenced in product objects to add extras to products
@@ -11,7 +9,7 @@ public class Addition {
     /// Name Of Addition
 
     private String additionName;
-    private float additionCost;
+    private double additionCost;
     private String description;
 
 
@@ -25,7 +23,7 @@ public class Addition {
      * @param pAdditionCost - The Cost Of The Addition
      * @param pDescription -  The Description Of The Addition
      */
-    public Addition(String pAdditionName, float pAdditionCost, String pDescription){
+    public Addition(String pAdditionName, double pAdditionCost, String pDescription){
         additionName = pAdditionName;
         additionCost = pAdditionCost;
         description = pDescription;
@@ -35,7 +33,7 @@ public class Addition {
      * Getter for Addition Cost
      * @return - The Cost Of The Addition
      */
-    public float getAdditionCost() {
+    public double getAdditionCost() {
         return additionCost;
     }
 

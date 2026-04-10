@@ -25,6 +25,7 @@ public class ServiceContainer {
     private final ILoyaltyService loyaltyService;
     private final SessionManager sessionManager;
     private final ICartService cartService;
+    private final TransactionViewService transactionViewService;
 
 
 
@@ -41,11 +42,13 @@ public class ServiceContainer {
      *
      */
     public ServiceContainer() {
+
         sessionManager = new SessionManager();
         accountManagementService = new AccountManagementService(sessionManager);
         cartService = new CartService();
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
+        transactionViewService = new TransactionViewService(jsonReader);
         accountCreationService = new AccountCreationService(jsonReader, jsonWriter,sessionManager);
         transactionLogService = new TransactionLogService(jsonReader, jsonWriter,sessionManager);
         authenticationService = new AuthenticatorService(jsonReader,sessionManager);
@@ -109,4 +112,6 @@ public class ServiceContainer {
     public ISessionManager getSessionManager(){return sessionManager;}
 
     public ICartService getCartService() {return cartService;}
+
+    public TransactionViewService getTransactionViewService() {return transactionViewService;}
 }

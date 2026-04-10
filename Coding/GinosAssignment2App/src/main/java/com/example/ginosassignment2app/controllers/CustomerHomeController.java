@@ -11,6 +11,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.text.TextFlow;
 
 import java.io.*;
 import java.time.LocalDateTime;
@@ -23,6 +25,10 @@ public class CustomerHomeController  {
 
     private ISessionManager sessionManager;
 
+    @FXML
+    private TextFlow textFlow;
+    @FXML
+    private BorderPane borderPane;
     /**
      * This constructor retrieves the sessionManager from the service container and assigns it to the controller variable.
      * @param pSessionManager - The ISessionManager object from the service container
@@ -32,12 +38,18 @@ public class CustomerHomeController  {
         this.sessionManager = pSessionManager;
     }
 
+    private void updateTextWrap(){
+        textFlow.maxWidthProperty().bind(borderPane.widthProperty().subtract(10));
+        textFlow.minWidth(borderPane.getWidth());
+    }
+
     /**
      * This method is executed on scene load.
      * If no user is found in the sessionManager the user is redirected to the welcome screen.
      */
     @FXML
     private void initialize(){
+        updateTextWrap();
         if(sessionManager.getCurrentUser() == null){
             try {
                 App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");

@@ -45,34 +45,49 @@ public class LoginController
     private Label errorLabel;
 
     @FXML
-    private Button loginButton;
+    private Button loginBtn;
 
     @FXML
     private void login(ActionEvent event){
+
         String username = usernameInput.getText();
         String password = passwordInput.getText();
 
+
+
         ///Check that on Login all the fields are filled before continuing
-        if(username.isEmpty() || password.isEmpty()){
+        if(username.isEmpty() && password.isEmpty()){
             errorLabel.setText("Please fill in all fields");
+            return;
+        }
+        if(username.isEmpty()){
+            errorLabel.setText("Please enter a username");
+            return;
+        }
+        if(password.isEmpty()){
+            errorLabel.setText("Please enter a password");
             return;
         }
         authenticationService.login(usernameInput.getText(), passwordInput.getText());
 
-        IUser user = sessionManager.getCurrentUser();
-        if (user.getAccessLevel() == AccessLevel.CUSTOMER){
-            try {
-                App.changeScene("FXML/customerHome.fxml");
-            }catch (Exception e){
-                e.printStackTrace();
+        try {
+            IUser user = sessionManager.getCurrentUser();
+            if (user.getAccessLevel() == AccessLevel.CUSTOMER) {
+                try {
+                    App.changeScene("FXML/customerHome.fxml");
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
-        }
-        if (user.getAccessLevel() == AccessLevel.ADMIN){
-            try {
-                App.changeScene("FXML/adminHome.fxml");
-            }catch (IOException e){
-                e.printStackTrace();
+            if (user.getAccessLevel() == AccessLevel.ADMIN) {
+                try {
+                    App.changeScene("FXML/adminHome.fxml");
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
             }
+        }catch (Exception e){
+            errorLabel.setText("Invalid username or password");
         }
     }
 }

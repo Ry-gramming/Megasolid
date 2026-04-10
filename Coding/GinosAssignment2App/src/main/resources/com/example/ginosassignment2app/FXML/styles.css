@@ -1,0 +1,179 @@
+
+///https://docs.oracle.com/javafx/2/api/javafx/scene/doc-files/cssref.html
+///https://color.adobe.com/create/color-wheel
+
+
+.root{
+-fx-spacing: 1em;
+-fx-background-color: '#FFFFFF';
+-fx-font-family: 'Arial';
+-fx-pref-width: 800px;
+}
+
+
+.list-cell:selected:focused, .list-cell:selected{
+-fx-background-color: '#E1FFE7';
+-fx-text-fill: '#000000';
+}
+
+.list-view{
+-fx-background-color: #E1FFE7;
+-fx-border-color: #8CFFC8;
+-fx-border-width: 0.25em;
+-fx-border-radius: 0.5em;
+-fx-padding: 0.5em;
+}
+
+.hbox{
+-fx-spacing: 1em;
+}
+
+.button{
+-fx-graphic-text-gap: 0.5em;
+-fx-max-width: infinity;
+-fx-background-color: '#8CFF90';
+-fx-background-radius: 1em;
+-fx-border-color: '#8CFFC8';
+-fx-border-width: 0.1em;
+-fx-border-radius: 0.8em;
+-fx-padding: 0.5em;
+}
+
+.check-combo-box{
+-fx-background-color: '#E1FFE7';
+-fx-border-color: '#8CFFC8';
+-fx-border-width: 0.25em;
+-fx-border-radius: 0.5em;
+}
+
+.check-box{
+-fx-background-color: '#E1FFE7';
+-fx-border-color: '#8CFFC8';
+}
+
+.spinner{
+-fx-background-color: '#E1FFE7';
+-fx-border-color: '#8CFFC8';
+-fx-border-width: 0.25em;
+-fx-border-radius: 0.5em;
+}
+
+.grid-pane{
+-fx-background-color: '#E1FFE7';
+-fx-border-color: '#8CFFC8';
+-fx-hgap: 1em;
+-fx-vgap: 1em;
+}
+
+
+.slider{
+-fx-background-color: '#E1FFE7';
+-fx-border-color: '#8CFFC8';
+}
+
+.button:hover{
+-fx-cursor: hand;
+-fx-background-color: '#98D59A';
+}
+
+.toolbar{
+-fx-background-color: '#153316';
+-fx-border-size:0;
+-fx-overflow-button-visible: false;
+}
+.tool-bar{
+-fx-background-color: '#153316';
+-fx-border-size:0;
+-fx-overflow-button-visible: false;
+}
+
+.scrollPane{
+-fx-background-color: '#E1FFE7';
+-fx-border-color: '#8CFFC8';
+-fx-border-width: 0.25em;
+-fx-border-radius: 0.5em;
+-fx-spacing: 1em;
+}
+
+
+.transactionList{
+-fx-background-color: '#E1FFE7';
+-fx-border-color: '#8CFFC8';
+-fx-spacing: 1em;
+-fx-border-width: 0.25em;
+-fx-alignment: center;
+}
+
+
+.toolbar.button{
+-fx-font-size: 1em;
+-fx-background-color: '#8CFF90';
+-fx-font-weight: bold;
+-fx-border-color: '#8CFFC8';
+-fx-border-width: 1em;
+-fx-border-radius: 2em;
+}
+
+.title{
+-fx-font-size: 2.5em;
+-fx-font-weight: bold;
+-fx-underline: true;
+-fx-spacing: 0.5em;
+}
+.subtitle{
+-fx-font-size: 1.5em;
+-fx-font-weight: bold;
+}
+
+.inputLabel{
+-fx-font-size: 1em;
+}
+
+.inputField{
+-fx-border-color: '#8CFFC8';
+-fx-border-width: 0.25em;
+-fx-background-color: '#E1FFE7';
+-fx-font-size: 1em;
+}
+
+.inputField:focused{
+-fx-border-color: '#CCFA5A';
+}
+
+.inputField:invalid{
+-fx-border-color: '#FF8C8C';
+}
+
+
+.appButton{
+-fx-font-weight: bold;
+-fx-font-size: 1.25em;
+-fx-margin: 1em;
+}
+.appButton:hover{
+-fx-cursor: hand;
+-fx-background-color: '#98D59A';
+}
+
+.menuButton{
+-fx-font-size: 1.25em;
+}
+
+.welcomeText{
+-fx-font-size: 1.1em;
+}
+
+.tabPane .tab-header-background{
+-fx-background-color: '#E1FFE7';
+-fx-border-size: 0px;
+}
+
+.tabPane .tab{
+-fx-border-size: 0px;
+-fx-background-color: '#E1FFE7';
+}
+
+.tabPane .tab:selected{
+-fx-background-color: '#CCFA5A';
+
+}

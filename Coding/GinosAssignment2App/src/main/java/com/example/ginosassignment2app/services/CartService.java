@@ -1,7 +1,6 @@
 package com.example.ginosassignment2app.services;
 
 import com.example.ginosassignment2app.models.CartItem;
-import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -30,12 +29,12 @@ public class CartService implements ICartService {
         return cart;
     }
     //calculates total cost of the items
-    public float getTotal(){
-        float total = 0;
+    public double getTotal(){
+        double total = 0;
         
         for(CartItem product : cart )
         {
-            float productTotal = product.getCostGBP() * product.getQuantity();
+            double productTotal = product.getCostGBP() * product.getQuantity();
 
             total += productTotal;
         }

@@ -13,7 +13,7 @@ public class Product {
     /// Description
 
     private String productName;
-    private float costGBP;
+    private double costGBP;
 
     private List<Addition> additions;
 
@@ -26,7 +26,7 @@ public class Product {
      * @param pAdditions - The Additions Of The Product
      * @param pProductDescription - The Description Of The Product
      */
-    public Product(String pProductName, float pCostGBP, List<Addition> pAdditions, String pProductDescription) {
+    public Product(String pProductName, double pCostGBP, List<Addition> pAdditions, String pProductDescription) {
         productName = pProductName;
         costGBP = pCostGBP;
         additions = pAdditions;
@@ -45,7 +45,7 @@ public class Product {
         return productName;
     }
 
-    public float getCostGBP(){
+    public double getCostGBP(){
         return costGBP;
     }
 

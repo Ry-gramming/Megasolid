@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 
 import java.io.IOException;
 
@@ -51,6 +52,14 @@ public class AccountCreationController {
      * @param event
      */
     @FXML
+    private void clearErrors(KeyEvent event){
+        usernameInput.setStyle("");
+        passwordInput.setStyle("");
+        passwordConfirmInput.setStyle("");
+    }
+
+
+    @FXML
     private void register(ActionEvent event){
 
         //Reads user input from the GUI
@@ -58,14 +67,28 @@ public class AccountCreationController {
         String password = passwordInput.getText();
         String confirm =  passwordConfirmInput.getText();
 
+        if(username.isEmpty() && password.isEmpty()){
+            showError("Please Fill in all Fields");
+            usernameInput.setStyle("-fx-border-color: '#FF8C8C';");
+            passwordInput.setStyle("-fx-border-color: '#FF8C8C';");
+            return;
+        }
         ///Check that on registration the fields are filled before continuing
-        if(username.isEmpty() || password.isEmpty() || confirm.isEmpty()){
+        else if(username.isEmpty()){
+            usernameInput.setStyle("-fx-border-color: '#FF8C8C';");
+            showError("Please Fill in all Fields");
+            return;
+        }
+        else if(password.isEmpty()){
+            passwordInput.setStyle("-fx-border-color: '#FF8C8C';");
             showError("Please Fill in all Fields");
             return;
         }
 
+
         //checks to see if the confirmPassword and password are the same
         if (!password.equals(confirm)){
+            passwordConfirmInput.setStyle("-fx-border-color: '#FF8C8C';");
             showError("Passwords do not match");
             return;
         }

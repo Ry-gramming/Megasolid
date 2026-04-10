@@ -12,7 +12,7 @@ public class User implements IUser, Recordable {
     private String username;
     private String password;
     private AccessLevel accessLevel;
-    private float loyaltyPoints;
+    private double loyaltyPoints;
 
     public User(){
 
@@ -70,7 +70,7 @@ public class User implements IUser, Recordable {
     }
 
     @Override
-    public float getLoyaltyPoints() {
+    public double getLoyaltyPoints() {
         if (accessLevel == AccessLevel.CUSTOMER){
             return loyaltyPoints;
         }
@@ -93,7 +93,7 @@ public class User implements IUser, Recordable {
 
     //allows updating loyalty points
     @Override
-    public void setLoyaltyPoints(float loyaltyPoints){
+    public void setLoyaltyPoints(double loyaltyPoints){
         this.loyaltyPoints = loyaltyPoints;
     }
 }

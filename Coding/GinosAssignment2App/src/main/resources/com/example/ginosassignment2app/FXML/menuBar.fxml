@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ToolBar  fx:id="toolBar" nodeOrientation="LEFT_TO_RIGHT" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuBarController">
+<ToolBar fx:id="toolBar"  nodeOrientation="LEFT_TO_RIGHT" styleClass="toolbar" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuBarController">
       <items>
       <HBox HBox.hgrow="ALWAYS">
          <children>
@@ -15,7 +15,7 @@
                       <Button mnemonicParsing="false" onAction="#goCart" text="Cart" />
                </children>
             </HBox>
-            <Region HBox.hgrow="ALWAYS" />
+            <Region fx:id="spacer" HBox.hgrow="ALWAYS" />
             <HBox spacing="10.0">
                <children>
                       <Button mnemonicParsing="false" onAction="#goAccount" text="Account" />

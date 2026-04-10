@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane stylesheets="styles.css"  xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.CustomerHomeController">
+<BorderPane fx:id="borderPane" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.CustomerHomeController">
 
     <top>
        <fx:include source="menuBar.fxml" />
@@ -13,47 +13,40 @@
 
        <center>
            <HBox alignment="TOP_CENTER" spacing="10.0">
-           <VBox alignment="TOP_CENTER">
-              <Label text="Welcome To Gino's, {user}" wrapText="true">
-                 <font>
-                    <Font name="System Bold" size="31.0" />
-                 </font>
+           <VBox alignment="TOP_CENTER" spacing="10">
+              <Label styleClass="title" text="Welcome To Gino's, {user}" textAlignment="CENTER" wrapText="true">
+
               </Label>
-              <TextFlow VBox.vgrow="ALWAYS" prefWidth="500">
+              <TextFlow fx:id="textFlow" VBox.vgrow="ALWAYS">
                  <children>
-                    <Text strokeType="OUTSIDE" strokeWidth="0.0" text="text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text " wrappingWidth="100.0">
-                       <font>
-                          <Font size="24.0" />
-                       </font></Text>
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="welcomeText" text="Step inside and make yourself at home—where every cup is crafted with care and every bite feels like comfort. Whether you’re here for a quick coffee, a relaxed catch-up, or a moment of calm in your day, we’re delighted to have you with us.  Fresh flavours, warm smiles, and good vibes await you.  Take a seat, unwind, and enjoy your time at Gino’s.">
+
+                    </Text>
                  </children>
               </TextFlow>
+            <GridPane alignment="CENTER" hgap="20.0" vgap="20.0">
+              <columnConstraints>
+                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" />
+                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints fillHeight="false" valignment="TOP" vgrow="SOMETIMES" />
+                <RowConstraints fillHeight="false" valignment="CENTER" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                       <Button mnemonicParsing="false" text="Logout" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                       <Button mnemonicParsing="false" onAction="#goToMenuView" text="Menu" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                       <Button mnemonicParsing="false" onAction="#goToAccountView" text="Account" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                       <Button mnemonicParsing="false" text="Preferences" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+               </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+            </GridPane>
             <HBox.margin>
                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
             </HBox.margin>
            </VBox>
-         <VBox alignment="CENTER_RIGHT" prefHeight="200.0" prefWidth="100.0">
-            <children>
-               <GridPane alignment="CENTER" minWidth="200.0" vgap="20.0">
-                 <columnConstraints>
-                   <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" />
-                   <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" />
-                 </columnConstraints>
-                 <rowConstraints>
-                   <RowConstraints fillHeight="false" valignment="TOP" vgrow="SOMETIMES" />
-                   <RowConstraints fillHeight="false" valignment="CENTER" vgrow="SOMETIMES" />
-                 </rowConstraints>
-                  <children>
-                          <Button mnemonicParsing="false" text="Logout" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                          <Button mnemonicParsing="false" onAction="#goToMenuView" text="Menu" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                          <Button mnemonicParsing="false" onAction="#goToAccountView" text="Account" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                          <Button mnemonicParsing="false" text="Preferences" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                  </children>
-                  <opaqueInsets>
-                     <Insets />
-                  </opaqueInsets>
-               </GridPane>
-            </children>
-         </VBox>
            </HBox>
        </center>
 </BorderPane>

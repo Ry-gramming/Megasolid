@@ -1,10 +1,8 @@
 package com.example.ginosassignment2app.models;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
@@ -24,7 +22,7 @@ public class Transaction implements Comparable<Transaction>, Recordable {
     @JsonProperty ("products")
     private List<CartItem> products;
     @JsonProperty ("costGBP")
-    private float costGBP;
+    private double costGBP;
 
     public Transaction(){
 
@@ -37,7 +35,7 @@ public class Transaction implements Comparable<Transaction>, Recordable {
      * @param pProducts - The products purchased including additions
      * @param pCostGBP - The cost of the transaction
      */
-    public Transaction(String pCustomerID, Date transactionTime, List<CartItem> pProducts, float pCostGBP) {
+    public Transaction(String pCustomerID, Date transactionTime, List<CartItem> pProducts, double pCostGBP) {
         customerID = pCustomerID;
         this.transactionTime = transactionTime;
         this.products = pProducts;
@@ -74,11 +72,15 @@ public class Transaction implements Comparable<Transaction>, Recordable {
      * The getter for the costGBP
      * @return - The costGBP
      */
-    public float getCostGBP()
+    public double getCostGBP()
     {
         return costGBP;
     }
 
+    public String toString(){
+        String cost = String.format("£%.2f", costGBP);
+        return "Customer: " + customerID + ", Date: " + transactionTime + ", " + cost;
+    }
 
     /**
      * This method is used to sort the transaction list by date

@@ -12,6 +12,7 @@ module com.example.ginosassignment2app {
     requires jdk.compiler;
     requires java.naming;
     requires jbcrypt;
+    requires java.desktop;
 
     opens com.example.ginosassignment2app to javafx.fxml;
     exports com.example.ginosassignment2app;

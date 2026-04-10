@@ -9,7 +9,7 @@ import javafx.collections.ObservableList;
 public interface ICartService {
     ObservableList<CartItem> getItems();
 
-    float getTotal();
+    double getTotal();
 
     void add(CartItem selectedProduct);
 

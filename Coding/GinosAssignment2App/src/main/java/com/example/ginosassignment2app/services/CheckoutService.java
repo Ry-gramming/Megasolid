@@ -38,7 +38,7 @@ public class CheckoutService implements ICheckoutService {
             return new PaymentResponse(false, "My Account Temporarily Unavailable");
         }
 
-        float total = cartService.getTotal();
+        double total = cartService.getTotal();
         Transaction t = new Transaction(
                 sessionManager.getCurrentUser().getUsername(),
                 new Date(),
@@ -46,7 +46,7 @@ public class CheckoutService implements ICheckoutService {
                 total);
         transactionLogService.logTransaction(t);
         
-        float earned = loyaltyService.addLoyaltyPoints(total);
+        double earned = loyaltyService.addLoyaltyPoints(total);
         String message = "Pending Cash Payment";
         if (earned > 0) {
             message += String.format(". You earned %.2f loyalty points!", earned);
@@ -66,7 +66,7 @@ public class CheckoutService implements ICheckoutService {
             return new PaymentResponse(false, "Transaction Failed");
         }
 
-        float total = cartService.getTotal();
+        double total = cartService.getTotal();
         Transaction t = new Transaction(
                 sessionManager.getCurrentUser().getUsername(),
                 new Date(),
@@ -74,7 +74,7 @@ public class CheckoutService implements ICheckoutService {
                 total);
         transactionLogService.logTransaction(t);
 
-        float earned = loyaltyService.addLoyaltyPoints(total);
+        double earned = loyaltyService.addLoyaltyPoints(total);
         String message = "Payment Successful";
         if (earned > 0) {
             message += String.format(". You earned %.2f loyalty points!", earned);
