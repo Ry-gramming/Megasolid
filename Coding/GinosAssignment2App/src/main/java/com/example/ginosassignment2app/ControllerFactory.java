@@ -25,16 +25,17 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
     public Object call(Class<?> controllerType)
     {
         if (controllerType == AccountCreationController.class) return new AccountCreationController(serviceContainer.getAccountCreationService());
-        if (controllerType == AccountManagementController.class) return new AccountManagementController(serviceContainer.getAccountManagementService(), serviceContainer.getLoyaltyService(),serviceContainer.getSessionManager());
+        if (controllerType == AccountManagementController.class) return new AccountManagementController(serviceContainer.getAccountManagementService(), serviceContainer.getLoyaltyService(),serviceContainer.getSessionController());
         if (controllerType == CheckoutController.class) return new CheckoutController(serviceContainer.getCheckoutService(), serviceContainer.getCartService());
-        if (controllerType == AdminHomeController.class) return new AdminHomeController(serviceContainer.getSessionManager());
-        if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer.getSessionManager());
-        if (controllerType == LoginController.class) return new LoginController(serviceContainer.getAuthenticationService(),serviceContainer.getSessionManager());
+        if (controllerType == AdminHomeController.class) return new AdminHomeController(serviceContainer.getSessionController());
+        if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer.getSessionController());
+        if (controllerType == LoginController.class) return new LoginController(serviceContainer.getAuthenticationService(),serviceContainer.getSessionController());
         if (controllerType == MenuController.class) return new MenuController(serviceContainer.getMenuService(),serviceContainer.getCartService());
         if (controllerType == WelcomeController.class) return  new WelcomeController();
-        if (controllerType == TransactionViewController.class) return new TransactionViewController(serviceContainer.getTransactionLogService(),serviceContainer.getSessionManager(), serviceContainer.getTransactionViewService());
-        if (controllerType == MenuBarController.class) return new MenuBarController(serviceContainer.getSessionManager());
+        if (controllerType == TransactionViewController.class) return new TransactionViewController(serviceContainer.getTransactionLogService(),serviceContainer.getSessionController(), serviceContainer.getTransactionViewService());
+        if (controllerType == MenuBarController.class) return new MenuBarController(serviceContainer.getSessionController());
         if (controllerType == CartController.class) return new CartController(serviceContainer.getCartService());
-        return null;
+
+        throw new RuntimeException("No Controller found for " + controllerType.getName());
     }
 }

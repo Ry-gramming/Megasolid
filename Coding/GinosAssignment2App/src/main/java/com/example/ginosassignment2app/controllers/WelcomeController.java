@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.utils.JSONReader;
@@ -18,6 +19,8 @@ import java.util.List;
  * This is the first screen present on application load.
  */
 public class WelcomeController {
+    private final SceneManager sceneManager = App.getSceneManager();
+
 
     public WelcomeController() {}
 
@@ -30,7 +33,7 @@ public class WelcomeController {
     private void proceedToLogin(ActionEvent event){
         System.out.println("clicked");
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/login.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/login.fxml");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -45,7 +48,7 @@ public class WelcomeController {
     private void proceedToRegister(ActionEvent event){
         System.out.println("clicked");
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/register.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/register.fxml");
         } catch (IOException e) {
             e.printStackTrace();
         }

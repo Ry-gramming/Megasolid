@@ -1,5 +1,7 @@
 package com.example.ginosassignment2app.controllers;
 
+import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.IMenuService;
@@ -20,6 +22,8 @@ public class MenuController {
     private IMenuService menuService;
     private ICartService cartService;
     private ProductController productController;
+    private final SceneManager sceneManager = App.getSceneManager();
+
 
     public MenuController(IMenuService pMenuService, ICartService pCartService) {
         this.menuService = pMenuService;

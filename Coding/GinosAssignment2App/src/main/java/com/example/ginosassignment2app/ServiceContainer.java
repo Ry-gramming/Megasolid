@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  */
 public class ServiceContainer {
 
+    //Concrete Services
 
     //Declares Interface Variables for each service
     private final IAuthenticationService authenticationService;
@@ -23,9 +24,11 @@ public class ServiceContainer {
     private final ITransactionLogService transactionLogService;
     private final IMenuService menuService;
     private final ILoyaltyService loyaltyService;
-    private final SessionManager sessionManager;
+    private final ISessionManager sessionController;
+    private final IUserController userController;
     private final ICartService cartService;
-    private final TransactionViewService transactionViewService;
+    private final ITransactionViewService transactionViewService;
+
 
 
 
@@ -43,18 +46,26 @@ public class ServiceContainer {
      */
     public ServiceContainer() {
 
-        sessionManager = new SessionManager();
-        accountManagementService = new AccountManagementService(sessionManager);
+        //Instantiates all services
+        SessionManager sessionManager = new SessionManager();
+
+        //SessionController is able to get the current user and logout the current user, it cant set the user.
+        sessionController = sessionManager;
+
+        //userController is the only class able to change the current user. only used by authenication service.
+        userController = sessionManager;
+
+        accountManagementService = new AccountManagementService(sessionController);
         cartService = new CartService();
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
-        transactionViewService = new TransactionViewService(jsonReader);
-        accountCreationService = new AccountCreationService(jsonReader, jsonWriter,sessionManager);
-        transactionLogService = new TransactionLogService(jsonReader, jsonWriter,sessionManager);
-        authenticationService = new AuthenticatorService(jsonReader,sessionManager);
-        menuService = new MenuService(jsonReader,sessionManager);
-        loyaltyService = new LoyaltyService(sessionManager, jsonReader, jsonWriter);
-        checkoutService = new CheckoutService(sessionManager, cartService, transactionLogService, loyaltyService);
+        transactionViewService = new TransactionViewService();
+        accountCreationService = new AccountCreationService(jsonReader, jsonWriter,sessionController);
+        transactionLogService = new TransactionLogService(jsonReader, jsonWriter);
+        authenticationService = new AuthenticatorService(jsonReader,userController);
+        menuService = new MenuService(jsonReader,sessionController);
+        loyaltyService = new LoyaltyService(sessionController, jsonReader, jsonWriter);
+        checkoutService = new CheckoutService(sessionController, cartService, transactionLogService, loyaltyService);
     }
 
 
@@ -109,9 +120,10 @@ public class ServiceContainer {
 
     public ILoyaltyService getLoyaltyService(){return loyaltyService;}
 
-    public ISessionManager getSessionManager(){return sessionManager;}
+    public ISessionManager getSessionController(){return sessionController;}
+
 
     public ICartService getCartService() {return cartService;}
 
-    public TransactionViewService getTransactionViewService() {return transactionViewService;}
+    public ITransactionViewService getTransactionViewService() {return transactionViewService;}
 }

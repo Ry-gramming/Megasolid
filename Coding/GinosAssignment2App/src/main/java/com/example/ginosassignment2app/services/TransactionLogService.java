@@ -35,7 +35,7 @@ public class TransactionLogService implements ITransactionLogService {
      * @param fileWriter     - Takes a IFileWriter object defined in the service container
      * @param sessionManager
      */
-    public TransactionLogService(IFileReader fileReader, IFileWriter fileWriter, ISessionManager sessionManager) {
+    public TransactionLogService(IFileReader fileReader, IFileWriter fileWriter) {
         this.fileReader = fileReader;
         this.fileWriter = fileWriter;
     }
@@ -62,7 +62,7 @@ public class TransactionLogService implements ITransactionLogService {
      * This is a private method to generate a List of transaction objects using the existing transactison log.
      * @return A list of transactions currently stored in the JSON
      */
-    public List<Transaction> generateTransactionList() throws NullPointerException{
+    public List<Transaction> generateTransactionList(){
 
         try {
             List<Transaction> transactions;
@@ -74,8 +74,7 @@ public class TransactionLogService implements ITransactionLogService {
             return transactions;
         }catch (IOException e){
 
-
-            return null;
+            return List.of();
         }
     }
 }

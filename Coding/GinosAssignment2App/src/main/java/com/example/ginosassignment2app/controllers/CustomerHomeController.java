@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.models.Transaction;
@@ -24,6 +25,8 @@ import java.util.List;
 public class CustomerHomeController  {
 
     private ISessionManager sessionManager;
+    private final SceneManager sceneManager = App.getSceneManager();
+
 
     @FXML
     private TextFlow textFlow;
@@ -52,7 +55,7 @@ public class CustomerHomeController  {
         updateTextWrap();
         if(sessionManager.getCurrentUser() == null){
             try {
-                App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+                sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
             }catch (IOException e){
                 e.printStackTrace();
             }
@@ -67,7 +70,7 @@ public class CustomerHomeController  {
     @FXML
     private void goToAccountView(ActionEvent actionEvent){
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -81,7 +84,7 @@ public class CustomerHomeController  {
     @FXML
     private void goToMenuView(ActionEvent actionEvent){
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
         }catch (IOException e){
             e.printStackTrace();
         }

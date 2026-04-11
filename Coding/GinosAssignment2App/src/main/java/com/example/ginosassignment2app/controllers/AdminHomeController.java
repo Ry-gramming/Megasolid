@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.fxml.FXML;
@@ -17,6 +18,7 @@ import java.io.IOException;
 public class AdminHomeController {
 
     private final ISessionManager sessionManager;
+    private final SceneManager sceneManager = App.getSceneManager();
 
     public AdminHomeController(ISessionManager pSessionManager) {
         ///  RYAN MAINLY (Transaction VIEW)
@@ -42,7 +44,7 @@ public class AdminHomeController {
         updateTextWrap();
         if (sessionManager.getCurrentUser() == null){
             try {
-                App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+                sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
             }catch (IOException e){
                 e.printStackTrace();
             }
@@ -56,7 +58,7 @@ public class AdminHomeController {
     @FXML
     private void goToTransactionViewer(){
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/transactionViewer.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/transactionViewer.fxml");
         }catch (IOException e){
             e.printStackTrace();
         }

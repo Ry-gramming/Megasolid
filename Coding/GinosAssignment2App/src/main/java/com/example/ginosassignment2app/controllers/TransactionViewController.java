@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.TransactionViewService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+import com.example.ginosassignment2app.services.interfaces.ITransactionViewService;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 
@@ -18,7 +19,7 @@ public class TransactionViewController {
 
     private final ITransactionLogService transactionLogService;
     private final ISessionManager sessionManager;
-    private TransactionViewService transactionViewService;
+    private final ITransactionViewService transactionViewService;
 
 
     /**
@@ -26,7 +27,7 @@ public class TransactionViewController {
      * @param pTransactionLogService - The ITransactionLogService object from the service container
      * @param pSessionManager - The ISessionManager object from the service container
      */
-    public  TransactionViewController(ITransactionLogService pTransactionLogService, ISessionManager pSessionManager, TransactionViewService transactionViewService)
+    public  TransactionViewController(ITransactionLogService pTransactionLogService, ISessionManager pSessionManager, ITransactionViewService transactionViewService)
     {
         this.transactionLogService = pTransactionLogService;
         this.sessionManager = pSessionManager;

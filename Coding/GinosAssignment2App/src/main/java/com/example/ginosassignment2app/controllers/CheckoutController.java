@@ -1,5 +1,6 @@
 package com.example.ginosassignment2app.controllers;
 
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.PaymentResponse;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
@@ -19,6 +20,8 @@ public class CheckoutController {
 
     private final ICheckoutService checkoutService;
     private final ICartService cartService;
+    private final SceneManager sceneManager = App.getSceneManager();
+
 
     @FXML
     private VBox mainVBox;
@@ -72,7 +75,7 @@ public class CheckoutController {
 
             returnDelay.setOnFinished(e -> {
                 try {
-                    App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+                    sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
                 } catch (IOException ex)
                 {
                     ex.printStackTrace();
@@ -86,7 +89,7 @@ public class CheckoutController {
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
         delay.setOnFinished(e -> {
             try {
-                App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
+                sceneManager.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
@@ -134,7 +137,7 @@ public class CheckoutController {
                 PauseTransition returnDelay = new PauseTransition(Duration.seconds(2));
                 returnDelay.setOnFinished(ev -> {
                     try {
-                        App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
+                        sceneManager.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
                     } catch (IOException ex) {
                         ex.printStackTrace();
                     }
@@ -148,7 +151,7 @@ public class CheckoutController {
     @FXML
     private void handleBack() {
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/cart.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/cart.fxml");
         }catch (IOException e){
             e.printStackTrace();
         }

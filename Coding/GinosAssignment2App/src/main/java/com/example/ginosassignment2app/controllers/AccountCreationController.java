@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.event.ActionEvent;
@@ -17,6 +18,7 @@ import java.io.IOException;
  */
 public class AccountCreationController {
     private final IAccountCreationService accountCreationService;
+    private final SceneManager sceneManager = App.getSceneManager();
 
     /**
      * This constructor retrieves the services from the service container and assigns them to the controller variables.
@@ -110,7 +112,7 @@ public class AccountCreationController {
         }
         showSuccess("Account created successfully!");
         try {
-            App.changeScene("FXML/customerHome.fxml");
+            sceneManager.changeScene("FXML/customerHome.fxml");
         }catch (IOException e)
         {
             /// Add Error code here

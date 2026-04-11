@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
@@ -29,6 +30,7 @@ public class AccountManagementController {
     private final IAccountManagementService accountManagementService;
     private final ILoyaltyService loyaltyService;
     private final ISessionManager sessionManager;
+    private final SceneManager sceneManager = App.getSceneManager();
 
     /**
      * This constructor retrieves the services from the service container and assigns them to the controller variables.
@@ -60,7 +62,7 @@ public class AccountManagementController {
         fontSlider.setMin(16);
         fontSlider.setMax(32);
         fontSlider.setBlockIncrement(8);
-        fontSlider.setValue(App.getFontSize());
+        fontSlider.setValue(sceneManager.getFontSize());
 
 
 
@@ -69,7 +71,7 @@ public class AccountManagementController {
             @Override
             public void changed(ObservableValue<? extends Number> observable,Number oldValue, Number newValue)
             {
-                App.changeFontSize(newValue.intValue());
+                sceneManager.changeFontSize(newValue.intValue());
             }
         });
     }
@@ -109,7 +111,7 @@ public class AccountManagementController {
         sessionManager.logout();
         try
         {
-            App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
         }catch (IOException e)
         {
 

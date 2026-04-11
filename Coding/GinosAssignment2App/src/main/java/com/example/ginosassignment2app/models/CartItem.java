@@ -44,14 +44,14 @@ public class CartItem {
     public double getCostGBP(){
         double cost = costGBP;
         if(fromJSON){
-            return cost * quantity;
+            return cost;
         }
         if(additions != null){
             for (Addition addition : additions) {
                 cost += addition.getAdditionCost();
             }
         }
-        return cost * quantity;
+        return cost;
     }
 
     public int getQuantity(){

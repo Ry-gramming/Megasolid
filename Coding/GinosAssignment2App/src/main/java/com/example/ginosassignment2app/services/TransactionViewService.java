@@ -2,19 +2,16 @@ package com.example.ginosassignment2app.services;
 
 import com.example.ginosassignment2app.models.Addition;
 import com.example.ginosassignment2app.models.CartItem;
-import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.models.Transaction;
-import com.example.ginosassignment2app.utils.IFileReader;
+import com.example.ginosassignment2app.services.interfaces.ITransactionViewService;
+
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class TransactionViewService {
-    
-    private final IFileReader fileReader;
+public class TransactionViewService implements ITransactionViewService {
 
-    public TransactionViewService(IFileReader pFleReader) {
-        fileReader = pFleReader;
+    public TransactionViewService() {
     }
     
     public List<String> getFormattedTransaction(Transaction transaction) {
@@ -32,7 +29,7 @@ public class TransactionViewService {
 
             String formattedItem = STR."""
                     Product Name: \{productName} : Cost: \{cost}
-                    Quanity: \{quantity}
+                    Quantity: \{quantity}
                     Additions: \{product.getAdditions()}
                    """;
 
@@ -42,7 +39,7 @@ public class TransactionViewService {
 
 
         return formattedTransaction;
-    }catch (NullPointerException e){
+    }catch (NullPointerException e ){
         return List.of("No Transactions Found");
     }
     }

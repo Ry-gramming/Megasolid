@@ -2,6 +2,7 @@ package com.example.ginosassignment2app.controllers;
 
 
 import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.AccessLevel;
 import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
@@ -23,6 +24,7 @@ public class LoginController
 {
     private final IAuthenticationService authenticationService;
     private final ISessionManager sessionManager;
+    private final SceneManager sceneManager = App.getSceneManager();
 
     /**
      * write in here what is happening here
@@ -84,14 +86,14 @@ public class LoginController
 
         if (user.getAccessLevel() == AccessLevel.CUSTOMER){
             try {
-                App.changeScene("FXML/customerHome.fxml");
+                sceneManager.changeScene("FXML/customerHome.fxml");
             }catch (Exception e){
                 e.printStackTrace();
             }
         }
         if (user.getAccessLevel() == AccessLevel.ADMIN){
             try {
-                App.changeScene("FXML/adminHome.fxml");
+                sceneManager.changeScene("FXML/adminHome.fxml");
             }catch (IOException e){
                 e.printStackTrace();
             }

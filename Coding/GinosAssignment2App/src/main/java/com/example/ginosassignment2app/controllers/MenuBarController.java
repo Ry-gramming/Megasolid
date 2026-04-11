@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.fxml.FXML;
@@ -17,6 +18,8 @@ import java.io.IOException;
 public class MenuBarController{
 
     private final ISessionManager sessionManager;
+    private final SceneManager sceneManager = App.getSceneManager();
+
 
     @FXML
     public ToolBar toolBar;
@@ -55,7 +58,7 @@ public class MenuBarController{
     @FXML
     private void goHome(){
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
         }catch (IOException e){
 
         }
@@ -64,7 +67,7 @@ public class MenuBarController{
     @FXML
     private void goMenu(){
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -78,7 +81,7 @@ public class MenuBarController{
     @FXML
     private void goCart(){
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/cart.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/cart.fxml");
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -91,7 +94,7 @@ public class MenuBarController{
     @FXML
     private void goAccount(){
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -105,7 +108,7 @@ public class MenuBarController{
     private void logout(){
         sessionManager.logout();
         try {
-            App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
         }catch (IOException e){
             e.printStackTrace();
         }
