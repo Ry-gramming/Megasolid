@@ -1,6 +1,7 @@
 package com.example.ginosassignment2app.services;
 
 import com.example.ginosassignment2app.models.IUser;
+import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.IUserController;
 
@@ -24,7 +25,7 @@ public class SessionManager implements ISessionManager, IUserController {
     @Override
     public void updateUser(IUser pCurrentUser)
     {
-        this.currentUser = pCurrentUser;
+        this.currentUser = new User(pCurrentUser);
 
     }
 

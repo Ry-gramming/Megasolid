@@ -11,8 +11,8 @@
             <HBox fillHeight="false" spacing="10.0">
                <children>
                       <Button mnemonicParsing="false" onAction="#goHome" text="Home" />
-                      <Button mnemonicParsing="false" onAction="#goMenu" text="Menu" />
-                      <Button mnemonicParsing="false" onAction="#goCart" text="Cart" />
+                      <Button fx:id="menuBtn" mnemonicParsing="false" onAction="#goMenu" text="Menu" />
+                      <Button fx:id="cartBtn" mnemonicParsing="false" onAction="#goCart" text="Cart" />
                </children>
             </HBox>
             <Region fx:id="spacer" HBox.hgrow="ALWAYS" />

@@ -5,6 +5,7 @@ import com.example.ginosassignment2app.models.PaymentResponse;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.ICheckoutService;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -75,7 +76,7 @@ public class CheckoutController {
 
             returnDelay.setOnFinished(e -> {
                 try {
-                    sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+                    sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
                 } catch (IOException ex)
                 {
                     ex.printStackTrace();
@@ -89,7 +90,7 @@ public class CheckoutController {
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
         delay.setOnFinished(e -> {
             try {
-                sceneManager.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
+                sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
@@ -137,7 +138,7 @@ public class CheckoutController {
                 PauseTransition returnDelay = new PauseTransition(Duration.seconds(2));
                 returnDelay.setOnFinished(ev -> {
                     try {
-                        sceneManager.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
+                        sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
                     } catch (IOException ex) {
                         ex.printStackTrace();
                     }
@@ -151,7 +152,7 @@ public class CheckoutController {
     @FXML
     private void handleBack() {
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/cart.fxml");
+            sceneManager.changeScene(GlobalValues.CART_FXML);
         }catch (IOException e){
             e.printStackTrace();
         }

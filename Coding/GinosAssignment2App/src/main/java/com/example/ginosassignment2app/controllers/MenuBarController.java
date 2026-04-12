@@ -2,10 +2,14 @@ package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
+import com.example.ginosassignment2app.models.AccessLevel;
+import com.example.ginosassignment2app.services.SessionManager;
 import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.Region;
 
@@ -23,6 +27,12 @@ public class MenuBarController{
 
     @FXML
     public ToolBar toolBar;
+
+    @FXML
+    private Button menuBtn;
+
+    @FXML
+    private Button cartBtn;
 
     @FXML
     private Region spacer;
@@ -49,8 +59,13 @@ public class MenuBarController{
         if(sessionManager.getCurrentUser() == null){
             toolBar.isDisable();
         }
-    }
+        if(sessionManager.getCurrentUser().getAccessLevel() == AccessLevel.ADMIN){
+            cartBtn.setManaged(false);
+            menuBtn.setManaged(false);
 
+        }
+
+    }
     /**
      * This method is executed when the user clicks the home button.
      * The user is redirected to the customer home screen.
@@ -58,7 +73,11 @@ public class MenuBarController{
     @FXML
     private void goHome(){
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/customerHome.fxml");
+            if(sessionManager.getCurrentUser().getAccessLevel() == AccessLevel.ADMIN){
+                sceneManager.changeScene(GlobalValues.ADMIN_HOME_FXML);
+                return;
+            }
+            sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
         }catch (IOException e){
 
         }
@@ -67,7 +86,7 @@ public class MenuBarController{
     @FXML
     private void goMenu(){
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+            sceneManager.changeScene(GlobalValues.MENU_FXML);
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -81,7 +100,7 @@ public class MenuBarController{
     @FXML
     private void goCart(){
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/cart.fxml");
+            sceneManager.changeScene(GlobalValues.CART_FXML);
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -94,7 +113,7 @@ public class MenuBarController{
     @FXML
     private void goAccount(){
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
+            sceneManager.changeScene(GlobalValues.ACCOUNT_MANAGEMENT_FXML);
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -108,7 +127,7 @@ public class MenuBarController{
     private void logout(){
         sessionManager.logout();
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+            sceneManager.changeScene(GlobalValues.WELCOME_FXML);
         }catch (IOException e){
             e.printStackTrace();
         }

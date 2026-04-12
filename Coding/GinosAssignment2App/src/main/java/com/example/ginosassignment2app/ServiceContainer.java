@@ -1,13 +1,13 @@
 package com.example.ginosassignment2app;
 
+import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.*;
 import com.example.ginosassignment2app.services.SessionManager;
 import com.example.ginosassignment2app.services.interfaces.*;
-import com.example.ginosassignment2app.utils.IFileReader;
-import com.example.ginosassignment2app.utils.IFileWriter;
-import com.example.ginosassignment2app.utils.JSONReader;
-import com.example.ginosassignment2app.utils.JSONWriter;
+import com.example.ginosassignment2app.utils.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.util.List;
 
 /**
  * This Class Holds All Services To Be Used By Controller
@@ -28,6 +28,11 @@ public class ServiceContainer {
     private final IUserController userController;
     private final ICartService cartService;
     private final ITransactionViewService transactionViewService;
+    private final ObservableListClearer transactionViewClearer;
+
+    private final UserRepositiory userRepositiory;
+    private final MenuRepository menuRepository;
+    private final TransactionRepository transactionRepository;
 
 
 
@@ -46,6 +51,7 @@ public class ServiceContainer {
      */
     public ServiceContainer() {
 
+
         //Instantiates all services
         SessionManager sessionManager = new SessionManager();
 
@@ -59,12 +65,17 @@ public class ServiceContainer {
         cartService = new CartService();
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
-        transactionViewService = new TransactionViewService();
-        accountCreationService = new AccountCreationService(jsonReader, jsonWriter,sessionController);
-        transactionLogService = new TransactionLogService(jsonReader, jsonWriter);
-        authenticationService = new AuthenticatorService(jsonReader,userController);
-        menuService = new MenuService(jsonReader,sessionController);
-        loyaltyService = new LoyaltyService(sessionController, jsonReader, jsonWriter);
+        userRepositiory = new UserRepositiory(jsonReader,jsonWriter);
+        menuRepository = new MenuRepository(jsonReader);
+        transactionRepository = new TransactionRepository(jsonReader,jsonWriter);
+        TransactionViewService transactionViewServiceMain = new TransactionViewService(transactionRepository);
+        transactionViewService = transactionViewServiceMain;
+        transactionViewClearer = transactionViewServiceMain;
+        accountCreationService = new AccountCreationService(userRepositiory);
+        transactionLogService = new TransactionLogService(transactionRepository);
+        authenticationService = new AuthenticatorService(userRepositiory,userController);
+        menuService = new MenuService(sessionController,menuRepository);
+        loyaltyService = new LoyaltyService(sessionController, userRepositiory);
         checkoutService = new CheckoutService(sessionController, cartService, transactionLogService, loyaltyService);
     }
 
@@ -126,4 +137,11 @@ public class ServiceContainer {
     public ICartService getCartService() {return cartService;}
 
     public ITransactionViewService getTransactionViewService() {return transactionViewService;}
+
+    public List<IRepository> getRepositories(){
+        return List.of(userRepositiory, menuRepository, transactionRepository);
+    }
+    public List<ObservableListClearer> getObservableListClearers(){
+        return List.of(transactionViewClearer);
+    }
 }

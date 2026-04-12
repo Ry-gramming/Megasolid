@@ -14,6 +14,7 @@ module com.example.ginosassignment2app {
     requires jbcrypt;
     requires java.desktop;
     requires javafx.graphics;
+    requires javafx.base;
     opens com.example.ginosassignment2app to javafx.fxml;
     exports com.example.ginosassignment2app;
     exports com.example.ginosassignment2app.controllers;

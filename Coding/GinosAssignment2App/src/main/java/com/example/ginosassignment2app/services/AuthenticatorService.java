@@ -7,6 +7,7 @@ import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.IUserController;
 import com.example.ginosassignment2app.utils.Encryptor;
 import com.example.ginosassignment2app.utils.IFileReader;
+import com.example.ginosassignment2app.utils.UserRepositiory;
 
 import java.io.File;
 import java.io.IOException;
@@ -21,18 +22,18 @@ public class AuthenticatorService implements IAuthenticationService {
     /// Class will be used by the AuthenticationService
     ///
 
-    private final IFileReader fileReader;
+    private final UserRepositiory userRepositiory;
     private final IUserController sessionManager;
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
+
 
     /**
      * The constructor for the authentication service
-     * @param pFileReader - The IFileReader object defined in the service container
+     * @param
      * @param pSessionManager - The ISessionManager object from the service container
      */
-    public AuthenticatorService(IFileReader pFileReader, IUserController pSessionManager)
+    public AuthenticatorService(UserRepositiory userRepositiory, IUserController pSessionManager)
     {
-        fileReader = pFileReader;
+        this.userRepositiory = userRepositiory;
         this.sessionManager = pSessionManager;
     }
 
@@ -67,14 +68,12 @@ public class AuthenticatorService implements IAuthenticationService {
      * @throws IOException - Throws an exception if the file cannot be read
      */
     private IUser findUser(String username) throws IOException {
-            List<User> customers;
-            customers = fileReader.convertCurrentFile(User.class, file);
-            for (User customer : customers){
-                if (customer.getUsername().equals(username)){
-                    return customer;
-                }
-            }
-        return null;
+            IUser user = userRepositiory.getUser(username);
+            return user;
+    }
+
+    public void clearUsers(){
+        userRepositiory.clearMemory();
     }
 
 
@@ -94,12 +93,15 @@ public class AuthenticatorService implements IAuthenticationService {
             System.out.println(customer.getUsername());
             ///Ensures The logged-in user can be found globally
             sessionManager.updateUser(customer);
+            userRepositiory.clearMemory();
             System.out.println(sessionManager);
+
             return true;
 
         }
         else{
             System.out.println("Password does not match");
+            userRepositiory.clearMemory();
             return false;
         }
     }

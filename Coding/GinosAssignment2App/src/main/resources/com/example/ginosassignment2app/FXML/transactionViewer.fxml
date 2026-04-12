@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.TransactionViewController">
+<BorderPane fx:id="root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.TransactionViewController">
    <top> <fx:include source="menuBar.fxml" /> </top>
 
     <center>

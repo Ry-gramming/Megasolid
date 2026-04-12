@@ -7,6 +7,7 @@ import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.utils.IFileReader;
 import com.example.ginosassignment2app.utils.IFileWriter;
+import com.example.ginosassignment2app.utils.UserRepositiory;
 
 import java.io.File;
 import java.util.List;
@@ -16,21 +17,15 @@ import java.util.List;
  */
 public class LoyaltyService implements ILoyaltyService {
 
-    private ISessionManager sessionManager;
-    private final IFileReader fileReader;
-    private final IFileWriter fileWriter;
-    private final File usersFile = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
+    private final ISessionManager sessionManager;
+    private final UserRepositiory userRepositiory;
 
-    /**
-     * This constructor retrieves the sessionManager from the service container and assigns it to the controller variable.
-     * @param pSessionManager - The ISessionManager object from the service container
-     * @param fileReader - The IFileReader object from the service container
-     * @param fileWriter - The IFileWriter object from the service container
-     */
-    public LoyaltyService(ISessionManager pSessionManager, IFileReader fileReader, IFileWriter fileWriter){
-        this.sessionManager = pSessionManager;
-        this.fileReader = fileReader;
-        this.fileWriter = fileWriter;
+
+
+    public LoyaltyService(ISessionManager sessionController, UserRepositiory userRepositiory) {
+        this.sessionManager = sessionController;
+        this.userRepositiory = userRepositiory;
+
     }
 
     /***
@@ -74,14 +69,10 @@ public class LoyaltyService implements ILoyaltyService {
         System.out.println("User earned " + earnedPoints + " points");
         
         try {
-            List<User> users = fileReader.convertCurrentFile(User.class, usersFile);
-            for (User u : users) {
-                if (u.getUsername().equals(user.getUsername())) {
-                    u.setLoyaltyPoints(user.getLoyaltyPoints());
-                    break;
-                }
-            }
-            fileWriter.writeValueToJSON(users, usersFile);
+            IUser editUser = userRepositiory.getUser(user.getUsername());
+            editUser.setLoyaltyPoints(user.getLoyaltyPoints());
+            userRepositiory.updateUser();
+
         } catch (Exception e) {
             System.out.println("Error saving loyalty points to database: " + e.getMessage());
         }

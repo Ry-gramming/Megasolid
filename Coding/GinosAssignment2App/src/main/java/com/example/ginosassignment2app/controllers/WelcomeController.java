@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import com.example.ginosassignment2app.utils.JSONReader;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.event.ActionEvent;
@@ -33,7 +34,7 @@ public class WelcomeController {
     private void proceedToLogin(ActionEvent event){
         System.out.println("clicked");
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/login.fxml");
+            sceneManager.changeScene(GlobalValues.LOGIN_FXML);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -48,7 +49,7 @@ public class WelcomeController {
     private void proceedToRegister(ActionEvent event){
         System.out.println("clicked");
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/register.fxml");
+            sceneManager.changeScene(GlobalValues.REGISTER_FXML);
         } catch (IOException e) {
             e.printStackTrace();
         }

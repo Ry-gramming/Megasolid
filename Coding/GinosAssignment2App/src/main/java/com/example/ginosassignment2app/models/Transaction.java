@@ -10,7 +10,7 @@ import java.util.List;
  * This class handles the construction and of transaction objects
  * The class implements the comparable interface to allow for use of collection.sort.
  */
-public class Transaction implements Comparable<Transaction>, Recordable {
+public class Transaction implements Comparable<Transaction>, Recordable, Readable {
     /// Holds - CustomerID, TransactionTime, Items Purchased, Cost Of Purchase
 /// Variables for transaction fields
 
@@ -104,7 +104,6 @@ public class Transaction implements Comparable<Transaction>, Recordable {
 
         /// THE RETURNED NUMBER WILL ALWAYS DICTATE THE POSITION OF OBJECT T1
         /// FLIPPING THE OBJECT FLIPS MEANS THE OPPOSITE RESULT WILL BE RETURNED CAUSES A REVERSED ORDER
-        System.out.println(t2.transactionTime.compareTo(t1.transactionTime));
         return t2.getTransactionTime().compareTo(t1.getTransactionTime());
     }
 }

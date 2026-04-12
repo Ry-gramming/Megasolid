@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.ServiceContainer;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableRow;
@@ -44,7 +45,7 @@ public class AdminHomeController {
         updateTextWrap();
         if (sessionManager.getCurrentUser() == null){
             try {
-                sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+                sceneManager.changeScene(GlobalValues.WELCOME_FXML);
             }catch (IOException e){
                 e.printStackTrace();
             }
@@ -58,7 +59,7 @@ public class AdminHomeController {
     @FXML
     private void goToTransactionViewer(){
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/transactionViewer.fxml");
+            sceneManager.changeScene(GlobalValues.TRANSACTION_VIEW_FXML);
         }catch (IOException e){
             e.printStackTrace();
         }

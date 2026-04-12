@@ -1,5 +1,7 @@
 package com.example.ginosassignment2app.utils;
 
+import com.example.ginosassignment2app.models.Readable;
+import com.example.ginosassignment2app.models.Recordable;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -15,7 +17,6 @@ import java.util.List;
  */
 public class JSONReader implements IFileReader {
     private final ObjectMapper objectMapper;
-    private File file;
 
     public JSONReader(ObjectMapper objectMapper)
     {
@@ -41,9 +42,10 @@ public class JSONReader implements IFileReader {
      * @return - A list of objects created using data stored within the file
      * @param <T> - A class chosen by the method caller to indicate which type of JAVA object the store JSON objects should be created into.
      */
-    public <T> List<T> convertCurrentFile(Class<T> objectType, File file) throws IOException {
+    public <T extends Readable> List<T> convertCurrentFile(Class<T> objectType, File file) throws IOException {
 
-        List<T> jsonList;
+        try {
+            List<T> jsonList;
 
             InputStream inputStream = new FileInputStream(file);
             /// A List of Transaction Objects are stored, getTypeFactory
@@ -51,10 +53,13 @@ public class JSONReader implements IFileReader {
             /// getTypeFactory - provides a way to define generic types so jackson knows what object to create
             /// constructCollectionType - used to define Collection type and tpye of objects stored in the collection.
             jsonList = objectMapper.readValue(inputStream, objectMapper.getTypeFactory().constructCollectionType(List.class, objectType));
+
             inputStream.close();
 
             return jsonList;
-
-
+        } catch (JsonMappingException e) {
+            /// If the file is empty, an exception is thrown, catch the exception and return an empty list to prevent any null pointer exceptions
+            return new ArrayList<>();
         }
+    }
 }

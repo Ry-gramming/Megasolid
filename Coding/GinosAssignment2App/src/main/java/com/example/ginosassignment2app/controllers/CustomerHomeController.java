@@ -7,6 +7,7 @@ import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.event.ActionEvent;
@@ -55,7 +56,7 @@ public class CustomerHomeController  {
         updateTextWrap();
         if(sessionManager.getCurrentUser() == null){
             try {
-                sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+                sceneManager.changeScene(GlobalValues.WELCOME_FXML);
             }catch (IOException e){
                 e.printStackTrace();
             }
@@ -70,7 +71,7 @@ public class CustomerHomeController  {
     @FXML
     private void goToAccountView(ActionEvent actionEvent){
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/accountManagementView.fxml");
+            sceneManager.changeScene(GlobalValues.ACCOUNT_MANAGEMENT_FXML);
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -84,7 +85,7 @@ public class CustomerHomeController  {
     @FXML
     private void goToMenuView(ActionEvent actionEvent){
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+            sceneManager.changeScene(GlobalValues.PRODUCT_MENU_FXML);
         }catch (IOException e){
             e.printStackTrace();
         }

@@ -7,6 +7,7 @@ import com.example.ginosassignment2app.models.AccessLevel;
 import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -86,14 +87,16 @@ public class LoginController
 
         if (user.getAccessLevel() == AccessLevel.CUSTOMER){
             try {
-                sceneManager.changeScene("FXML/customerHome.fxml");
+                sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
             }catch (Exception e){
                 e.printStackTrace();
             }
         }
+
         if (user.getAccessLevel() == AccessLevel.ADMIN){
             try {
-                sceneManager.changeScene("FXML/adminHome.fxml");
+                System.out.println(GlobalValues.ADMIN_HOME_FXML);
+                sceneManager.changeScene(GlobalValues.ADMIN_HOME_FXML);
             }catch (IOException e){
                 e.printStackTrace();
             }

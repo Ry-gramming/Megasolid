@@ -5,7 +5,7 @@ package com.example.ginosassignment2app.models;
  * The class implements the IUser interface to allow for use of the methods defined in the interface.
  * The class implements the Recordable interface marking it as a class that can be written to a JSON file.
  */
-public class User implements IUser, Recordable {
+public class User implements IUser, Recordable, Readable {
 
     /// Holds info of current user
 
@@ -30,6 +30,12 @@ public class User implements IUser, Recordable {
         this.password = ppassword;
         this.accessLevel = paccessLevel;
         this.loyaltyPoints = pLoyaltyPoints;
+    }
+
+    public User(IUser user){
+        this.username = user.getUsername();
+        this.accessLevel = user.getAccessLevel();
+        this.loyaltyPoints = user.getLoyaltyPoints();
     }
 
     //overloaded constructor
@@ -71,12 +77,7 @@ public class User implements IUser, Recordable {
 
     @Override
     public double getLoyaltyPoints() {
-        if (accessLevel == AccessLevel.CUSTOMER){
-            return loyaltyPoints;
-        }
-        else{
-            return 0;
-        }
+        return loyaltyPoints;
     }
 
     //Setters - Korben (will set up javadocs at somepoint)

@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
-public class CartItem {
+public class CartItem implements Readable {
 
     @JsonProperty("productName")
     private String productName;

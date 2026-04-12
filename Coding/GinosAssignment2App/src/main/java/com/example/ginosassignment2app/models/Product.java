@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * This class is used to create product objects
  */
-public class Product {
+public class Product implements Readable {
     /// HOLDS PRODUCTS INFORMATION
     /// COST
     /// NAME

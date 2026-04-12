@@ -2,10 +2,12 @@ package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
+import com.example.ginosassignment2app.StyleManager;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -31,6 +33,7 @@ public class AccountManagementController {
     private final ILoyaltyService loyaltyService;
     private final ISessionManager sessionManager;
     private final SceneManager sceneManager = App.getSceneManager();
+    private final StyleManager styleManager = sceneManager.getStyleManager();
 
     /**
      * This constructor retrieves the services from the service container and assigns them to the controller variables.
@@ -62,16 +65,14 @@ public class AccountManagementController {
         fontSlider.setMin(16);
         fontSlider.setMax(32);
         fontSlider.setBlockIncrement(8);
-        fontSlider.setValue(sceneManager.getFontSize());
-
-
+        fontSlider.setValue(styleManager.getFontSize());
 
         /// https://www.geeksforgeeks.org/java/javafx-slider-class/
         fontSlider.valueProperty().addListener(new ChangeListener<Number>() {
             @Override
             public void changed(ObservableValue<? extends Number> observable,Number oldValue, Number newValue)
             {
-                sceneManager.changeFontSize(newValue.intValue());
+                styleManager.changeFontSize(newValue.intValue());
             }
         });
     }
@@ -111,7 +112,7 @@ public class AccountManagementController {
         sessionManager.logout();
         try
         {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+            sceneManager.changeScene(GlobalValues.WELCOME_FXML);
         }catch (IOException e)
         {
 

@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -112,7 +113,7 @@ public class AccountCreationController {
         }
         showSuccess("Account created successfully!");
         try {
-            sceneManager.changeScene("FXML/customerHome.fxml");
+            sceneManager.changeScene(GlobalValues.LOGIN_FXML);
         }catch (IOException e)
         {
             /// Add Error code here

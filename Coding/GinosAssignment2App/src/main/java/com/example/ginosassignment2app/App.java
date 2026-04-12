@@ -26,11 +26,12 @@ public class App extends Application {
     public void start(Stage stage) {
         try{
 
+
             ServiceContainer serviceContainer = new ServiceContainer();
             ControllerFactory controllerFactory = new ControllerFactory(serviceContainer);
 
 
-            sceneManager = new SceneManager(stage, controllerFactory);
+            sceneManager = new SceneManager(stage, controllerFactory,serviceContainer);
             sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
             stage.setTitle("Gino's Cafe");
             stage.setResizable(true);

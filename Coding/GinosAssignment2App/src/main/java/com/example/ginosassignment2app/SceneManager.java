@@ -1,23 +1,44 @@
 package com.example.ginosassignment2app;
 
+import com.example.ginosassignment2app.utils.ObservableListClearer;
+import com.example.ginosassignment2app.utils.IRepository;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.stage.Stage;
-import javafx.util.Callback;
 
 import java.io.IOException;
+import java.util.List;
 
 public class SceneManager {
+    private boolean firstLoad = true;
     private final Stage stage;
     private final ControllerFactory controllerFactory;
-    private static String fontSize = "32px";
-    public SceneManager(Stage stage, ControllerFactory controllerFactory) {
-        this.stage = stage;
-        this.controllerFactory = controllerFactory;
+    private final StyleManager styleManager;
+    private final ServiceContainer serviceContainer;
+    private List<IRepository> repositories;
+    private List<ObservableListClearer> observableListClearers;
+    public SceneManager(Stage pStage, ControllerFactory pControllerFactory, ServiceContainer pServiceContainer) {
+        this.stage = pStage;
+        this.controllerFactory = pControllerFactory;
+        styleManager = new StyleManager(stage);
+        serviceContainer = pServiceContainer;
+        repositories = serviceContainer.getRepositories();
+        observableListClearers = serviceContainer.getObservableListClearers();
+
     }
 
     public void changeScene(String fxml) throws IOException {
         try {
+
+            for (IRepository repository : repositories) {
+                repository.clearMemory();
+            }
+
+            for (ObservableListClearer observableListClearer : observableListClearers) {
+                observableListClearer.clearList();
+            }
+
+
             /// Loads the fxml file
             FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml));
 
@@ -27,7 +48,7 @@ public class SceneManager {
             /// Stores the parent node of the scene graph in root
             Parent root = fxmlLoader.load();
 
-            root.setStyle("-fx-font-size: " + fontSize + ";");
+            root.setStyle("-fx-font-size: " + styleManager.getFontSize() + ";");
             /// Creates a scene using the parent node
 
 
@@ -56,24 +77,14 @@ public class SceneManager {
         }catch (IOException e){
             e.printStackTrace();
         }
-    }
-
-    public void changeFontSize(int size) {
-        fontSize = size +"px";
-        if (stage.getScene() != null){
-            stage.getScene().getRoot().setStyle("-fx-font-size: " + fontSize);
-            if(!stage.isMaximized()){
-                stage.sizeToScene();
-                stage.centerOnScreen();
-            }
-        }
+        firstLoad = false;
     }
 
     public boolean isMaximized() {
         return stage.isMaximized();
     }
 
-    public int getFontSize() {
-        return Integer.parseInt(fontSize.replace("px", ""));
+    public StyleManager getStyleManager() {
+        return styleManager;
     }
 }

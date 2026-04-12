@@ -4,6 +4,8 @@ import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.CartItem;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
+import com.example.ginosassignment2app.utils.ObservableListClearer;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -70,7 +72,7 @@ public class CartController {
     private void goToCheckout()
     {
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/checkoutView.fxml");
+            sceneManager.changeScene(GlobalValues.CHECKOUT_VIEW_FXML);
         }catch (IOException e){
 
         }
@@ -78,9 +80,10 @@ public class CartController {
     @FXML
     private void backToMenu(){
         try {
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/productMenu.fxml");
+            sceneManager.changeScene(GlobalValues.PRODUCT_MENU_FXML);
         }catch (IOException e){
             e.printStackTrace();
         }
     }
+
 }

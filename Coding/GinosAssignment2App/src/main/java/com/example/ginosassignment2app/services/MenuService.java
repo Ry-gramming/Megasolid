@@ -1,14 +1,12 @@
 package com.example.ginosassignment2app.services;
 
-import com.example.ginosassignment2app.models.Addition;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.IMenuService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.utils.IFileReader;
+import com.example.ginosassignment2app.utils.MenuRepository;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class MenuService implements IMenuService {
@@ -20,14 +18,14 @@ public class MenuService implements IMenuService {
     /// ALL CART RELATED CODE WITHIN THIS CLASS WILL BE CHANGED. I WILL MAKE A SEPERATE CART PAGE TO DISPLAY THE CART AND THEN TO REDIRECT TO CHECKOUT
     /// CURRENT CART DOESNT ACTUALLY DISPLAY ANYWHERE
 
-    private final IFileReader fileReader;
+    private final MenuRepository menuRepository;
 
     private List<Product> products;
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Products.JSON");
 
 
-    public MenuService(IFileReader fileReader, ISessionManager sessionManager) {
-        this.fileReader = fileReader;
+    public MenuService(ISessionManager sessionManager, MenuRepository menuRepository) {
+        this.menuRepository = menuRepository;
         loadProductsFromFile();
     }
 
@@ -35,8 +33,8 @@ public class MenuService implements IMenuService {
     private void loadProductsFromFile(){
         try{
             //uses interface method to convert the JSON into project objects
-            products = fileReader.convertCurrentFile(Product.class, file);
-        } catch(IOException e){
+            products = menuRepository.getProducts();
+        } catch(Exception e){
             //print errors if reading fails
             e.printStackTrace();
             //fallback to empty list to prevent any null pointer exceptions

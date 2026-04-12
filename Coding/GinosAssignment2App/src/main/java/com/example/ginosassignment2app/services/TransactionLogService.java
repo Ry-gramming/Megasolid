@@ -5,6 +5,9 @@ import com.example.ginosassignment2app.utils.IFileReader;
 import com.example.ginosassignment2app.utils.IFileWriter;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+import com.example.ginosassignment2app.utils.TransactionRepository;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import java.io.*;
 import java.util.Collections;
@@ -21,23 +24,14 @@ public class TransactionLogService implements ITransactionLogService {
     /// Ryan
     ///
 
-    private final IFileWriter fileWriter;
-    private final IFileReader fileReader;
+    private final TransactionRepository transactionRepository;
 
     /// SET The file to be used for logging (This could be changed if another file was used)
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Transactions.JSON");
 
 
-    /**
-     * TransctionLog Service Constructor
-     *
-     * @param fileReader     - Takes a IFileReader object defined in the service container
-     * @param fileWriter     - Takes a IFileWriter object defined in the service container
-     * @param sessionManager
-     */
-    public TransactionLogService(IFileReader fileReader, IFileWriter fileWriter) {
-        this.fileReader = fileReader;
-        this.fileWriter = fileWriter;
+    public TransactionLogService(TransactionRepository pTransactionRepository) {
+        this.transactionRepository = pTransactionRepository;
     }
 
     /**
@@ -47,14 +41,10 @@ public class TransactionLogService implements ITransactionLogService {
      */
     public String logTransaction(Transaction transaction) {
         try {
-            List<Transaction> transactions;
-            transactions = generateTransactionList();
-            transactions.add(transaction);
-
-            fileWriter.writeValueToJSON(transactions, file);
+            transactionRepository.addTransaction(transaction);
             return "TransactionLog Successfully Created";
-        }catch (IOException e){
-            return "Unable to Log Transaction";
+        } catch (Exception e) {
+            return "TransactionLog Failed To Be Created";
         }
     }
 
@@ -64,17 +54,7 @@ public class TransactionLogService implements ITransactionLogService {
      */
     public List<Transaction> generateTransactionList(){
 
-        try {
-            List<Transaction> transactions;
-            transactions = fileReader.convertCurrentFile(Transaction.class, file);
+        return transactionRepository.getTransactions();
 
-            ///Sorts the transaction list using the compareTo function within the transaction class
-            Collections.sort(transactions);
-
-            return transactions;
-        }catch (IOException e){
-
-            return List.of();
-        }
     }
 }

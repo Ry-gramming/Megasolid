@@ -5,6 +5,8 @@ import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.IMenuService;
+import com.example.ginosassignment2app.utils.ObservableListClearer;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -48,9 +50,10 @@ public class MenuController {
         productListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> showProductDetails(newValue));
 
         try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/ginosassignment2app/FXML/product.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(GlobalValues.PRODUCT_DETAIL_FXML));
             productController = new ProductController(cartService);
             loader.setController(productController);
+
             Node productDetails = loader.load();
 
             productDetailsBox.getChildren().add(productDetails);
