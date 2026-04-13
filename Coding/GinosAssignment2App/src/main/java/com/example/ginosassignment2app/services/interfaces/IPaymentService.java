@@ -1,7 +1,13 @@
 package com.example.ginosassignment2app.services.interfaces;
 
-/**
- * This interface is used to define the methods that the payment services must implement.
- */
+import com.example.ginosassignment2app.models.PaymentResponse;
+
+
+
 public interface IPaymentService {
+    /**
+     
+     * @return PaymentResponse containing the result and a user-facing message.
+     */
+    PaymentResponse processPayment();
 }

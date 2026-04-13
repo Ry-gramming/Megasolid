@@ -1,67 +1,46 @@
 package com.example.ginosassignment2app.services;
 
-import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.models.PaymentResponse;
-import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.ICheckoutService;
-import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+import com.example.ginosassignment2app.services.interfaces.IPaymentService;
 
-import java.util.ArrayList;
-import java.util.Date;
 
-/***
- * This class is used to process checkouts.
- *
- */
+
 public class CheckoutService implements ICheckoutService {
     ///  This class will contain logic for checkouts
     /// Class will be used by the CheckoutController
 
-    private ISessionManager sessionManager;
-    private ICartService cartService;
-    private ITransactionLogService transactionLogService;
+    private final IPaymentService cashPaymentService;
+    private final CardPaymentService cardPaymentService;
 
-    /// YEHOR
-    public CheckoutService(ISessionManager sessionManager, ICartService cartService, ITransactionLogService transactionLogService) {
-        this.sessionManager = sessionManager;
-        this.cartService = cartService;
-        this.transactionLogService = transactionLogService;
+    /**
+     * Constructor for CheckoutService.
+     * @param cashPaymentService - The cash payment strategy (IPaymentService)
+     * @param cardPaymentService - The card payment strategy (CardPaymentService)
+     */
+    public CheckoutService(IPaymentService cashPaymentService, CardPaymentService cardPaymentService) {
+        this.cashPaymentService = cashPaymentService;
+        this.cardPaymentService = cardPaymentService;
     }
 
+    /**
+     * Processes a cash payment by delegating to the CashPaymentService.
+     * @return PaymentResponse indicating success or failure
+     */
     @Override
     public PaymentResponse processCashPayment() {
-        if (sessionManager.getCurrentUser() == null) {
-            return new PaymentResponse(false, "My Account Temporarily Unavailable");
-        }
-
-        Transaction t = new Transaction(
-                sessionManager.getCurrentUser().getUsername(),
-                new Date(),
-                new ArrayList<>(cartService.getItems()),
-                cartService.getTotal());
-        transactionLogService.logTransaction(t);
-        cartService.clear();
-        return new PaymentResponse(true, "Pending Cash Payment");
+        return cashPaymentService.processPayment();
     }
 
+    /**
+     * Processes a card/contactless payment by delegating to the CardPaymentService.
+     * Sets the timeout simulation flag before processing.
+     * @param simulateTimeout - true to simulate a connection timeout (exception flow)
+     * @return PaymentResponse indicating success or failure
+     */
     @Override
     public PaymentResponse processCardPayment(boolean simulateTimeout) {
-        if (sessionManager.getCurrentUser() == null) {
-            return new PaymentResponse(false, "My Account Temporarily Unavailable");
-        }
-
-        if (simulateTimeout) {
-            return new PaymentResponse(false, "Transaction Failed");
-        }
-
-        Transaction t = new Transaction(
-                sessionManager.getCurrentUser().getUsername(),
-                new Date(),
-                new ArrayList<>(cartService.getItems()),
-                cartService.getTotal());
-        transactionLogService.logTransaction(t);
-        cartService.clear();
-        return new PaymentResponse(true, "Payment Successful");
+        cardPaymentService.setSimulateTimeout(simulateTimeout);
+        return cardPaymentService.processPayment();
     }
 }

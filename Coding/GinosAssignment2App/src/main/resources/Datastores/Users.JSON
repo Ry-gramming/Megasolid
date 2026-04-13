@@ -88,4 +88,9 @@
   "password" : "$2a$10$lRXKcP/kmaPEQedHmH7WGuGDq/OuhDggsa.IagieW4G9IC/UT0AxO",
   "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 0.0
+}, {
+  "username" : "qwer",
+  "password" : "$2a$10$tct.xlPu9dRMfEO2GeYjOeKwC4Hm3hwnIVONmE.VBCpNwGgRGkFWS",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
 } ]

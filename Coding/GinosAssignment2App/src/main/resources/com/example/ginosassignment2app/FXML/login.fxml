@@ -35,4 +35,9 @@
       </VBox.margin>
    </VBox>
     <Button layoutX="265.0" layoutY="292.0" mnemonicParsing="false" onAction="#login" text="Login" />
+    <Label fx:id="errorLabel" textFill="RED">
+        <VBox.margin>
+            <Insets top="10.0" />
+        </VBox.margin>
+    </Label>
 </VBox>

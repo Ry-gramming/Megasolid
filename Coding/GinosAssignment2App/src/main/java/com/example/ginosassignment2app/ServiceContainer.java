@@ -26,6 +26,9 @@ public class ServiceContainer {
     private final SessionManager sessionManager;
     private final ICartService cartService;
 
+  
+    private final CashPaymentService cashPaymentService;
+    private final CardPaymentService cardPaymentService;
 
 
     //
@@ -51,7 +54,13 @@ public class ServiceContainer {
         authenticationService = new AuthenticatorService(jsonReader,sessionManager);
         menuService = new MenuService(jsonReader,sessionManager);
         loyaltyService = new LoyaltyService(sessionManager);
-        checkoutService = new CheckoutService(sessionManager, cartService, transactionLogService);
+
+       
+        cashPaymentService = new CashPaymentService(sessionManager, cartService, transactionLogService);
+        cardPaymentService = new CardPaymentService(sessionManager, cartService, transactionLogService);
+
+        
+        checkoutService = new CheckoutService(cashPaymentService, cardPaymentService);
     }
 
 
