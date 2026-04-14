@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.models.PaymentResponse;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.ICheckoutService;
+import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -19,6 +20,7 @@ public class CheckoutController {
 
     private final ICheckoutService checkoutService;
     private final ICartService cartService;
+    private final ILoyaltyService loyaltyService;
 
     @FXML
     private VBox mainVBox;
@@ -31,9 +33,10 @@ public class CheckoutController {
     @FXML
     private Label statusLabel;
 
-    public CheckoutController(ICheckoutService checkoutService, ICartService cartService) {
+    public CheckoutController(ICheckoutService checkoutService, ICartService cartService, ILoyaltyService loyaltyService) {
         this.checkoutService = checkoutService;
         this.cartService = cartService;
+        this.loyaltyService = loyaltyService;
     }
 
     @FXML
@@ -82,6 +85,11 @@ public class CheckoutController {
             return;
         }
 
+        float earnedPoints = loyaltyService.awardPointsFromLastTransaction();
+        if (earnedPoints > 0) {
+            statusLabel.setText(response.getMessage() + "\nYou earned " + earnedPoints + " loyalty points!");
+        }
+
         statusLabel.setStyle("-fx-text-fill: green;");
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
         delay.setOnFinished(e -> {
@@ -128,6 +136,11 @@ public class CheckoutController {
             if (!response.isSuccess()) {
                 statusLabel.setStyle("-fx-text-fill: red;");
             } else {
+                float earnedPoints = loyaltyService.awardPointsFromLastTransaction();
+                if (earnedPoints > 0) {
+                    statusLabel.setText(response.getMessage() + "\nYou earned " + earnedPoints + " loyalty points!");
+                }
+                
                 statusLabel.setStyle("-fx-text-fill: green;");
                 
                 // Returning to home screen

@@ -53,7 +53,7 @@ public class ServiceContainer {
         transactionLogService = new TransactionLogService(jsonReader, jsonWriter,sessionManager);
         authenticationService = new AuthenticatorService(jsonReader,sessionManager);
         menuService = new MenuService(jsonReader,sessionManager);
-        loyaltyService = new LoyaltyService(sessionManager);
+        loyaltyService = new LoyaltyService(sessionManager, jsonReader, jsonWriter, transactionLogService);
 
        
         cashPaymentService = new CashPaymentService(sessionManager, cartService, transactionLogService);

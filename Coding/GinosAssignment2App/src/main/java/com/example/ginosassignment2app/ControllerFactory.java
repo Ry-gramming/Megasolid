@@ -26,7 +26,7 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
     {
         if (controllerType == AccountCreationController.class) return new AccountCreationController(serviceContainer.getAccountCreationService());
         if (controllerType == AccountManagementController.class) return new AccountManagementController(serviceContainer.getAccountManagementService(), serviceContainer.getLoyaltyService(),serviceContainer.getSessionManager());
-        if (controllerType == CheckoutController.class) return new CheckoutController(serviceContainer.getCheckoutService(), serviceContainer.getCartService());
+        if (controllerType == CheckoutController.class) return new CheckoutController(serviceContainer.getCheckoutService(), serviceContainer.getCartService(), serviceContainer.getLoyaltyService());
         if (controllerType == AdminHomeController.class) return new AdminHomeController(serviceContainer.getSessionManager());
         if (controllerType == CustomerHomeController.class) return new CustomerHomeController(serviceContainer.getSessionManager());
         if (controllerType == LoginController.class) return new LoginController(serviceContainer.getAuthenticationService(),serviceContainer.getSessionManager());
