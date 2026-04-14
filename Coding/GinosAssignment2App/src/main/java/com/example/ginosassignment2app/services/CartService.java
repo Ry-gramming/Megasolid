@@ -24,6 +24,7 @@ public class CartService implements ICartService {
         cart.remove(product);
     }
     //returns all items currently in the cart
+
     public ObservableList<CartItem> getItems()
     {
         return cart;

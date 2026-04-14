@@ -80,18 +80,6 @@ public class User implements IUser, Recordable, Readable {
         return loyaltyPoints;
     }
 
-    //Setters - Korben (will set up javadocs at somepoint)
-
-    //Allows updating of password
-    public void SetPassword(String password){
-        this.password = password;
-    }
-
-    //allows changing users access level
-    public void SetAccessLevel(AccessLevel accessLevel){
-        this.accessLevel = accessLevel;
-    }
-
     //allows updating loyalty points
     @Override
     public void setLoyaltyPoints(double loyaltyPoints){

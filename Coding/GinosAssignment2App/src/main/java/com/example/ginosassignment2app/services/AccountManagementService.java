@@ -3,6 +3,7 @@ package com.example.ginosassignment2app.services;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import com.example.ginosassignment2app.utils.Encryptor;
 
 public class AccountManagementService implements IAccountManagementService {
     ///  This class will contain logic for account management
@@ -44,6 +45,7 @@ public class AccountManagementService implements IAccountManagementService {
             System.out.println("Passwords do not match");
             return false;
         }
+
 
         sessionManager.getCurrentUser().setPassword(newPassword);
 

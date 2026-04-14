@@ -15,8 +15,7 @@ import java.util.List;
  */
 public class TransactionViewController {
 
-    private final ITransactionLogService transactionLogService;
-    private final ISessionManager sessionManager;
+
     private final ITransactionViewService transactionViewService;
 
 
@@ -25,10 +24,8 @@ public class TransactionViewController {
      * @param pTransactionLogService - The ITransactionLogService object from the service container
      * @param pSessionManager - The ISessionManager object from the service container
      */
-    public  TransactionViewController(ITransactionLogService pTransactionLogService, ISessionManager pSessionManager, ITransactionViewService transactionViewService)
+    public  TransactionViewController( ITransactionViewService transactionViewService)
     {
-        this.transactionLogService = pTransactionLogService;
-        this.sessionManager = pSessionManager;
         this.transactionViewService = transactionViewService;
     }
 

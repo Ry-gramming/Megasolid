@@ -95,7 +95,7 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         }
         if (controllerType == TransactionViewController.class) {
             if (transactionViewController == null){
-                transactionViewController = new TransactionViewController(serviceContainer.getTransactionLogService(),serviceContainer.getSessionController(), serviceContainer.getTransactionViewService());
+                transactionViewController = new TransactionViewController(serviceContainer.getTransactionViewService());
             }
             return transactionViewController;
         }

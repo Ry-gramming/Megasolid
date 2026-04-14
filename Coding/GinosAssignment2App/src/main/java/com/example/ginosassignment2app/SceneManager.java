@@ -17,6 +17,8 @@ public class SceneManager {
     private final ServiceContainer serviceContainer;
     private List<IRepository> repositories;
     private List<ObservableListClearer> observableListClearers;
+
+
     public SceneManager(Stage pStage, ControllerFactory pControllerFactory, ServiceContainer pServiceContainer) {
         this.stage = pStage;
         this.controllerFactory = pControllerFactory;
@@ -30,14 +32,21 @@ public class SceneManager {
     public void changeScene(String fxml) throws IOException {
         try {
 
+
+            /**
+             * Clears the memory of the repositories
+             */
             for (IRepository repository : repositories) {
                 repository.clearMemory();
             }
 
+
+            /**
+             * Clears the memory of the observable lists
+             */
             for (ObservableListClearer observableListClearer : observableListClearers) {
                 observableListClearer.clearList();
             }
-
 
             /// Loads the fxml file
             FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml));

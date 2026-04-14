@@ -26,11 +26,11 @@ public class MenuService implements IMenuService {
 
     public MenuService(ISessionManager sessionManager, MenuRepository menuRepository) {
         this.menuRepository = menuRepository;
-        loadProductsFromFile();
+        loadProducts();
     }
 
     //IFileReader interface loads the JSON file
-    private void loadProductsFromFile(){
+    private void loadProducts(){
         try{
             //uses interface method to convert the JSON into project objects
             products = menuRepository.getProducts();

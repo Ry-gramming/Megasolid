@@ -44,7 +44,6 @@ public class CartController {
     //price will be updated whenever an item is added or removed
     private void updateTotal(){
         double total = cartService.getTotal();
-
         totalLabel.setText(String.format("£%.2f", total));
     }
 

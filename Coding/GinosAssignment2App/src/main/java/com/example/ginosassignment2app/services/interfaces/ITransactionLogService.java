@@ -1,11 +1,6 @@
 package com.example.ginosassignment2app.services.interfaces;
 
 import com.example.ginosassignment2app.models.Transaction;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import javafx.collections.ObservableList;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * This interface is used to define the methods that the transaction log service must implement.
