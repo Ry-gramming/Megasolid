@@ -126,9 +126,10 @@ public class AccountManagementController {
         try
         {
             sceneManager.changeScene(GlobalValues.WELCOME_FXML);
-        }catch (IOException e)
-        {
-
+        }
+        catch (IOException e) {
+            e.printStackTrace();
+            statusLabel.setText("Error changing scene");
         }
     }
 
