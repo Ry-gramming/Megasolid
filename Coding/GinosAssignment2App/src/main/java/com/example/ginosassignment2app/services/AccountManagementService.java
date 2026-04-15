@@ -53,6 +53,7 @@ public class AccountManagementService implements IAccountManagementService {
         return true;
     }
     /// Delete Account
+    @Override
     public boolean deleteAccount() {
 
         if (sessionManager.getCurrentUser() == null) {
