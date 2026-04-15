@@ -68,4 +68,29 @@
   "password" : "$2a$10$52MR1JaYkLei3LoHskL4keWuh/wYUgCt6YGrB/tWxayzfhTpQBLgS",
   "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 0.0
+}, {
+  "username" : "Tester1212",
+  "password" : "$2a$10$RJmt9ag8l7aPCTmS.SD0tu3cakniwgwVnOMV7h9yO8g9/oMXQWa5u",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+}, {
+  "username" : "Ryan1",
+  "password" : "$2a$10$9LFmq2VAF2olBuozLUB/9.ip7czrClZ6xCvlmUT0czlYgGZgDDd2m",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 15.65
+}, {
+  "username" : "Ryan11",
+  "password" : "$2a$10$KlEfHTBCSk2EQB3cXBipC.E28fKHUfKxPTnb1bSFsfqYVBBTviHUW",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+}, {
+  "username" : "Egor",
+  "password" : "$2a$10$lRXKcP/kmaPEQedHmH7WGuGDq/OuhDggsa.IagieW4G9IC/UT0AxO",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
+}, {
+  "username" : "Ryan2",
+  "password" : "$2a$10$Pk4Rporlvmmtk/8G26i/n.3w1XPgvmdliNjVzI63AwsRETr2QULsW",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
 } ]

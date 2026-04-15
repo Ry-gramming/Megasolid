@@ -1,16 +1,12 @@
 package com.example.ginosassignment2app.services;
 
-import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.utils.IFileReader;
-import com.example.ginosassignment2app.utils.IFileWriter;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+import com.example.ginosassignment2app.utils.TransactionRepository;
 
 import java.io.*;
-import java.util.Collections;
-import java.util.List;
 
-/**...
+/**
  * Class handles all transaction log operations
  *
  */
@@ -21,64 +17,27 @@ public class TransactionLogService implements ITransactionLogService {
     /// Ryan
     ///
 
-    private final IFileWriter fileWriter;
-    private final IFileReader fileReader;
+    private final TransactionRepository transactionRepository;
 
     /// SET The file to be used for logging (This could be changed if another file was used)
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/TransactionLog.JSON");
+    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Transactions.JSON");
 
 
-    /**
-     * ...
-     * TransctionLog Service Constructor
-     *
-     * @param fileReader     - Takes a IFileReader object defined in the service container
-     * @param fileWriter     - Takes a IFileWriter object defined in the service container
-     * @param sessionManager
-     */
-    public TransactionLogService(IFileReader fileReader, IFileWriter fileWriter, ISessionManager sessionManager) {
-        this.fileReader = fileReader;
-        this.fileWriter = fileWriter;
+    public TransactionLogService(TransactionRepository pTransactionRepository) {
+        this.transactionRepository = pTransactionRepository;
     }
 
-    /**...
+    /**
      * This public method is used to log a new transaction to the log JSON File
+     *
      * @param transaction - THE Transaction To Be Added To The Log
-     * @return A message to indicate a success or failure
+     * @return
      */
     public String logTransaction(Transaction transaction) {
         try {
-            List<Transaction> transactions;
-            transactions = generateTransactionList();
-            transactions.add(transaction);
-
-            fileWriter.writeValueToJSON(transactions, file);
-            return "TransactionLog Successfully Created";
-        }catch (IOException e){
-            return "Unable to Log Transaction";
+            transactionRepository.addTransaction(transaction);
+        } catch (Exception e) {
         }
+        return null;
     }
-
-    /**...
-     * This is a private method to generate a List of transaction objects using the existing transactison log.
-     * @return A list of transactions currently stored in the JSON
-     */
-    public List<Transaction> generateTransactionList() throws NullPointerException{
-
-        try {
-            List<Transaction> transactions;
-
-            /// Converts the
-            transactions = fileReader.convertCurrentFile(Transaction.class, file);
-
-            ///Sorts the transaction list using the compareTo function within the transaction class
-            Collections.sort(transactions);
-            return transactions;
-        }catch (IOException e){
-            return null;
-        }
-    }
-
-
-
 }

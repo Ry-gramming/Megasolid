@@ -1,24 +1,35 @@
 package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
+import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 
+import java.io.IOException;
+
+/**
+ * This class handles all interactions between the user and AccountCreationView to services (buisness logic).
+ */
 public class AccountCreationController {
     private final IAccountCreationService accountCreationService;
-    private final ISessionManager sessionManager;
-    public AccountCreationController(IAccountCreationService accountCreationService, ISessionManager pSessionManager) {
+    private final SceneManager sceneManager = App.getSceneManager();
+
+    /**
+     * This constructor retrieves the services from the service container and assigns them to the controller variables.
+     * @param accountCreationService - The IAccountCreationService object from the service container
+     */
+    public AccountCreationController(IAccountCreationService accountCreationService) {
         this.accountCreationService = accountCreationService;
-        this.sessionManager = pSessionManager;
     }
 
     /// CALLUM AND KORBEN
-//
 
     //HANDLES UPDATING AND DISPLAYING ACCOUNT CREATION VIEW
     //This class will be used to send the userinput to the IAccountCreationService Later
@@ -39,6 +50,18 @@ public class AccountCreationController {
     @FXML
     private Label successLabel;
 
+    /**
+     *
+     * @param event
+     */
+    @FXML
+    private void clearErrors(KeyEvent event){
+        usernameInput.setStyle("");
+        passwordInput.setStyle("");
+        passwordConfirmInput.setStyle("");
+    }
+
+
     @FXML
     private void register(ActionEvent event){
 
@@ -47,14 +70,28 @@ public class AccountCreationController {
         String password = passwordInput.getText();
         String confirm =  passwordConfirmInput.getText();
 
+        if(username.isEmpty() && password.isEmpty()){
+            showError("Please Fill in all Fields");
+            usernameInput.setStyle("-fx-border-color: '#FF8C8C';");
+            passwordInput.setStyle("-fx-border-color: '#FF8C8C';");
+            return;
+        }
         ///Check that on registration the fields are filled before continuing
-        if(username.isEmpty() || password.isEmpty() || confirm.isEmpty()){
+        else if(username.isEmpty()){
+            usernameInput.setStyle("-fx-border-color: '#FF8C8C';");
+            showError("Please Fill in all Fields");
+            return;
+        }
+        else if(password.isEmpty()){
+            passwordInput.setStyle("-fx-border-color: '#FF8C8C';");
             showError("Please Fill in all Fields");
             return;
         }
 
+
         //checks to see if the confirmPassword and password are the same
         if (!password.equals(confirm)){
+            passwordConfirmInput.setStyle("-fx-border-color: '#FF8C8C';");
             showError("Passwords do not match");
             return;
         }
@@ -75,7 +112,12 @@ public class AccountCreationController {
             return;
         }
         showSuccess("Account created successfully!");
-        App.changeScene("FXML/customerHome.fxml");
+        try {
+            sceneManager.changeScene(GlobalValues.LOGIN_FXML);
+        }catch (IOException e)
+        {
+            /// Add Error code here
+        }
 
     }
 

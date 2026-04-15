@@ -3,6 +3,7 @@ package com.example.ginosassignment2app.services;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import com.example.ginosassignment2app.utils.Encryptor;
 
 public class AccountManagementService implements IAccountManagementService {
     ///  This class will contain logic for account management
@@ -10,15 +11,23 @@ public class AccountManagementService implements IAccountManagementService {
 
 
     private ISessionManager sessionManager;
+
+    /**
+     * The constructor for the account management service
+     * @param pSessionManager - The session manager object from the service container
+     */
     public AccountManagementService (ISessionManager pSessionManager)
     {
         this.sessionManager = pSessionManager;
     }
 
+    /**
+     * Getter for the currently logged in user's username
+     * @return - Returns the username of the currently logged in user
+     */
     public String getUsername(){
         System.out.println(sessionManager);
         return sessionManager.getCurrentUser().getUsername();
-
     }
     /// KORBEN AND CALLUM (Account Deletion) (Password Changing)
     /// Password deletion/Change confirmation
@@ -36,6 +45,7 @@ public class AccountManagementService implements IAccountManagementService {
             System.out.println("Passwords do not match");
             return false;
         }
+
 
         sessionManager.getCurrentUser().setPassword(newPassword);
 

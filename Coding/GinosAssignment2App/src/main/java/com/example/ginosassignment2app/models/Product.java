@@ -1,13 +1,11 @@
 package com.example.ginosassignment2app.models;
 
-import com.fasterxml.jackson.annotation.JsonUnwrapped;
-
 import java.util.List;
 
-/**...
+/**
  * This class is used to create product objects
  */
-public class Product {
+public class Product implements Readable {
     /// HOLDS PRODUCTS INFORMATION
     /// COST
     /// NAME
@@ -15,24 +13,30 @@ public class Product {
     /// Description
 
     private String productName;
-    private float costGBP;
+    private double costGBP;
 
     private List<Addition> additions;
 
     private String productDescription;
 
-    public Product(){
-    }
-
-
-    public Product(String pProductName, float pCostGBP, List<Addition> pAdditions, String pProductDescription) {
+    /***
+     * Constructor for Product Objects
+     * @param pProductName - The Name Of The Product
+     * @param pCostGBP - The Cost Of The Product
+     * @param pAdditions - The Additions Of The Product
+     * @param pProductDescription - The Description Of The Product
+     */
+    public Product(String pProductName, double pCostGBP, List<Addition> pAdditions, String pProductDescription) {
         productName = pProductName;
         costGBP = pCostGBP;
         additions = pAdditions;
         productDescription = pProductDescription;
     }
 
-    @Override
+    public Product(){
+
+    }
+
     public String toString() {
         return productName;
     }
@@ -41,7 +45,7 @@ public class Product {
         return productName;
     }
 
-    public float getCostGBP(){
+    public double getCostGBP(){
         return costGBP;
     }
 

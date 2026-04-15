@@ -1,10 +1,13 @@
 package com.example.ginosassignment2app.services;
+import com.example.ginosassignment2app.models.IUser;
+import com.example.ginosassignment2app.models.Recordable;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.Encryptor;
 import com.example.ginosassignment2app.utils.IFileReader;
 import com.example.ginosassignment2app.utils.IFileWriter;
+import com.example.ginosassignment2app.utils.UserRepositiory;
 
 import java.io.File;
 import java.util.List;
@@ -18,14 +21,14 @@ public class AccountCreationService implements IAccountCreationService {
     ///  This class will contain logic for account creation
     /// Class will be used by the AccountCreationController
 
-    private final IFileReader fileReader;
-    private final IFileWriter fileWriter;
+    private final UserRepositiory userRepositiory;
+
 
 
 
 
     /// SET The file to be used for storing customer information
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Customers.JSON");
+    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
 
     private String errorMessage;
     @Override
@@ -33,16 +36,10 @@ public class AccountCreationService implements IAccountCreationService {
         return errorMessage;
     }
 
-    /**
-     * ...
-     *
-     * @param fileReader     - Takes a IFileReader object defined in the service container
-     * @param fileWriter     - Takes a IFileWriter object defined in the service container
-     * @param sessionManager
-     */
-    public AccountCreationService(IFileReader fileReader, IFileWriter fileWriter, ISessionManager sessionManager) {
-        this.fileReader = fileReader;
-        this.fileWriter = fileWriter;
+
+    public AccountCreationService(UserRepositiory userRepositiory) {
+
+        this.userRepositiory = userRepositiory;
     }
 
     //regular expression each password should follow
@@ -75,31 +72,24 @@ public class AccountCreationService implements IAccountCreationService {
 
     @Override
     public boolean register(String username, String password) {
-
         //validate username and password complexity
         if(!validate(username, password)) {
             return false;
         }
         try{
-            //Reads existing user information from JSON file
-            List<User> customers = fileReader.convertCurrentFile(User.class, file);
-
-            //checks if username already exists in JSON file
-            for(User existing: customers) {
-                if(existing.getUsername().equals(username)) {
-                    return false; //username has been taken
-                }
+            IUser user = userRepositiory.getUser(username);
+            if(user != null){
+                errorMessage = "Username already exists";
+                return false;
             }
+
             //hashing the password
             String hashedPassword = Encryptor.hashPassword(password);
 
             User newUser = new User(username, hashedPassword);
 
             //Add user to list
-            customers.add(newUser);
-
-            //Write list to JSON file
-            fileWriter.writeValueToJSON(customers, file);
+            userRepositiory.addUser(newUser);
             return true;
         } catch(Exception e){
             System.out.println("Unable to read/write file during registration.");

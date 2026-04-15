@@ -6,9 +6,39 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<AnchorPane stylesheets="styles.css"   xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.example.ginosassignment2app.controllers.CheckoutController"
             prefHeight="400.0" prefWidth="600.0">
 
+    <children>
+        <!--  checkout selection screen  -->
+        <VBox fx:id="mainVBox" alignment="CENTER" layoutX="150.0" layoutY="50.0" prefHeight="300.0" prefWidth="300.0" spacing="20.0">
+            <Label text="Checkout" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label fx:id="totalPriceLabel" text="Total: £0.00" style="-fx-font-size: 18px;"/>
+            <Button text="Pay with Cash" onAction="#handlePayWithCash" prefWidth="200.0"/>
+            <Button text="Pay with Card/Contactless" onAction="#handlePayWithCard" prefWidth="200.0"/>
+            <Button text="Back to Cart" onAction="#handleBack" prefWidth="200.0"/>
+        </VBox>
+
+        <!--  confirmation  for Cash -->
+        <VBox fx:id="cashConfirmVBox" alignment="CENTER" layoutX="150.0" layoutY="50.0" prefHeight="300.0" prefWidth="300.0" spacing="20.0" visible="false">
+            <Label text="Pay with Cash" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Please confirm you will pay at the counter." wrapText="true" textAlignment="CENTER"/>
+            <Button text="Confirm Payment Method" onAction="#confirmCashPayment" prefWidth="200.0"/>
+            <Button text="Cancel" onAction="#cancelPayment" prefWidth="200.0"/>
+        </VBox>
+
+        <!--  Card Tap Inteerface -->
+        <VBox fx:id="cardTapVBox" alignment="CENTER" layoutX="150.0" layoutY="50.0" prefHeight="300.0" prefWidth="300.0" spacing="20.0" visible="false">
+            <Label text="Card/Contactless Payment" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Please tap your card on the terminal..." wrapText="true" textAlignment="CENTER"/>
+            <Button text="Simulate Tap of Card" onAction="#simulateCardTap" prefWidth="200.0"/>
+            <Button text="Simulate Connection Timeout" onAction="#simulateCardTimeout" prefWidth="200.0"/>
+            <Button text="Cancel" onAction="#cancelPayment" prefWidth="200.0"/>
+        </VBox>
+
+        <!-- Status Message -->
+        <Label fx:id="statusLabel" layoutX="10.0" layoutY="370.0" text="" textFill="RED" style="-fx-font-weight: bold;"/>
+    </children>
 </AnchorPane>

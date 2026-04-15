@@ -3,12 +3,24 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.TransactionViewController">
-    <fx:include source="menuBar.fxml" />
-    <Label layoutX="24.0" layoutY="61.0" text="Transaction History" />
-    <ScrollPane layoutX="16.0" layoutY="86.0" prefHeight="298.0" prefWidth="569.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="86.0">
-      <content>
-          <VBox fx:id="transactionList" spacing="10" />
-      </content>
-    </ScrollPane>
-</AnchorPane>
+<BorderPane fx:id="root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.TransactionViewController">
+   <top> <fx:include source="menuBar.fxml" /> </top>
+
+    <center>
+        <SplitPane dividerPositions="0.5">
+            <VBox>
+                <VBox alignment="CENTER">
+                   <Label text="Transaction History" />
+                    <ListView fx:id="transactionList" styleClass="transactionList" VBox.vgrow="ALWAYS">
+
+                     </ListView>
+                </VBox>
+            </VBox>
+        <VBox alignment="TOP_CENTER">
+             <ListView fx:id="productsList" styleClass="transactionList" VBox.vgrow="ALWAYS">
+
+                </ListView>
+        </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>

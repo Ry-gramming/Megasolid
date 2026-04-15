@@ -1,8 +1,7 @@
 package com.example.ginosassignment2app.services;
 
-import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.models.CartItem;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
-import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -10,29 +9,35 @@ public class CartService implements ICartService {
 
     // A JavaFX list that automatically notifies the UI whenever it changes
     //made with the help of https://genuinecoder.com/javafx-observable-list-tutorial/
-    private final ObservableList<Product> cart = FXCollections.observableArrayList();
+    private final ObservableList<CartItem> cart = FXCollections.observableArrayList();
 
 
     // adds product from the menu into the cart
-    public void add(Product product){
+    public void add(CartItem product){
         if(product != null){
             cart.add(product);
         }
     }
     //removes item from cart
-    public void remove(Product product){
+    public void remove(CartItem product)
+    {
         cart.remove(product);
     }
     //returns all items currently in the cart
-    public ObservableList<Product> getItems(){
+
+    public ObservableList<CartItem> getItems()
+    {
         return cart;
     }
     //calculates total cost of the items
-    public float getTotal(){
-        float total = 0;
+
+    public double getTotal(){
+        double total = 0;
         
-        for(Product product : cart ){
-            float productTotal = product.getCostGBP();
+        for(CartItem product : cart )
+        {
+            double productTotal = product.getCostGBP() * product.getQuantity();
+
             total += productTotal;
         }
         return total;

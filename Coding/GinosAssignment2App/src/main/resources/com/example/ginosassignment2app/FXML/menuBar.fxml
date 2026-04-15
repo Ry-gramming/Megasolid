@@ -1,15 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ToolBar fx:id="toolBar" prefWidth="601.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuBarController">
+<ToolBar fx:id="toolBar"  nodeOrientation="LEFT_TO_RIGHT" styleClass="toolbar" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.MenuBarController">
       <items>
-          <Button mnemonicParsing="false" onAction="#goHome" text="Home" />
-          <Button mnemonicParsing="false" onAction="#goMenu" text="Menu" />
-          <Button mnemonicParsing="false" onAction="#goCart" text="Cart" />
-      <Region prefHeight="40.0" prefWidth="320.0" />
-          <Button mnemonicParsing="false" onAction="#goAccount" text="Account" />
-          <Button mnemonicParsing="false" onAction="#logout" text="Logout" />
+      <HBox HBox.hgrow="ALWAYS">
+         <children>
+            <HBox fillHeight="false" spacing="10.0">
+               <children>
+                      <Button mnemonicParsing="false" onAction="#goHome" text="Home" />
+                      <Button fx:id="menuBtn" mnemonicParsing="false" onAction="#goMenu" text="Menu" />
+                      <Button fx:id="cartBtn" mnemonicParsing="false" onAction="#goCart" text="Cart" />
+               </children>
+            </HBox>
+            <Region fx:id="spacer" HBox.hgrow="ALWAYS" />
+            <HBox spacing="10.0">
+               <children>
+                      <Button mnemonicParsing="false" onAction="#goAccount" text="Account" />
+                      <Button mnemonicParsing="false" onAction="#logout" text="Logout" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </HBox>
       </items>
 </ToolBar>

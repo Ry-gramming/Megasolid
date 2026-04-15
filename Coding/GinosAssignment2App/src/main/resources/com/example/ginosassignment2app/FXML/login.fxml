@@ -1,26 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.ginosassignment2app.controllers.LoginController">
-    <Label layoutX="14.0" layoutY="14.0" text="Gino's Cafe">
-        <font>
-          <Font size="26.0"/>
-        </font>
-    </Label>
-    <Label layoutX="244.0" layoutY="100.0" text="Login">
-        <font>
-          <Font size="38.0"/>
-        </font>
-    </Label>
-    <Label layoutX="217.0" layoutY="170.0" text="Username"/>
-    <TextField fx:id="usernameInput" layoutX="216.0" layoutY="187.0" promptText="Username"/>
-    <PasswordField fx:id="passwordInput" layoutX="216.0" layoutY="239.0" promptText="Password"/>
-    <Label fx:id="errorLabel" layoutX="216.0" layoutY="275.0" text="" style="-fx-text-fill: red;" />
-    <Label layoutX="217.0" layoutY="223.0" text="Password"/>
-    <Button layoutX="265.0" layoutY="292.0" mnemonicParsing="false" text="Login" onAction="#login"/>
-</AnchorPane>
+<VBox alignment="CENTER" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.LoginController">
+   <VBox alignment="CENTER">
+          <Label styleClass="title" text="Gino's Cafe" textAlignment="CENTER">
+          </Label>
+          <Label styleClass="subtitle" text="Login">
+          </Label>
+      <padding>
+         <Insets bottom="20.0" />
+      </padding>
+      <VBox.margin>
+         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+      </VBox.margin>
+   </VBox>
+   <VBox alignment="CENTER" fillWidth="false">
+
+          <Label alignment="CENTER" text="Username" />
+          <TextField fx:id="usernameInput" promptText="Username" styleClass="inputField" />
+          <Label text="Password" />
+          <PasswordField fx:id="passwordInput" promptText="Password" styleClass="inputField" />
+       <VBox.margin>
+           <Insets bottom="20.0" />
+       </VBox.margin>
+   </VBox>
+    <VBox alignment="CENTER">
+        <Button fx:id="loginBtn" mnemonicParsing="false" onAction="#login" styleClass="appButton" text="Login">
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin></Button>
+        <VBox.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+        </VBox.margin>
+    </VBox>
+    <Label fx:id="errorLabel"> </Label>
+</VBox>

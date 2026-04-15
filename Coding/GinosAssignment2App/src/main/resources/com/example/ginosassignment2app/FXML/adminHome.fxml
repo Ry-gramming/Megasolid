@@ -1,28 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.AdminHomeController">
-   <children>
-       <fx:include source="menuBar.fxml" />
-      <Label layoutX="32.0" layoutY="54.0" prefHeight="39.0" prefWidth="494.0" text="Welcome To Gino's, {user}">
-         <font>
-            <Font name="System Bold" size="31.0" />
-         </font>
-      </Label>
-      <TextFlow layoutX="45.0" layoutY="109.0" prefHeight="220.0" prefWidth="234.0">
-         <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text " wrappingWidth="195.041015625">
-               <font>
-                  <Font size="24.0" />
-               </font></Text>
-         </children>
-      </TextFlow>
-      <Region layoutX="374.0" layoutY="106.0" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: red;" />
-      <Button layoutX="408.0" layoutY="142.0" mnemonicParsing="false" onAction="#goToTransactionViewer" text="View Transaction Log" />
-      <Button layoutX="500.0" layoutY="234.0" mnemonicParsing="false" text="Logout" />
-      <Button layoutX="397.0" layoutY="234.0" mnemonicParsing="false" text="Preferences" />
-   </children>
-</AnchorPane>
+<BorderPane fx:id="borderPane" maxWidth="Infinity" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.AdminHomeController">
+    <top>
+        <fx:include source="menuBar.fxml" />
+    </top>
+    <center>
+          <VBox alignment="TOP_CENTER" spacing="20">
+             <children>
+
+                <Label styleClass="title" text="Welcome To Gino's, {user}" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS">
+                </Label>
+
+                <TextFlow fx:id="textFlow" textAlignment="CENTER" VBox.vgrow="ALWAYS">
+                   <children>
+                      <Text  strokeType="OUTSIDE" strokeWidth="0.0" styleClass="welcomeText" text="Gino’s Cafe is a warm and welcoming neighbourhood spot where great food and genuine hospitality come together. Known for its relaxed atmosphere and friendly service, the café offers a carefully crafted menu featuring freshly brewed coffee, hearty breakfasts, and delicious homemade meals made with quality ingredients.">
+                      </Text>
+                   </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+                </TextFlow>
+
+           <VBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#goToTransactionViewer" text="View Transaction Log" />
+                  <Button mnemonicParsing="false" text="Logout" />
+                  <Button mnemonicParsing="false" text="Preferences" />
+               </children>
+               <padding><Insets bottom="10" /></padding>
+            </VBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
