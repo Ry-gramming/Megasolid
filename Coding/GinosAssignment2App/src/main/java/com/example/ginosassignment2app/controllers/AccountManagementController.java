@@ -7,6 +7,9 @@ import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.text.Text;
+import javafx.scene.control.Label;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 /**...
  * This Class Handles interactions between the user and system while in the accountmanagementview
@@ -30,6 +33,8 @@ public class AccountManagementController {
     private Text loyaltyPoints;
     @FXML
     private Text userGreeting;
+    @FXML
+    private Label statusLabel;
 
 
     /**
@@ -59,8 +64,18 @@ public class AccountManagementController {
         App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
     }
 
-    /// Use account management service here
+    @FXML
     private void deleteAccount() {
-    ///accountManagementService.deleteAccount();
+
+        boolean success = accountManagementService.deleteAccount();
+
+        if (success) {
+            statusLabel.setText("Account deleted");
+            PauseTransition pause = new PauseTransition(Duration.seconds(2));
+            pause.setOnFinished(e -> App.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml"));
+            pause.play();
+        } else {
+        statusLabel.setText("Error deleting account");
+        }
     }
 }

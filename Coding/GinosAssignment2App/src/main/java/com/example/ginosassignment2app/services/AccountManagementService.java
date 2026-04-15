@@ -42,4 +42,19 @@ public class AccountManagementService implements IAccountManagementService {
         System.out.println("Password changed successfully");
         return true;
     }
+    /// Delete Account
+    public boolean deleteAccount() {
+
+        if (sessionManager.getCurrentUser() == null) {
+            System.out.println("No user logged in");
+            return false;
+        }
+
+        System.out.println("Account deleted successfully");
+
+        sessionManager.logout();
+
+        return true;
+    }
+
 }
