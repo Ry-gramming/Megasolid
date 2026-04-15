@@ -1,0 +1,354 @@
+---
+config:
+  theme: redux
+  layout: elk
+  look: neo
+---
+classDiagram
+direction BT
+	namespace controllers {
+        class AdminHomeController {
+        }
+
+        class CustomerHomeController {
+        }
+
+        class LoginController {
+        }
+
+        class MenuBarController {
+        }
+
+        class AccountCreationController {
+        }
+
+        class AccountManagementController {
+        }
+
+        class CartController {
+        }
+
+        class CheckoutController {
+        }
+
+        class MenuController {
+        }
+
+        class ProductController {
+        }
+
+        class WelcomeController {
+        }
+
+	}
+	namespace services {
+        class AccountManagementService {
+	        +changePassword(String newPassword, String currentPassword) :boolean
+	        +getUsername() :String
+        }
+
+        class AuthenticatorService {
+	        +login(String username, String password) :boolean
+        }
+
+        class AccountCreationService {
+	        +validate(String username, String password) :boolean
+	        +register(String username, String Password) :boolean
+        }
+
+        class CheckoutService {
+	        +processCashPayment() :PaymentResponse
+	        +processCardPayment() :PaymentResponse
+        }
+
+        class TransactionLogService {
+	        +logTransaction(Transaction transaction) :String
+        }
+
+        class TransactionViewService {
+	        +getTransaction() :ObservableList
+	        +getFormattedTransaction() :List
+	        +clearList() :void
+        }
+
+        class MenuService {
+	        +getAllProducts() :List
+        }
+
+        class SessionManager {
+	        +updateUser() :void
+	        +getCurrentUser() :IUser
+	        +logout() :void
+        }
+
+        class LoyaltyService {
+	        +retrieveLoyaltyPoints() :String
+	        +addLoyaltyPoints(double costGBP) :double
+        }
+
+        class CartService {
+	        +addToCart() :void
+	        +removeFromCart() :void
+	        +clearCart() :void
+	        +getTotal() :double
+	        +getItems() :ObservableList
+        }
+
+        class CardPaymentService {
+	        +processPayment() :String
+        }
+
+        class CashPaymentService {
+	        +processPayment() :String
+        }
+
+        class IAccountCreationService {
+	        +validate(String username, String password) :boolean
+	        +register(String username, String Password) :boolean
+        }
+
+        class IAccountManagementService {
+	        +getUsername() :String
+        }
+
+        class IAuthenticationService {
+	        +login(String username, String password) :boolean
+        }
+
+        class ICheckoutService {
+	        +processCashPayment() :PaymentResponse
+	        +processCardPayment() :PaymentResponse
+        }
+
+        class ITransactionLogService {
+	        +logTransaction(Transaction transaction) :String
+        }
+
+        class ITransactionViewService {
+	        +getTransaction() :ObservableList
+	        +getFormattedTransaction() :List
+        }
+
+        class IMenuService {
+	        +getAllProducts() :List
+        }
+
+        class ISessionManager {
+	        +getCurrentUser() :IUser
+	        +logout() :void
+	        +setCurrentUser(IUser user) :void
+        }
+
+        class ILoyaltyService {
+	        +retrieveLoyaltyService() :String
+	        +addLoyaltyPoints(double costGBP) :double
+        }
+
+        class ICartService {
+	        +addToCart() :void
+	        +removeFromCart() :void
+	        +clearCart() :void
+	        +getTotal() :double
+	        +getItems() :ObservableList
+        }
+
+        class IPaymentService {
+	        +processPayment() :String
+        }
+
+	}
+	namespace utils {
+        class IFileReader {
+	        +readFromFile(.Class objectType, File file) :List
+        }
+
+        class IFileWriter {
+	        +writeToFile(File file, .Class objectType) :List
+        }
+
+        class MenuBuilder {
+	        +buildMenu() :List
+        }
+
+        class JSONReader {
+	        +readFromFile(.Class objectType, File file) :List
+        }
+
+        class JSONWriter {
+	        +writeToFile(File file, .Class objectType) :List
+        }
+
+	}
+	namespace models {
+        class AccessLevel {
+	        ADMIN,
+	        CUSTOMER
+        }
+
+        class Addition {
+	        -String additionName
+	        -double additionCost
+	        -String description
+	        +getAdditionCost() :double
+	        +getAdditionName() :String
+	        +getDescription() :String
+        }
+
+        class CartItem {
+	        -String productName
+	        -double costGBP
+	        -List additions
+	        -int quantity
+	        +getCostGBP() :double
+	        +getQuantity() :int
+	        +getProductName() :String
+	        +getAdditions() :List
+        }
+
+        class IUser {
+	        +getUsername() :String
+	        +getPassword() :String
+	        +getAccessLevel() :AccessLevel
+	        +getLoyaltyPoints() :double
+	        +setLoyaltyPoints(double points) :double
+        }
+
+        class Transaction {
+	        -String customerID
+	        -Date transactionTime
+	        -List products
+	        -double costGBP
+	        +getTransactionTime() :Date
+	        +getProducts() :List
+	        +getCostGBP() :double
+	        +getCustomerID() :String
+        }
+
+        class User {
+	        -String username
+	        -String password
+	        -AccessLevel accessLevel
+	        -double loyaltyPoints
+	        +getUsername() :String
+	        +getPassword() :String
+	        +getAccessLevel() :AccessLevel
+	        +getLoyaltyPoints() :double
+	        +setPassword(String password) :void
+	        +setLoyaltyPoints(double loyaltyPoints) :void
+        }
+
+        class Product {
+	        -String productName
+	        -double costGBP
+	        -String productDescription
+	        -List additions
+	        +getCostGBP() :double
+	        +getProductName() :String
+	        +getProductDescription() :String
+	        +getAdditions() :List
+        }
+
+	}
+    class ServiceContainer {
+	    +getAuthenticationService() :IAuthenticationService
+	    +getAccountManagementService() :IAccountManagementService
+	    +getAccountCreationService() :IAccountCreationService
+	    +getCheckoutService() :ICheckoutService
+	    +getTransactionLogService() :ITransactionLogService
+	    +getMenuService() :IMenuService
+	    +getLoyaltyServce() :ILoyaltyService
+	    +getSessionController() :ISessionManager
+	    +getCartService() :ICartService
+	    +getTransactionViewService() :ITransactionViewService
+	    +getCashPaymentService() : IPaymentService
+	    +getCardPaymentService() :IPaymentService
+    }
+
+	<<Interface>> IAccountCreationService
+	<<Interface>> IAccountManagementService
+	<<Interface>> IAuthenticationService
+	<<Interface>> ICheckoutService
+	<<Interface>> ITransactionLogService
+	<<Interface>> ITransactionViewService
+	<<Interface>> IMenuService
+	<<Interface>> ISessionManager
+	<<Interface>> ILoyaltyService
+	<<Interface>> ICartService
+	<<Interface>> IPaymentService
+	<<Interface>> IFileReader
+	<<Interface>> IFileWriter
+	<<ENUM>> AccessLevel
+	<<Interface>> IUser
+
+	note for LoginController "Controllers Are Injected With Services Using Service Container"
+
+    User "1"--*"1" AccessLevel: has a
+
+    Transaction "1"--*"1" User:has a
+    Transaction "1"--*"1" CartItem: has List of 
+
+    CartItem "1" --o "0.*" Addition:have many
+
+    Product "1" --o "0.*" Addition:have many
+
+    User ..|> IUser:implements
+
+    AccountManagementService "1" --> "1" IUser : modifies
+    AccountCreationService "1" --> "1" IUser:creates
+
+    CartService "1" --> "0.*" CartItem:holds
+
+    MenuService "1" --> "0.*" Product:Holds
+
+    ServiceContainer "0" ..> "1" AccountManagementService : instantiates
+    ServiceContainer "0" ..> "1" AuthenticatorService : instantiates
+    ServiceContainer "0" ..> "1" AccountCreationService : instantiates
+    ServiceContainer "0" ..> "1" CheckoutService : instantiates
+    ServiceContainer "0" ..> "1" TransactionLogService : instantiates
+    ServiceContainer "0" ..> "1" TransactionViewService : instantiates
+    ServiceContainer "0" ..> "1" MenuService : instantiates
+    ServiceContainer "0" ..> "1" SessionManager : instantiates
+    ServiceContainer "0" ..> "1" LoyaltyService : instantiates
+    ServiceContainer "0" ..> "1" CartService : instantiates
+    ServiceContainer "0" ..> "1" CardPaymentService : instantiates
+    ServiceContainer "0" ..> "1" CashPaymentService : instantiates
+    AccountCreationService ..|> IAccountCreationService : implements
+    AccountManagementService ..|> IAccountManagementService : implements
+    AuthenticatorService ..|> IAuthenticationService : implements
+    CheckoutService ..|> ICheckoutService : implements
+    TransactionLogService ..|> ITransactionLogService : implements
+    TransactionViewService ..|> ITransactionViewService : implements
+    MenuService ..|> IMenuService : implements
+    SessionManager ..|> ISessionManager : implements
+    LoyaltyService ..|> ILoyaltyService : implements
+    CartService ..|> ICartService : implements
+    CardPaymentService ..|> IPaymentService : implements
+    CashPaymentService ..|> IPaymentService : implements
+    AccountManagementService ..> ISessionManager : reads/updates
+    AuthenticatorService ..> ISessionManager : reads/updates
+    CheckoutService ..> ISessionManager : reads
+    LoyaltyService ..> ISessionManager : reads
+    AdminHomeController --> ISessionManager : reads
+    CustomerHomeController --> ISessionManager : reads
+    LoginController --> ISessionManager : reads
+    MenuBarController --> ISessionManager : clears current user
+    AccountCreationController --> IAccountCreationService : uses
+    AccountManagementService --> IAccountManagementService : uses
+    LoyaltyService --> ILoyaltyService : reads from
+    CartController --> ICartService : uses
+    CheckoutController --> ICheckoutService : uses
+    CheckoutController --> ICartService : reads from
+    LoginController --> IAuthenticationService : uses
+    MenuController --> IMenuService : uses
+    AuthenticatorService ..> IFileReader : uses
+    TransactionLogService ..> IFileWriter : uses
+    TransactionViewService ..> IFileReader : uses
+    AccountCreationService ..> IFileReader : uses
+    AccountCreationService ..> IFileWriter : uses
+    CheckoutService --> ITransactionLogService : logs using
+    CheckoutService --> ILoyaltyService : uses
+    LoyaltyService ..> IFileWriter : uses
+    MenuService ..> MenuBuilder : reads
+    JSONReader ..|> IFileReader : implements
+    JSONWriter ..|> IFileWriter : implements
+    MenuBuilder ..> IFileReader : uses
