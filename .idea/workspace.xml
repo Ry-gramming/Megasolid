@@ -4,54 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="607cb5dc-f107-4698-86e3-83e7e736e38f" name="Changes" comment="Seperated APP And scene state change to follow SRP">
-      <change afterPath="$PROJECT_DIR$/.idea/IntelliLang.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/StyleManager.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Readable.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/GlobalValues.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/MenuRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/ObservableListClearer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/TransactionRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/UserRepositiory.java" afterDir="false" />
+    <list default="true" id="7e0156ae-fa49-4353-acd4-80e78286b63e" name="Changes" comment=""/>
     <list default="true" id="607cb5dc-f107-4698-86e3-83e7e736e38f" name="Changes" comment="Checks that username and password fields are not empty before login.&#10;&quot;Please fill in all fields&quot; on register and on login, also added the main parts to the changing of account passwords but not working on the fxml or interface yet">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/App.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/SceneManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/SceneManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ServiceContainer.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ServiceContainer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountCreationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountCreationController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AdminHomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AdminHomeController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CartController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CartController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CheckoutController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CheckoutController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CustomerHomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CustomerHomeController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/LoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/MenuBarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/MenuBarController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/MenuController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/MenuController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/TransactionViewController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/TransactionViewController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/WelcomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/WelcomeController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Cart.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/CartItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/CartItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Order.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Product.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Product.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/Transaction.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/models/User.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AccountCreationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AccountCreationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AuthenticatorService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AuthenticatorService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/LoyaltyService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/LoyaltyService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/MenuService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/MenuService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/SessionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/SessionManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionLogService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionLogService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionViewService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionViewService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/ITransactionLogService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/ITransactionLogService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/ITransactionViewService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/ITransactionViewService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IFileReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IFileReader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/JSONReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/JSONReader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/module-info.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/menuBar.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/menuBar.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/transactionViewer.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/transactionViewer.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,448 +17,72 @@
   </component>
   <component name="CopilotPersistence">
     <persistenceIdMap>
-      <entry key="_C:/Users/rmcd2/Desktop/University Archive/Github/Megasolid/Coding/GinosAssignment2App" value="3AjHqQPKmrd3BeiSrPQ9T70K29r" />
+      <entry key="_C:/Users/rmcd2/Desktop/University Archive/Github/Megasolid/Coding/GinosAssignment2App" value="3COVCkJsL9ZZhrUMH6HeDCKRJBo" />
     </persistenceIdMap>
   </component>
-  <component name="CopilotUserSelectedChatMode">
-    <option name="chatModeId" value="Ask" />
-  </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Enum" />
-        <option value="FxmlFile" />
-        <option value="Class" />
-        <option value="Interface" />
-      </list>
-    </option>
-  </component>
   <component name="Git.Settings">
-    <excluded-from-favorite>
-      <branch-storage>
-        <map>
-          <entry type="REMOTE">
-            <value>
-              <list>
-                <branch-info repo="$PROJECT_DIR$" source="origin/main" />
-              </list>
-            </value>
-          </entry>
-        </map>
-      </branch-storage>
-    </excluded-from-favorite>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;lastFilter&quot;: {}
-}</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/Ry-gramming/Megasolid.git&quot;,
-    &quot;accountId&quot;: &quot;418de73f-2717-49ad-90ba-1ba3adc82c23&quot;
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Ry-gramming"
   }
-}</component>
-  <component name="HighlightingSettingsPerFile">
-    <setting file="jar://$PROJECT_DIR$/../../../../../../Program Files/Eclipse Adoptium/jdk-21.0.7.6-hotspot/lib/src.zip!/java.base/java/lang/IllegalStateException.java" root0="SKIP_INSPECTION" />
-    <setting file="jar://$PROJECT_DIR$/../../../../../../Program Files/Eclipse Adoptium/jdk-21.0.7.6-hotspot/lib/src.zip!/java.base/java/lang/NullPointerException.java" root0="SKIP_INSPECTION" />
-    <setting file="jar://$MAVEN_REPOSITORY$/com/fasterxml/jackson/core/jackson-databind/2.21.1/jackson-databind-2.21.1-sources.jar!/com/fasterxml/jackson/databind/exc/InvalidDefinitionException.java" root0="SKIP_INSPECTION" />
-    <setting file="file://$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CheckoutController.java" root0="SKIP_INSPECTION" />
-  </component>
-  <component name="InstancesTracker">
-    <option name="classes">
-      <map>
-        <entry key="com.example.ginosassignment2app.models.Transaction" value="CREATION" />
-        <entry key="com.example.ginosassignment2app.utils.TransactionRepository" value="CREATION" />
-      </map>
-    </option>
-  </component>
-  <component name="KubernetesApiPersistence">{}</component>
-  <component name="KubernetesApiProvider">{
-  &quot;isMigrated&quot;: true
-}</component>
-  <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
-  </component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 7
-}</component>
-  <component name="ProjectId" id="3AjHqQPKmrd3BeiSrPQ9T70K29r" />
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Ry-gramming/Megasolid.git",
+    "accountId": "418de73f-2717-49ad-90ba-1ba3adc82c23"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 7
+}]]></component>
+  <component name="ProjectId" id="3COVCkJsL9ZZhrUMH6HeDCKRJBo" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Application.App.executor": "Debug",
-    "Application.CustomerHomeController.executor": "Run",
-    "Application.Launcher.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/CODE/Megasolid",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Global Libraries",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "inlay.hints",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources\com\example\ginosassignment2app\FXML" />
-      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources" />
-    </key>
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Project Documentation" />
-      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources\com\example\ginosassignment2app\FXML" />
-      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources" />
-      <recent name="C:\Users\rmcd2\Desktop\University Archive\Github\Megasolid\Coding\GinosAssignment2App\src\main\resources\com\example\ginosassignment2app\XML" />
-    </key>
-    <key name="ExtractSuperBase.RECENT_KEYS">
-      <recent name="com.example.ginosassignment2app.repos" />
-      <recent name="com.example.ginosassignment2app.services" />
-    </key>
-    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
-      <recent name="com.example.ginosassignment2app.services" />
-    </key>
-  </component>
-  <component name="RunManager">
-    <configuration name="App" type="Application" factoryName="Application">
-      <option name="MAIN_CLASS_NAME" value="com.example.ginosassignment2app.Launcher" />
-      <module name="GinosAssignment2App" />
-      <option name="VM_PARAMETERS" value="-Dprism.order=sw " />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-  </component>
-  <component name="SvnConfiguration">
-    <configuration>C:\Users\rmcd2\AppData\Roaming\Subversion</configuration>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.26199.169" />
+        <option value="bundled-js-predefined-d6986cc7102b-9c94529fcfe0-JavaScript-IU-252.26199.169" />
+      </set>
+    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="607cb5dc-f107-4698-86e3-83e7e736e38f" name="Changes" comment="" />
-      <created>1773099249973</created>
+      <changelist id="7e0156ae-fa49-4353-acd4-80e78286b63e" name="Changes" comment="" />
+      <created>1776256480391</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1773099249973</updated>
-      <workItem from="1773911470143" duration="620000" />
-      <workItem from="1773912154936" duration="1026000" />
-      <workItem from="1774911123648" duration="76000" />
-      <workItem from="1774911215954" duration="574000" />
-      <workItem from="1774911803797" duration="16000" />
-      <workItem from="1774989968904" duration="730000" />
-      <workItem from="1774996666885" duration="570000" />
-      <workItem from="1775064952381" duration="177000" />
-      <workItem from="1775065279454" duration="389000" />
-      <workItem from="1775066709215" duration="2377000" />
-      <workItem from="1775078899849" duration="555000" />
-      <workItem from="1775080050309" duration="104000" />
-      <workItem from="1775128093189" duration="74000" />
-      <workItem from="1775128216151" duration="128000" />
-      <workItem from="1775827979187" duration="506000" />
-      <workItem from="1775828496846" duration="51000" />
-      <workItem from="1775828565943" duration="823000" />
-      <workItem from="1775857612588" duration="107000" />
-      <workItem from="1775857792555" duration="2216000" />
-      <workItem from="1775935218837" duration="8000" />
+      <updated>1776256480391</updated>
+      <workItem from="1776256481812" duration="3617000" />
     </task>
-    <task id="LOCAL-00001" summary="Edit">
-      <option name="closed" value="true" />
-      <created>1773099330399</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1773099330399</updated>
-    </task>
-    <task id="LOCAL-00002" summary="Edit">
-      <option name="closed" value="true" />
-      <created>1773099383971</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1773099383971</updated>
-    </task>
-    <task id="LOCAL-00003" summary="Edit">
-      <option name="closed" value="true" />
-      <created>1773144239404</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1773144239404</updated>
-    </task>
-    <task id="LOCAL-00004" summary="Edit">
-      <option name="closed" value="true" />
-      <created>1773144345592</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1773144345592</updated>
-    </task>
-    <task id="LOCAL-00005" summary="Edit">
-      <option name="closed" value="true" />
-      <created>1773169576538</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1773169576538</updated>
-    </task>
-    <task id="LOCAL-00006" summary="Edit">
-      <option name="closed" value="true" />
-      <created>1773171277642</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1773171277642</updated>
-    </task>
-    <task id="LOCAL-00007" summary="ADDED ALL EMPTY CLASSES FOR SERIVCES AND CONTROLLERS">
-      <option name="closed" value="true" />
-      <created>1773347324929</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1773347324929</updated>
-    </task>
-    <task id="LOCAL-00008" summary="Updated Comments In Classes">
-      <option name="closed" value="true" />
-      <created>1773410750568</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1773410750568</updated>
-    </task>
-    <task id="LOCAL-00009" summary="Updated Comments In Classes">
-      <option name="closed" value="true" />
-      <created>1773414607267</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1773414607267</updated>
-    </task>
-    <task id="LOCAL-00010" summary="Completed The Base Of Transaction Logger">
-      <option name="closed" value="true" />
-      <created>1773428586570</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1773428586570</updated>
-    </task>
-    <task id="LOCAL-00011" summary="Added &#10;JSONReader.java&#10;JSONWriter.java&#10;&#10;Use these classes for all JSON file calls they work with any classtype&#10;&#10;They use generics which i put a link too in the comments&#10;Dont worry too much about them ill explain them to brad since they are a year 3 topic">
-      <option name="closed" value="true" />
-      <created>1773493787384</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1773493787384</updated>
-    </task>
-    <task id="LOCAL-00012" summary="Added &#10;Added WelcomePage + LoginPage FXML">
-      <option name="closed" value="true" />
-      <created>1773583149546</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1773583149546</updated>
-    </task>
-    <task id="LOCAL-00013" summary="Added COMMENTS TO JSONReader">
-      <option name="closed" value="true" />
-      <created>1774034601983</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1774034601983</updated>
-    </task>
-    <task id="LOCAL-00014" summary="Added Test Product JSON METHOD">
-      <option name="closed" value="true" />
-      <created>1774131110199</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1774131110199</updated>
-    </task>
-    <task id="LOCAL-00015" summary="register.fxml">
-      <option name="closed" value="true" />
-      <created>1774277162053</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1774277162053</updated>
-    </task>
-    <task id="LOCAL-00016" summary="ACCOUNT CREATION PAGE">
-      <option name="closed" value="true" />
-      <created>1774287691738</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1774287691738</updated>
-    </task>
-    <task id="LOCAL-00017" summary="TEST">
-      <option name="closed" value="true" />
-      <created>1774288072183</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1774288072183</updated>
-    </task>
-    <task id="LOCAL-00018" summary="Changed Controller Constructors">
-      <option name="closed" value="true" />
-      <created>1774872783309</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1774872783309</updated>
-    </task>
-    <task id="LOCAL-00019" summary="MOVED SERVICE CONTAINER TO BE CREATED IN APP RATHER THAN IN CONTROLLERFACTORY">
-      <option name="closed" value="true" />
-      <created>1774875466079</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1774875466079</updated>
-    </task>
-    <task id="LOCAL-00020" summary="MOVED SERVICE CONTAINER TO BE CREATED IN APP RATHER THAN IN CONTROLLERFACTORY">
-      <option name="closed" value="true" />
-      <created>1774875643611</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1774875643611</updated>
-    </task>
-    <task id="LOCAL-00021" summary="MOVED SERVICE CONTAINER TO BE CREATED IN APP RATHER THAN IN CONTROLLERFACTORY">
-      <option name="closed" value="true" />
-      <created>1774879950673</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
-      <option name="project" value="LOCAL" />
-      <updated>1774879950673</updated>
-    </task>
-    <task id="LOCAL-00022" summary="MOVED SERVICE CONTAINER TO BE CREATED IN APP RATHER THAN IN CONTROLLERFACTORY">
-      <option name="closed" value="true" />
-      <created>1774880792395</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1774880792395</updated>
-    </task>
-    <task id="LOCAL-00023" summary="Updated sOME fxml TO support screen resizing &#10;&#10;STILL IN PROGRESS">
-      <option name="closed" value="true" />
-      <created>1775145270551</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1775145270551</updated>
-    </task>
-    <task id="LOCAL-00024" summary="Added JavaDoc Comments To all Files (SOME STILL NEED MORE)&#10;&#10;Changed File Writer to prevent incorrect file writes">
-      <option name="closed" value="true" />
-      <created>1775222715017</created>
-      <option name="number" value="00024" />
-      <option name="presentableId" value="LOCAL-00024" />
-      <option name="project" value="LOCAL" />
-      <updated>1775222715017</updated>
-    </task>
-    <task id="LOCAL-00025" summary="Updated JavaDoc Comments in all Files (SOME STILL NEED MORE)">
-      <option name="closed" value="true" />
-      <created>1775232183373</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1775232183373</updated>
-    </task>
-    <task id="LOCAL-00026" summary="Added Updated CSS to all views - &#10;CHECKOUT">
-      <option name="closed" value="true" />
-      <created>1775859986153</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1775859986153</updated>
-    </task>
-    <task id="LOCAL-00027" summary="Seperated APP And scene state change to follow SRP">
-      <option name="closed" value="true" />
-      <created>1775931632031</created>
-      <option name="number" value="00027" />
-      <option name="presentableId" value="LOCAL-00027" />
-      <option name="project" value="LOCAL" />
-      <updated>1775931632031</updated>
-    </task>
-    <task id="LOCAL-00028" summary="Seperated APP And scene state change to follow SRP">
-      <option name="closed" value="true" />
-      <created>1775931655777</created>
-      <option name="number" value="00028" />
-      <option name="presentableId" value="LOCAL-00028" />
-      <option name="project" value="LOCAL" />
-      <updated>1775931655777</updated>
-    </task>
-    <option name="localTasksCounter" value="29" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="Edit" />
-    <MESSAGE value="ADDED ALL EMPTY CLASSES FOR SERIVCES AND CONTROLLERS" />
-    <MESSAGE value="Updated Comments In Classes" />
-    <MESSAGE value="Completed The Base Of Transaction Logger" />
-    <MESSAGE value="Added &#10;JSONReader.java&#10;JSONWriter.java&#10;&#10;Use these classes for all JSON file calls they work with any classtype&#10;&#10;They use generics which i put a link too in the comments&#10;Dont worry too much about them ill explain them to brad since they are a year 3 topic" />
-    <MESSAGE value="Added &#10;Added WelcomePage + LoginPage FXML" />
-    <MESSAGE value="Added Example Of Input Retrieval within LoginController" />
-    <MESSAGE value="Added COMMENTS TO JSONReader" />
-    <MESSAGE value="Added Test Product JSON METHOD" />
-    <MESSAGE value="register.fxml" />
-    <MESSAGE value="ACCOUNT CREATION PAGE" />
-    <MESSAGE value="TEST" />
-    <MESSAGE value="Changed Controller Constructors" />
-    <MESSAGE value="MOVED SERVICE CONTAINER TO BE CREATED IN APP RATHER THAN IN CONTROLLERFACTORY" />
-    <MESSAGE value="Updated sOME fxml TO support screen resizing &#10;&#10;STILL IN PROGRESS" />
-    <MESSAGE value="Added JavaDoc Comments To all Files (SOME STILL NEED MORE)&#10;&#10;Changed File Writer to prevent incorrect file writes" />
-    <MESSAGE value="Updated JavaDoc Comments in all Files (SOME STILL NEED MORE)" />
-    <MESSAGE value="Added Updated CSS to all views - &#10;CHECKOUT" />
-    <MESSAGE value="Seperated APP And scene state change to follow SRP" />
-    <option name="LAST_COMMIT_MESSAGE" value="Seperated APP And scene state change to follow SRP" />
-  </component>
-  <component name="XDebuggerManager">
-    <pin-to-top-manager>
-      <pinned-members>
-        <PinnedItemInfo parentTag="com.example.ginosassignment2app.utils.UserRepositiory" memberName="users" />
-        <PinnedItemInfo parentTag="com.example.ginosassignment2app.utils.TransactionRepository" memberName="transactions" />
-        <PinnedItemInfo parentTag="com.fasterxml.jackson.databind.ser.std.UUIDSerializer" memberName="_handledType" />
-      </pinned-members>
-    </pin-to-top-manager>
-    <watches-manager>
-      <configuration name="Application">
-        <watch expression="((java.util.ArrayList)((Product)jsonList.get(0)).additions).get(0)" custom="com.example.ginosassignment2app.models.Product,java.util.ArrayList" />
-      </configuration>
-    </watches-manager>
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

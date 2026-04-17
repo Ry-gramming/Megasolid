@@ -55,16 +55,6 @@ public class AccountManagementController {
     @FXML
     private Text userGreeting;
     @FXML
-    private Label statusLabel;
-
-
-    /**
-     * ...
-     * This method sets the text value of userGreeting to include the name of the user stored in the Session Manager
-     * This method gets the current loyalty points the user stored in the Session Manager and displays it to the user.
-     *
-     * @param event - JavaFX event */
-    @FXML
     private Text loyaltyPointsTitle;
     @FXML
     private Slider fontSlider;
@@ -126,34 +116,14 @@ public class AccountManagementController {
         try
         {
             sceneManager.changeScene(GlobalValues.WELCOME_FXML);
-        }
-        catch (IOException e) {
-            e.printStackTrace();
-            statusLabel.setText("Error changing scene");
+        }catch (IOException e)
+        {
+
         }
     }
 
-    @FXML
+    /// Use account management service here
     private void deleteAccount() {
-
-        boolean success = accountManagementService.deleteAccount();
-
-        if (success) {
-            statusLabel.setText("Account deleted");
-
-            PauseTransition pause = new PauseTransition(Duration.seconds(2));
-            pause.setOnFinished(e -> {
-                try {
-                    sceneManager.changeScene(GlobalValues.WELCOME_FXML);
-                } catch (IOException ex) {
-                    ex.printStackTrace();
-                }
-            });
-
-            pause.play();
-
-        } else {
-            statusLabel.setText("Error deleting account");
-        }
+    ///accountManagementService.deleteAccount();
     }
 }
