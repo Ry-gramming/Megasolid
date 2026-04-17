@@ -78,13 +78,7 @@ public class ServiceContainer {
         transactionLogService = new TransactionLogService(transactionRepository);
         authenticationService = new AuthenticatorService(userRepositiory,userController);
         menuService = new MenuService(sessionController,menuRepository);
-        loyaltyService = new LoyaltyService(sessionController, userRepositiory);
-        checkoutService = new CheckoutService(sessionController, cartService, transactionLogService, loyaltyService);
-        accountCreationService = new AccountCreationService(jsonReader, jsonWriter,sessionManager);
-        transactionLogService = new TransactionLogService(jsonReader, jsonWriter,sessionManager);
-        authenticationService = new AuthenticatorService(jsonReader,sessionManager);
-        menuService = new MenuService(jsonReader,sessionManager);
-        loyaltyService = new LoyaltyService(sessionManager, jsonReader, jsonWriter, transactionLogService);
+        loyaltyService = new LoyaltyService(sessionController,transactionRepository,userRepositiory);
 
 
         cashPaymentService = new CashPaymentService(sessionManager, cartService, transactionLogService);

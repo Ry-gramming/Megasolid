@@ -65,7 +65,7 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         }
         if (controllerType == CheckoutController.class) {
             if (checkoutController == null){
-                checkoutController = new CheckoutController(serviceContainer.getCheckoutService(), serviceContainer.getCartService());
+                checkoutController = new CheckoutController(serviceContainer.getCheckoutService(), serviceContainer.getCartService(), serviceContainer.getLoyaltyService());
             }
             return checkoutController;
         }

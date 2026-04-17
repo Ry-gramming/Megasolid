@@ -46,7 +46,7 @@ public class CheckoutController {
     @FXML
     public void initialize() {
         // Sysstem display total price for all items.
-        float total = cartService.getTotal();
+        double total = cartService.getTotal();
         totalPriceLabel.setText(String.format("Total: £%.2f", total));
     }
 
@@ -89,7 +89,7 @@ public class CheckoutController {
             return;
         }
 
-        float earnedPoints = loyaltyService.awardPointsFromLastTransaction();
+        double earnedPoints = loyaltyService.awardPointsFromLastTransaction();
         if (earnedPoints > 0) {
             statusLabel.setText(response.getMessage() + "\nYou earned " + earnedPoints + " loyalty points!");
         }
@@ -140,7 +140,7 @@ public class CheckoutController {
             if (!response.isSuccess()) {
                 statusLabel.setStyle("-fx-text-fill: red;");
             } else {
-                float earnedPoints = loyaltyService.awardPointsFromLastTransaction();
+                double earnedPoints = loyaltyService.awardPointsFromLastTransaction();
                 if (earnedPoints > 0) {
                     statusLabel.setText(response.getMessage() + "\nYou earned " + earnedPoints + " loyalty points!");
                 }

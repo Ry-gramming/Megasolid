@@ -7,10 +7,12 @@ import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
-import com.example.ginosassignment2app.utils.IFileReader;
-import com.example.ginosassignment2app.utils.IFileWriter;
+import com.example.ginosassignment2app.services.interfaces.ITransactionViewService;
+import com.example.ginosassignment2app.utils.*;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /***
@@ -19,17 +21,15 @@ import java.util.List;
 public class LoyaltyService implements ILoyaltyService {
 
     private final ISessionManager sessionManager;
-    private final IFileReader fileReader;
-    private final IFileWriter fileWriter;
-    private final ITransactionLogService transactionLogService;
+    private final TransactionRepository transactionRepositroy;
+    private final UserRepositiory userRepository;
 
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
 
-    public LoyaltyService(ISessionManager pSessionManager, IFileReader fileReader, IFileWriter fileWriter, ITransactionLogService transactionLogService){
+    public LoyaltyService(ISessionManager pSessionManager, TransactionRepository transactionRepository, UserRepositiory userRepository){
         this.sessionManager = pSessionManager;
-        this.fileReader = fileReader;
-        this.fileWriter = fileWriter;
-        this.transactionLogService = transactionLogService;
+        this.transactionRepositroy = transactionRepository;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -42,56 +42,64 @@ public class LoyaltyService implements ILoyaltyService {
     }
 
     @Override
-    public float awardPointsFromLastTransaction() {
+    public double awardPointsFromLastTransaction() {
         IUser user = sessionManager.getCurrentUser();
         
         if (user == null || user.getAccessLevel() != AccessLevel.CUSTOMER) {
             return 0f;
         }
-
-        
-        List<Transaction> transactions = transactionLogService.generateTransactionList();
+        List<Transaction> transactions = transactionRepositroy.getTransactions();
         Transaction lastTransaction = null;
         if (transactions != null) {
-            for (int i = transactions.size() - 1; i >= 0; i--) {
-                if (transactions.get(i).getCustomerID() != null &&
-                    transactions.get(i).getCustomerID().equals(user.getUsername())) {
-                    lastTransaction = transactions.get(i);
-                    break;
+            List<Transaction> userTransactions = new ArrayList<>();
+//            for (int i = transactions.size() - 1; i >= 0; i--) {
+//                if (transactions.get(i).getCustomerID() != null &&
+//                    transactions.get(i).getCustomerID().equals(user.getUsername())) {
+//                    lastTransaction = transactions.get(i);
+//                    System.out.println("Last Transaction: " + lastTransaction);
+//                    break;
+//                }
+//            }
+
+            /// COMMENTED OUT ABOVE AS IT DIDNT GET THE MOST RECENT TRANSACTION, TRANSACTIONS IN THE JSON ARE NOT SORTED.
+        /// Below is the code using the user repository and transaction repository rather than file reader and writer
+            for(Transaction transaction : transactions){
+                if(transaction.getCustomerID() != null && transaction.getCustomerID().equals(user.getUsername())){
+                    userTransactions.add(transaction);
+                    System.out.println("Transaction: " + transaction);
                 }
             }
+            for(Transaction transaction : userTransactions){
+                Date transactionDate = transaction.getTransactionTime();
+                System.out.println("Transaction: " + transaction);
+                if(lastTransaction == null || transactionDate.after(lastTransaction.getTransactionTime())){
+                    lastTransaction = transaction;
+                }
+            }
+            System.out.println("Last Transaction: " + lastTransaction);
         }
 
         if (lastTransaction == null) {
             return 0f;
         }
 
-        float cost = lastTransaction.getCostGBP();
+        double cost = lastTransaction.getCostGBP();
 
-       
-        float earnedPoints = (float) Math.floor(cost); 
+
+        double earnedPoints = Math.floor(cost);
         if (earnedPoints <= 0) {
             return 0f;
         }
         
-        float newTotal = user.getLoyaltyPoints() + earnedPoints;
+        double newTotal = user.getLoyaltyPoints() + earnedPoints;
         
-        if (user instanceof User) {
-            ((User) user).SetLoyaltyPoints(newTotal);
-        }
-
+        user.setLoyaltyPoints(newTotal);
         
         try {
-            List<User> customers = fileReader.convertCurrentFile(User.class, file);
-            if (customers != null) {
-                for (User customer : customers) {
-                    if (customer.getUsername().equals(user.getUsername())) {
-                        customer.SetLoyaltyPoints(newTotal);
-                        break;
-                    }
-                }
-                fileWriter.writeValueToJSON(customers, file);
-            }
+            IUser storedUser = userRepository.getUser(user.getUsername());
+            storedUser.setLoyaltyPoints(newTotal);
+            userRepository.updateUser();
+
         } catch (Exception e) {
             System.err.println("Failed to update user loyalty points in datastore.");
         }
