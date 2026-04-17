@@ -6,13 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="7e0156ae-fa49-4353-acd4-80e78286b63e" name="Changes" comment="Fixing Yehor Commit">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ControllerFactory.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ServiceContainer.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/ServiceContainer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CheckoutController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/CheckoutController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/LoyaltyService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/LoyaltyService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/ILoyaltyService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/ILoyaltyService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/Transactions.JSON" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/Transactions.JSON" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AccountManagementService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AccountManagementService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/UserRepositiory.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/UserRepositiory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/accountManagementView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/accountManagementView.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,12 +30,12 @@
     &quot;assignee&quot;: &quot;Ry-gramming&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/Ry-gramming/Megasolid.git&quot;,
-    &quot;accountId&quot;: &quot;418de73f-2717-49ad-90ba-1ba3adc82c23&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Ry-gramming/Megasolid.git",
+    "accountId": "62cb3846-b9d7-4b3e-ab29-4697b30fa002"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 7
@@ -51,13 +48,18 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.App.executor": "Run",
+    "Application.Launcher.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/callu/OneDrive/Documents/Github/Megasolid",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -83,6 +85,7 @@
       <option name="presentableId" value="Default" />
       <updated>1776256480391</updated>
       <workItem from="1776256481812" duration="3617000" />
+      <workItem from="1776443553981" duration="10577000" />
     </task>
     <task id="LOCAL-00001" summary="Fixing Yehor Commit">
       <option name="closed" value="true" />

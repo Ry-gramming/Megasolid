@@ -30,7 +30,7 @@ public class ServiceContainer {
     private final ITransactionViewService transactionViewService;
     private final ObservableListClearer transactionViewClearer;
 
-    private final UserRepositiory userRepositiory;
+    private UserRepositiory userRepositiory = null;
     private final MenuRepository menuRepository;
     private final TransactionRepository transactionRepository;
 
@@ -64,13 +64,13 @@ public class ServiceContainer {
         //userController is the only class able to change the current user. only used by authenication service.
         userController = sessionManager;
 
-        accountManagementService = new AccountManagementService(sessionController);
         cartService = new CartService();
         IFileWriter jsonWriter = new JSONWriter(objectMapper);
         IFileReader jsonReader = new JSONReader(objectMapper);
         userRepositiory = new UserRepositiory(jsonReader,jsonWriter);
         menuRepository = new MenuRepository(jsonReader);
         transactionRepository = new TransactionRepository(jsonReader,jsonWriter);
+        accountManagementService = new AccountManagementService(sessionController,userRepositiory);
         TransactionViewService transactionViewServiceMain = new TransactionViewService(transactionRepository);
         transactionViewService = transactionViewServiceMain;
         transactionViewClearer = transactionViewServiceMain;

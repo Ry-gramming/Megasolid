@@ -7,7 +7,7 @@
 
 <BorderPane fx:id="root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ginosassignment2app.controllers.AccountManagementController">
     <top>
-        <fx:include source="menuBar.fxml" fx:id="toolBar"/>
+        <fx:include fx:id="toolBar" source="menuBar.fxml" />
     </top>
 
     <center>
@@ -19,7 +19,18 @@
                             <VBox>
                                 <children>
                                     <Label text="Password" />
-                                    <Button mnemonicParsing="false" text="Change Password" />
+                           <MenuButton mnemonicParsing="false" text="MenuButton">
+                             <items>
+                               <MenuItem mnemonicParsing="false" text="Old Password">
+                                    <graphic>
+                                       <PasswordField />
+                                    </graphic></MenuItem>
+                               <MenuItem mnemonicParsing="false" text="New Password">
+                                    <graphic>
+                                       <PasswordField />
+                                    </graphic></MenuItem>
+                             </items>
+                           </MenuButton>
                                 </children>
                             </VBox>
                             <VBox GridPane.rowIndex="1">

@@ -1,9 +1,11 @@
 package com.example.ginosassignment2app.services;
 
+import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.Encryptor;
+import com.example.ginosassignment2app.utils.UserRepositiory;
 
 public class AccountManagementService implements IAccountManagementService {
     ///  This class will contain logic for account management
@@ -11,14 +13,15 @@ public class AccountManagementService implements IAccountManagementService {
 
 
     private ISessionManager sessionManager;
-
+    private final UserRepositiory userRepository;
     /**
      * The constructor for the account management service
      * @param pSessionManager - The session manager object from the service container
      */
-    public AccountManagementService (ISessionManager pSessionManager)
+    public AccountManagementService(ISessionManager pSessionManager, UserRepositiory userRepositiory)
     {
         this.sessionManager = pSessionManager;
+        this.userRepository = userRepositiory;
     }
 
     /**
@@ -34,20 +37,26 @@ public class AccountManagementService implements IAccountManagementService {
     /// regular expression for password requirement (ask Korben)
 
     /// Change of password using string
-    public boolean changePassword(String newPassword, String confirmPassword) {
+    public boolean changePassword(String newPassword, String oldPassword) { // 1 usage
         /// checking that the fields are both filled
-        if (newPassword == null || confirmPassword == null || newPassword.isEmpty() || confirmPassword.isEmpty()) {
-            System.out.println("Please fill in all fields");
-            return false;
-        }
-        /// Check that the password matches
-        if (!newPassword.equals(confirmPassword)) {
+
+        try {
+            String loginUser = sessionManager.getCurrentUser().getUsername();
+
+            IUser user = userRepository.getUser(loginUser);
+            if (user != null) {
+                if (user.getPassword().equals(oldPassword)) {
+                    user.setPassword(newPassword);
+                    userRepository.updateUser();
+                } else {
+                    System.out.println("Passwords do not match");
+                    return false;
+                }
+            }
+        } catch (Exception e) {
             System.out.println("Passwords do not match");
             return false;
         }
-
-
-        sessionManager.getCurrentUser().setPassword(newPassword);
 
         System.out.println("Password changed successfully");
         return true;
@@ -56,14 +65,23 @@ public class AccountManagementService implements IAccountManagementService {
     @Override
     public boolean deleteAccount() {
 
-        if (sessionManager.getCurrentUser() == null) {
+        IUser currentUser = sessionManager.getCurrentUser();
+
+        if (currentUser == null) {
             System.out.println("No user logged in");
             return false;
         }
+        // changes IUser to user (may need changing)
+        User userToDelete = (User) currentUser;
+
+        // remove user
+        userRepository.removeUser(userToDelete);
+
+        // Save changes
+        userRepository.updateUser();
+        sessionManager.logout();
 
         System.out.println("Account deleted successfully");
-
-        sessionManager.logout();
 
         return true;
     }
