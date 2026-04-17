@@ -77,7 +77,7 @@
   "username" : "Ryan1",
   "password" : "$2a$10$9LFmq2VAF2olBuozLUB/9.ip7czrClZ6xCvlmUT0czlYgGZgDDd2m",
   "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 15.65
+  "loyaltyPoints" : 0.0
 }, {
   "username" : "Ryan11",
   "password" : "$2a$10$KlEfHTBCSk2EQB3cXBipC.E28fKHUfKxPTnb1bSFsfqYVBBTviHUW",
@@ -89,8 +89,8 @@
   "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 0.0
 }, {
-  "username" : "Ryan2",
-  "password" : "$2a$10$Pk4Rporlvmmtk/8G26i/n.3w1XPgvmdliNjVzI63AwsRETr2QULsW",
+  "username" : "qwer",
+  "password" : "$2a$10$tct.xlPu9dRMfEO2GeYjOeKwC4Hm3hwnIVONmE.VBCpNwGgRGkFWS",
   "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 0.0
+  "loyaltyPoints" : 216.0
 } ]

@@ -2,12 +2,13 @@ package com.example.ginosassignment2app.services;
 
 import com.example.ginosassignment2app.models.AccessLevel;
 import com.example.ginosassignment2app.models.IUser;
+import com.example.ginosassignment2app.models.Transaction;
+import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.models.User;
+import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 import com.example.ginosassignment2app.utils.IFileReader;
 import com.example.ginosassignment2app.utils.IFileWriter;
-import com.example.ginosassignment2app.utils.UserRepositiory;
 
 import java.io.File;
 import java.util.List;
@@ -18,63 +19,81 @@ import java.util.List;
 public class LoyaltyService implements ILoyaltyService {
 
     private final ISessionManager sessionManager;
-    private final UserRepositiory userRepositiory;
+    private final IFileReader fileReader;
+    private final IFileWriter fileWriter;
+    private final ITransactionLogService transactionLogService;
 
+    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
 
-
-    public LoyaltyService(ISessionManager sessionController, UserRepositiory userRepositiory) {
-        this.sessionManager = sessionController;
-        this.userRepositiory = userRepositiory;
-
+    public LoyaltyService(ISessionManager pSessionManager, IFileReader fileReader, IFileWriter fileWriter, ITransactionLogService transactionLogService){
+        this.sessionManager = pSessionManager;
+        this.fileReader = fileReader;
+        this.fileWriter = fileWriter;
+        this.transactionLogService = transactionLogService;
     }
 
-    /***
-     * This method retrieves the loyalty points of the currently logged in user.
-     * @return - The loyalty points of the currently logged in user
-     * @throws IllegalArgumentException - exception thrown if no user is logged in or the user is not a customer
-     */
     @Override
     public String retrieveLoyaltyPoints() throws IllegalArgumentException {
-
         IUser user = sessionManager.getCurrentUser();
-
         if (user == null || user.getAccessLevel() != AccessLevel.CUSTOMER) {
-
             throw new IllegalArgumentException("No user logged in");
         }
-        /// If the logged-in user is a customer return the loyalty points held
         return String.valueOf(user.getLoyaltyPoints());
     }
 
-    /***
-     * This method calculate LOYALTY points and add them yo the current user's banance
-     * @param costGBP - total traansaction cost
-     * @return - number of loyalty points which user earned
-     */
     @Override
-    public double addLoyaltyPoints(double costGBP) {
+    public float awardPointsFromLastTransaction() {
         IUser user = sessionManager.getCurrentUser();
-
-       
-        //if user is not aautorizes a scustomer , points will be not added 
+        
         if (user == null || user.getAccessLevel() != AccessLevel.CUSTOMER) {
             return 0f;
         }
 
-        float EARN_RATE = 1.0f; // 1 point per £1
-
-        double earnedPoints = costGBP * EARN_RATE;
         
-        user.setLoyaltyPoints(user.getLoyaltyPoints() + earnedPoints);
-        System.out.println("User earned " + earnedPoints + " points");
+        List<Transaction> transactions = transactionLogService.generateTransactionList();
+        Transaction lastTransaction = null;
+        if (transactions != null) {
+            for (int i = transactions.size() - 1; i >= 0; i--) {
+                if (transactions.get(i).getCustomerID() != null &&
+                    transactions.get(i).getCustomerID().equals(user.getUsername())) {
+                    lastTransaction = transactions.get(i);
+                    break;
+                }
+            }
+        }
+
+        if (lastTransaction == null) {
+            return 0f;
+        }
+
+        float cost = lastTransaction.getCostGBP();
+
+       
+        float earnedPoints = (float) Math.floor(cost); 
+        if (earnedPoints <= 0) {
+            return 0f;
+        }
+        
+        float newTotal = user.getLoyaltyPoints() + earnedPoints;
+        
+        if (user instanceof User) {
+            ((User) user).SetLoyaltyPoints(newTotal);
+        }
+
         
         try {
-            IUser editUser = userRepositiory.getUser(user.getUsername());
-            editUser.setLoyaltyPoints(user.getLoyaltyPoints());
-            userRepositiory.updateUser();
-
+            List<User> customers = fileReader.convertCurrentFile(User.class, file);
+            if (customers != null) {
+                for (User customer : customers) {
+                    if (customer.getUsername().equals(user.getUsername())) {
+                        customer.SetLoyaltyPoints(newTotal);
+                        break;
+                    }
+                }
+                fileWriter.writeValueToJSON(customers, file);
+            }
         } catch (Exception e) {
-            System.out.println("Error saving loyalty points to database: " + e.getMessage());
+            System.err.println("Failed to update user loyalty points in datastore.");
         }
 
         return earnedPoints;

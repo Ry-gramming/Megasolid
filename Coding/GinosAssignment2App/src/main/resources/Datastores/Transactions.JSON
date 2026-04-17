@@ -1,38 +1,11 @@
 [ {
-  "customerID" : "Ryan",
-  "transactionTime" : "2026-04-11 18:12:34",
-  "products" : [ {
-    "productName" : "Cappuccino",
-    "quantity" : 10,
-    "additions" : null,
-    "costGBP" : 3.5
-  } ],
-  "costGBP" : 35.0
+  "customerID" : "qwer",
+  "transactionTime" : "2026-04-14 00:07:36",
+  "products" : [ ],
+  "costGBP" : 0.0
 }, {
-  "customerID" : "Ryan",
-  "transactionTime" : "2026-04-11 18:09:31",
-  "products" : [ {
-    "productName" : "Cappuccino",
-    "quantity" : 10,
-    "additions" : [ {
-      "additionName" : "Extra Shot",
-      "additionCost" : 0.75,
-      "description" : "Adds an extra espresso shot"
-    }, {
-      "additionName" : "Soy Milk",
-      "additionCost" : 0.5,
-      "description" : "Dairy-free milk alternative"
-    }, {
-      "additionName" : "Vanilla Syrup",
-      "additionCost" : 0.4,
-      "description" : "Sweet vanilla flavour"
-    } ],
-    "costGBP" : 5.15
-  } ],
-  "costGBP" : 51.5
-}, {
-  "customerID" : "Ryan",
-  "transactionTime" : "2026-04-11 18:06:41",
+  "customerID" : "qwer",
+  "transactionTime" : "2026-04-14 00:07:22",
   "products" : [ {
     "productName" : "Cappuccino",
     "quantity" : 4,
@@ -49,15 +22,65 @@
       "additionCost" : 0.4,
       "description" : "Sweet vanilla flavour"
     } ],
-    "costGBP" : 82.4
+    "costGBP" : 8.45
+  } ],
+  "costGBP" : 20.6
+}, {
+  "customerID" : "qwer",
+  "transactionTime" : "2026-04-13 20:12:10",
+  "products" : [ {
+    "productName" : "Cappuccino",
+    "quantity" : 3,
+    "additions" : [ {
+      "additionName" : "Extra Shot",
+      "additionCost" : 0.75,
+      "description" : "Adds an extra espresso shot"
+    }, {
+      "additionName" : "Soy Milk",
+      "additionCost" : 0.5,
+      "description" : "Dairy-free milk alternative"
+    }, {
+      "additionName" : "Vanilla Syrup",
+      "additionCost" : 0.4,
+      "description" : "Sweet vanilla flavour"
+    } ],
+    "costGBP" : 10.099999
+  } ],
+  "costGBP" : 15.450001
+}, {
+  "customerID" : "qwer",
+  "transactionTime" : "2026-04-13 19:43:59",
+  "products" : [ {
+    "productName" : "Cappuccino",
+    "quantity" : 4,
+    "additions" : [ {
+      "additionName" : "Vanilla Syrup",
+      "additionCost" : 0.4,
+      "description" : "Sweet vanilla flavour"
+    } ],
+    "costGBP" : 5.5000005
+  } ],
+  "costGBP" : 15.6
+}, {
+  "customerID" : "qwer",
+  "transactionTime" : "2026-04-13 18:55:46",
+  "products" : [ {
+    "productName" : "Cappuccino",
+    "quantity" : 5,
+    "additions" : [ {
+      "additionName" : "Soy Milk",
+      "additionCost" : 0.5,
+      "description" : "Dairy-free milk alternative"
+    }, {
+      "additionName" : "Vanilla Syrup",
+      "additionCost" : 0.4,
+      "description" : "Sweet vanilla flavour"
+    } ],
+    "costGBP" : 8.9
   }, {
     "productName" : "Cappuccino",
-    "quantity" : 6,
+    "quantity" : 5,
     "additions" : [ {
-      "additionName" : "Extra Shot",
-      "additionCost" : 0.75,
-      "description" : "Adds an extra espresso shot"
-    }, {
       "additionName" : "Soy Milk",
       "additionCost" : 0.5,
       "description" : "Dairy-free milk alternative"
@@ -66,15 +89,15 @@
       "additionCost" : 0.4,
       "description" : "Sweet vanilla flavour"
     } ],
-    "costGBP" : 185.4
+    "costGBP" : 8.9
   } ],
-  "costGBP" : 267.8
+  "costGBP" : 44.0
 }, {
-  "customerID" : "Ryan1",
-  "transactionTime" : "2026-04-10 22:04:20",
+  "customerID" : "qwer",
+  "transactionTime" : "2026-04-13 18:55:17",
   "products" : [ {
     "productName" : "Cappuccino",
-    "quantity" : 1,
+    "quantity" : 4,
     "additions" : [ {
       "additionName" : "Extra Shot",
       "additionCost" : 0.75,
@@ -88,15 +111,151 @@
       "additionCost" : 0.4,
       "description" : "Sweet vanilla flavour"
     } ],
-    "costGBP" : 5.15
+    "costGBP" : 15.049998
   } ],
-  "costGBP" : 5.15
+  "costGBP" : 20.6
+}, {
+  "customerID" : "qwer",
+  "transactionTime" : "2026-04-13 18:54:14",
+  "products" : [ {
+    "productName" : "Cappuccino",
+    "quantity" : 4,
+    "additions" : [ {
+      "additionName" : "Extra Shot",
+      "additionCost" : 0.75,
+      "description" : "Adds an extra espresso shot"
+    }, {
+      "additionName" : "Soy Milk",
+      "additionCost" : 0.5,
+      "description" : "Dairy-free milk alternative"
+    }, {
+      "additionName" : "Vanilla Syrup",
+      "additionCost" : 0.4,
+      "description" : "Sweet vanilla flavour"
+    } ],
+    "costGBP" : 16.699999
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 5,
+    "additions" : [ {
+      "additionName" : "Extra Shot",
+      "additionCost" : 0.75,
+      "description" : "Adds an extra espresso shot"
+    }, {
+      "additionName" : "Soy Milk",
+      "additionCost" : 0.5,
+      "description" : "Dairy-free milk alternative"
+    }, {
+      "additionName" : "Vanilla Syrup",
+      "additionCost" : 0.4,
+      "description" : "Sweet vanilla flavour"
+    } ],
+    "costGBP" : 16.699999
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 5,
+    "additions" : [ {
+      "additionName" : "Extra Shot",
+      "additionCost" : 0.75,
+      "description" : "Adds an extra espresso shot"
+    }, {
+      "additionName" : "Soy Milk",
+      "additionCost" : 0.5,
+      "description" : "Dairy-free milk alternative"
+    }, {
+      "additionName" : "Vanilla Syrup",
+      "additionCost" : 0.4,
+      "description" : "Sweet vanilla flavour"
+    } ],
+    "costGBP" : 16.699999
+  } ],
+  "costGBP" : 72.1
 }, {
   "customerID" : "Ryan",
-  "transactionTime" : "2026-04-11 18:13:26",
+  "transactionTime" : "2026-04-03 21:20:48",
   "products" : [ {
     "productName" : "Cappuccino",
     "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  } ],
+  "costGBP" : 24.5
+}, {
+  "customerID" : "Ryan",
+  "transactionTime" : "2026-04-03 11:34:07",
+  "products" : [ ],
+  "costGBP" : 0.0
+}, {
+  "customerID" : "Ryan",
+  "transactionTime" : "2026-04-02 11:11:25",
+  "products" : [ ],
+  "costGBP" : 0.0
+}, {
+  "customerID" : "Ryan",
+  "transactionTime" : "2026-04-02 11:11:08",
+  "products" : [ ],
+  "costGBP" : 0.0
+}, {
+  "customerID" : "Ryan",
+  "transactionTime" : "2026-03-31 22:39:48",
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "Ryan",
+  "transactionTime" : "2026-03-31 22:39:47",
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "123451",
+  "transactionTime" : "2026-03-14 12:53:02",
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "123451",
+  "transactionTime" : "2026-03-13 18:13:19",
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "123451",
+  "transactionTime" : "2026-03-13 18:13:16",
+  "products" : null,
+  "costGBP" : 0.0
+}, {
+  "customerID" : "qwer",
+  "transactionTime" : "2026-04-14 00:07:53",
+  "products" : [ {
+    "productName" : "Cappuccino",
+    "quantity" : 4,
     "additions" : [ {
       "additionName" : "Extra Shot",
       "additionCost" : 0.75,
@@ -112,5 +271,5 @@
     } ],
     "costGBP" : 5.15
   } ],
-  "costGBP" : 5.15
+  "costGBP" : 20.6
 } ]

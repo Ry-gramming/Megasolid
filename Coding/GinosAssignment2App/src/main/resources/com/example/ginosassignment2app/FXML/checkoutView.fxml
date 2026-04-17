@@ -34,7 +34,6 @@
             <Label text="Card/Contactless Payment" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
             <Label text="Please tap your card on the terminal..." wrapText="true" textAlignment="CENTER"/>
             <Button text="Simulate Tap of Card" onAction="#simulateCardTap" prefWidth="200.0"/>
-            <Button text="Simulate Connection Timeout" onAction="#simulateCardTimeout" prefWidth="200.0"/>
             <Button text="Cancel" onAction="#cancelPayment" prefWidth="200.0"/>
         </VBox>
 

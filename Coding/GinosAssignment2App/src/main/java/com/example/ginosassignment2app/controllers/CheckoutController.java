@@ -5,6 +5,7 @@ import com.example.ginosassignment2app.models.PaymentResponse;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.ICheckoutService;
+import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
@@ -23,6 +24,7 @@ public class CheckoutController {
     private final ICartService cartService;
     private final SceneManager sceneManager = App.getSceneManager();
 
+    private final ILoyaltyService loyaltyService;
 
     @FXML
     private VBox mainVBox;
@@ -35,15 +37,16 @@ public class CheckoutController {
     @FXML
     private Label statusLabel;
 
-    public CheckoutController(ICheckoutService checkoutService, ICartService cartService) {
+    public CheckoutController(ICheckoutService checkoutService, ICartService cartService, ILoyaltyService loyaltyService) {
         this.checkoutService = checkoutService;
         this.cartService = cartService;
+        this.loyaltyService = loyaltyService;
     }
 
     @FXML
     public void initialize() {
         // Sysstem display total price for all items.
-        double total = cartService.getTotal();
+        float total = cartService.getTotal();
         totalPriceLabel.setText(String.format("Total: £%.2f", total));
     }
 
@@ -84,6 +87,11 @@ public class CheckoutController {
             });
             returnDelay.play();
             return;
+        }
+
+        float earnedPoints = loyaltyService.awardPointsFromLastTransaction();
+        if (earnedPoints > 0) {
+            statusLabel.setText(response.getMessage() + "\nYou earned " + earnedPoints + " loyalty points!");
         }
 
         statusLabel.setStyle("-fx-text-fill: green;");
@@ -132,6 +140,11 @@ public class CheckoutController {
             if (!response.isSuccess()) {
                 statusLabel.setStyle("-fx-text-fill: red;");
             } else {
+                float earnedPoints = loyaltyService.awardPointsFromLastTransaction();
+                if (earnedPoints > 0) {
+                    statusLabel.setText(response.getMessage() + "\nYou earned " + earnedPoints + " loyalty points!");
+                }
+
                 statusLabel.setStyle("-fx-text-fill: green;");
                 
                 // Returning to home screen

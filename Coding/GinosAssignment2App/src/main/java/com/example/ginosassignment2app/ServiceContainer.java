@@ -36,6 +36,9 @@ public class ServiceContainer {
 
 
 
+    private final CashPaymentService cashPaymentService;
+    private final CardPaymentService cardPaymentService;
+
 
     //
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -77,6 +80,18 @@ public class ServiceContainer {
         menuService = new MenuService(sessionController,menuRepository);
         loyaltyService = new LoyaltyService(sessionController, userRepositiory);
         checkoutService = new CheckoutService(sessionController, cartService, transactionLogService, loyaltyService);
+        accountCreationService = new AccountCreationService(jsonReader, jsonWriter,sessionManager);
+        transactionLogService = new TransactionLogService(jsonReader, jsonWriter,sessionManager);
+        authenticationService = new AuthenticatorService(jsonReader,sessionManager);
+        menuService = new MenuService(jsonReader,sessionManager);
+        loyaltyService = new LoyaltyService(sessionManager, jsonReader, jsonWriter, transactionLogService);
+
+
+        cashPaymentService = new CashPaymentService(sessionManager, cartService, transactionLogService);
+        cardPaymentService = new CardPaymentService(sessionManager, cartService, transactionLogService);
+
+
+        checkoutService = new CheckoutService(cashPaymentService, cardPaymentService);
     }
 
 
