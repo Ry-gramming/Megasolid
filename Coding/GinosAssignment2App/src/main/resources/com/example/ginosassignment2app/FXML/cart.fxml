@@ -15,6 +15,9 @@
                 <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Cart Total:" />
                 <Label fx:id="totalLabel" style="-fx-font-size: 16px;" text="£0.00" />
 
+                <Button fx:id="removeButton" minWidth="100.0" onAction="#removeFromCart" text="Remove from Cart" />
+                <Button fx:id="clearButton" minWidth="100.0" onAction="#clearCart" text="Clear Cart" />
+
                 <Button fx:id="checkoutButton" minWidth="100.0" onAction="#goToCheckout" text="Checkout" />
                 <Button fx:id="backButton" minWidth="100.0" onAction="#backToMenu" text="Back to Menu" />
             </VBox>
