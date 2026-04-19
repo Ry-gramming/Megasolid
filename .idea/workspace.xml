@@ -4,7 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e0156ae-fa49-4353-acd4-80e78286b63e" name="Changes" comment="Adjusted my delete account back end code and made a start on UI for password change useage" />
+    <list default="true" id="7e0156ae-fa49-4353-acd4-80e78286b63e" name="Changes" comment="Adjusted my delete account back end code and made a start on UI for password change useage">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/IAccountManagementService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/IAccountManagementService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/accountManagementView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/accountManagementView.fxml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -81,6 +86,11 @@
       <workItem from="1776256481812" duration="3617000" />
       <workItem from="1776443553981" duration="10739000" />
       <workItem from="1776596807556" duration="8000" />
+      <workItem from="1776596874692" duration="5088000" />
+      <workItem from="1776601978757" duration="3518000" />
+      <workItem from="1776605517858" duration="10000" />
+      <workItem from="1776605546727" duration="3340000" />
+      <workItem from="1776613811857" duration="1192000" />
     </task>
     <task id="LOCAL-00001" summary="Fixing Yehor Commit">
       <option name="closed" value="true" />

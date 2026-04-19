@@ -19,18 +19,17 @@
                             <VBox>
                                 <children>
                                     <Label text="Password" />
-                           <MenuButton mnemonicParsing="false" text="MenuButton">
-                             <items>
-                               <MenuItem mnemonicParsing="false" text="Old Password">
-                                    <graphic>
-                                       <PasswordField />
-                                    </graphic></MenuItem>
-                               <MenuItem mnemonicParsing="false" text="New Password">
-                                    <graphic>
-                                       <PasswordField />
-                                    </graphic></MenuItem>
-                             </items>
-                           </MenuButton>
+                           <VBox prefHeight="200.0" prefWidth="100.0">
+                              <children>
+                                 <Label text="Old Password" />
+                                 <PasswordField />
+                                 <Label text="New Password" />
+                                 <PasswordField />
+                                 <Label text="Label" />
+                                 <PasswordField />
+                                 <Button mnemonicParsing="false" text="Button" />
+                              </children>
+                           </VBox>
                                 </children>
                             </VBox>
                             <VBox GridPane.rowIndex="1">
@@ -53,12 +52,12 @@
                             </VBox>
                         </children>
                         <columnConstraints>
-                            <ColumnConstraints minWidth="-Infinity" />
+                            <ColumnConstraints fillWidth="false" hgrow="NEVER" maxWidth="-Infinity" minWidth="-Infinity" />
                             <ColumnConstraints />
                             <ColumnConstraints />
                         </columnConstraints>
                         <rowConstraints>
-                            <RowConstraints />
+                            <RowConstraints fillHeight="false" vgrow="NEVER" />
                             <RowConstraints />
                         </rowConstraints>
                         <padding>
