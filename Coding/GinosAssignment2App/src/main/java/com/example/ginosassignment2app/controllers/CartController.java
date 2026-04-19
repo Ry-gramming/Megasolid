@@ -49,7 +49,7 @@ public class CartController {
 
     @FXML
     //removes selected item from the cart
-    private void removeItem(){
+    private void removeFromCart(){
         CartItem selectedItem = cartListView.getSelectionModel().getSelectedItem();
         if(selectedItem != null){
             cartService.remove(selectedItem);
