@@ -78,12 +78,7 @@ public class CheckoutController {
             PauseTransition returnDelay = new PauseTransition(Duration.seconds(2));
 
             returnDelay.setOnFinished(e -> {
-                try {
-                    sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
-                } catch (IOException ex)
-                {
-                    ex.printStackTrace();
-                }
+                sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
             });
             returnDelay.play();
             return;
@@ -97,11 +92,7 @@ public class CheckoutController {
         statusLabel.setStyle("-fx-text-fill: green;");
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
         delay.setOnFinished(e -> {
-            try {
-                sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            }
+            sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
         });
         delay.play();
     }
@@ -150,11 +141,7 @@ public class CheckoutController {
                 // Returning to home screen
                 PauseTransition returnDelay = new PauseTransition(Duration.seconds(2));
                 returnDelay.setOnFinished(ev -> {
-                    try {
-                        sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
-                    } catch (IOException ex) {
-                        ex.printStackTrace();
-                    }
+                    sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
                 });
                 returnDelay.play();
             }
@@ -164,10 +151,6 @@ public class CheckoutController {
 
     @FXML
     private void handleBack() {
-        try {
-            sceneManager.changeScene(GlobalValues.CART_FXML);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+        sceneManager.changeScene(GlobalValues.CART_FXML);
     }
 }

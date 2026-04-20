@@ -44,11 +44,7 @@ public class AdminHomeController {
     private void initialize(){
         updateTextWrap();
         if (sessionManager.getCurrentUser() == null){
-            try {
-                sceneManager.changeScene(GlobalValues.WELCOME_FXML);
-            }catch (IOException e){
-                e.printStackTrace();
-            }
+            sceneManager.changeScene(GlobalValues.WELCOME_FXML);
         }
     }
 
@@ -58,10 +54,6 @@ public class AdminHomeController {
      */
     @FXML
     private void goToTransactionViewer(){
-        try {
-            sceneManager.changeScene(GlobalValues.TRANSACTION_VIEW_FXML);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+        sceneManager.changeScene(GlobalValues.TRANSACTION_VIEW_FXML);
     }
 }

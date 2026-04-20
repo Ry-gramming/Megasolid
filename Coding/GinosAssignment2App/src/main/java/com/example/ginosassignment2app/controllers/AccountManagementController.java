@@ -64,6 +64,10 @@ public class AccountManagementController {
     @FXML
     private MenuBarController toolBarController;
 
+    /**
+     * This method initializes the slider and sets the initial value to the current font size.
+     * It also adds a listener to the slider to update the font size when the value changes.
+     */
     @FXML
     private void initialize() {
         fontSlider.setMin(16);
@@ -72,7 +76,17 @@ public class AccountManagementController {
         fontSlider.setValue(styleManager.getFontSize());
 
         /// https://www.geeksforgeeks.org/java/javafx-slider-class/
+        /// Adds an event listener to font slider
         fontSlider.valueProperty().addListener(new ChangeListener<Number>() {
+            /**
+             * This method is called when the value of the slider changes.
+             * It updates the font size of the root node.
+             * 16 is the minimum font size, 32 is the maximum font size.
+             * The value of the slider is converted to an integer.
+             * @param observable - The value of the slider
+             * @param oldValue - The previous value of the slider
+             * @param newValue - The new value of the slider
+             */
             @Override
             public void changed(ObservableValue<? extends Number> observable,Number oldValue, Number newValue)
             {
@@ -114,13 +128,7 @@ public class AccountManagementController {
     @FXML
     private void logout() {
         sessionManager.logout();
-        try
-        {
-            sceneManager.changeScene(GlobalValues.WELCOME_FXML);
-        }catch (IOException e)
-        {
-
-        }
+        sceneManager.changeScene(GlobalValues.WELCOME_FXML);
     }
 
     /// Use account management service here

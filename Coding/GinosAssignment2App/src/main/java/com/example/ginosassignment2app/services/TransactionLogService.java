@@ -20,15 +20,18 @@ public class TransactionLogService implements ITransactionLogService {
 
     private final IWritableRepo<Transaction> transactionRepository;
 
+    /**
+     * Constructor for TransactionLogService
+     * @param pTransactionRepository - The transaction repository object from the service container
+     */
     public TransactionLogService(IWritableRepo<Transaction> pTransactionRepository) {
         this.transactionRepository = pTransactionRepository;
     }
 
     /**
      * This public method is used to log a new transaction to the log JSON File
-     *
      * @param transaction - THE Transaction To Be Added To The Log
-     * @return
+     * @return boolean - True if the transaction was logged successfully, false otherwise.
      */
     @Override
     public boolean logTransaction(Transaction transaction) {

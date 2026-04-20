@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * This class handles all interactions between the user and TransactionView to services (buisness logic).
+ * This class handles all interactions between the user and TransactionView to services (business logic).
  *
  */
 public class TransactionViewController {
@@ -25,9 +25,9 @@ public class TransactionViewController {
     private final ISessionManager sessionManager;
 
     /**
-     * This constructor retrieves the services from the service container and assigns them to the controller variables.
-     * @param pTransactionLogService - The ITransactionLogService object from the service container
-     * @param pSessionManager - The ISessionManager object from the service container
+     * Constructor for TransactionViewController - sets the session manager and transaction view service
+     * @param sessionManager The session manager object from the service container
+     * @param transactionViewService The transaction view service object from the service container
      */
     public  TransactionViewController(ISessionManager sessionManager, ITransactionViewService transactionViewService)
     {
@@ -48,23 +48,25 @@ public class TransactionViewController {
     @FXML
     protected void initialize(){
 
+        /// IF THE USER IS NOT LOGGED IN OR SHOULD NOT ACCESS THE VIEW
         if(sessionManager.getCurrentUser() == null || sessionManager.getCurrentUser().getAccessLevel() != AccessLevel.ADMIN){
+            /// Hide All Lists
             transactionList.setDisable(true);
             productsList.setDisable(true);
+
+           /// Alert the user that they do not have permission to view this page
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText("You do not have permission to view this page");
 
+            /// If the user is logged in, redirect them to the home page
+        /// If the user is not logged in, exit the application
             alert.setOnCloseRequest(event -> {
                 if(sessionManager.getCurrentUser() == null){
                     System.exit(0);
                 }
                 if(sessionManager.getCurrentUser().getAccessLevel() == AccessLevel.CUSTOMER){
-                    try {
-                        App.getSceneManager().changeScene(GlobalValues.CUSTOMER_HOME_FXML);
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
+                    App.getSceneManager().changeScene(GlobalValues.CUSTOMER_HOME_FXML);
                 }
             });
             alert.showAndWait();
@@ -72,12 +74,19 @@ public class TransactionViewController {
             return;
         }
 
+        /// IF THE USER IS LOGGED IN AND SHOULD ACCESS THE VIEW
+        /// Adds event listener to transactionlist when transaction is selected
+        /// Run the show transaction details method
         transactionList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> showTransactionDetails(newValue));
-
+        /// Set the items of the transaction list to the transactions from the transaction view service
         transactionList.setItems(transactionViewService.getTransactions());
-/// https://stackoverflow.com/questions/5927109/sort-objects-in-arraylist-by-date
     }
 
+    /**
+     * Displays the details of a selected transaction
+     * Clears the products list and adds the formatted transaction to the list
+     * @param transaction The transaction to display - retrieved from the transaction list
+     */
     private void showTransactionDetails(Transaction transaction){
         productsList.getItems().clear();
        List<String> productList = transactionViewService.getFormattedTransaction(transaction);

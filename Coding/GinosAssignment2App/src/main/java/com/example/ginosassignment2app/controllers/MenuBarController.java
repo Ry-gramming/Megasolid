@@ -77,24 +77,16 @@ public class MenuBarController{
      */
     @FXML
     private void goHome(){
-        try {
-            if(sessionManager.getCurrentUser().getAccessLevel() == AccessLevel.ADMIN){
-                sceneManager.changeScene(GlobalValues.ADMIN_HOME_FXML);
-                return;
-            }
-            sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
-        }catch (IOException e){
-
+        if(sessionManager.getCurrentUser().getAccessLevel() == AccessLevel.ADMIN){
+            sceneManager.changeScene(GlobalValues.ADMIN_HOME_FXML);
+            return;
         }
+        sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
     }
 
     @FXML
     private void goMenu(){
-        try {
-            sceneManager.changeScene(GlobalValues.MENU_FXML);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+        sceneManager.changeScene(GlobalValues.MENU_FXML);
 
     }
 
@@ -104,11 +96,7 @@ public class MenuBarController{
      */
     @FXML
     private void goCart(){
-        try {
-            sceneManager.changeScene(GlobalValues.CART_FXML);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+        sceneManager.changeScene(GlobalValues.CART_FXML);
     }
 
     /**
@@ -117,11 +105,7 @@ public class MenuBarController{
      */
     @FXML
     private void goAccount(){
-        try {
-            sceneManager.changeScene(GlobalValues.ACCOUNT_MANAGEMENT_FXML);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+        sceneManager.changeScene(GlobalValues.ACCOUNT_MANAGEMENT_FXML);
     }
 
     /**
@@ -131,11 +115,7 @@ public class MenuBarController{
     @FXML
     private void logout(){
         sessionManager.logout();
-        try {
-            sceneManager.changeScene(GlobalValues.WELCOME_FXML);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+        sceneManager.changeScene(GlobalValues.WELCOME_FXML);
 
     }
 

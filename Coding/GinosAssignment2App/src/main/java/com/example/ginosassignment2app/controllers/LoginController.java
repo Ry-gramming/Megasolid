@@ -94,12 +94,8 @@ public class LoginController
         }
 
         if (user.getAccessLevel() == AccessLevel.ADMIN){
-            try {
-                System.out.println(GlobalValues.ADMIN_HOME_FXML);
-                sceneManager.changeScene(GlobalValues.ADMIN_HOME_FXML);
-            }catch (IOException e){
-                e.printStackTrace();
-            }
+            System.out.println(GlobalValues.ADMIN_HOME_FXML);
+            sceneManager.changeScene(GlobalValues.ADMIN_HOME_FXML);
         }
     }
 }

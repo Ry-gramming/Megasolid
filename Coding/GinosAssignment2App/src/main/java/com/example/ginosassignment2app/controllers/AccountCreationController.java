@@ -112,12 +112,7 @@ public class AccountCreationController {
             return;
         }
         showSuccess("Account created successfully!");
-        try {
-            sceneManager.changeScene(GlobalValues.LOGIN_FXML);
-        }catch (IOException e)
-        {
-            /// Add Error code here
-        }
+        sceneManager.changeScene(GlobalValues.LOGIN_FXML);
 
     }
 

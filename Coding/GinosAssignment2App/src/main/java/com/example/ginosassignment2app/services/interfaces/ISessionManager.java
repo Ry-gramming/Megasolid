@@ -7,6 +7,10 @@ import com.example.ginosassignment2app.models.IUser;
  */
 public interface ISessionManager {
 
+    /**
+     * This method retrieves the current user from the session.
+     * @return IUser - The current user.
+     */
      IUser getCurrentUser();
 
      void logout();

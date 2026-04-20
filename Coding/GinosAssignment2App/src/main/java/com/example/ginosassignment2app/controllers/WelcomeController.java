@@ -34,8 +34,8 @@ public class WelcomeController {
     private void proceedToLogin(ActionEvent event){
         System.out.println("clicked");
         try {
-            sceneManager.changeScene(GlobalValues.LOGIN_FXML);
-        } catch (IOException e) {
+            sceneManager.changeScene("");
+        }catch (Exception e){
             e.printStackTrace();
         }
     }
@@ -48,10 +48,6 @@ public class WelcomeController {
     @FXML
     private void proceedToRegister(ActionEvent event){
         System.out.println("clicked");
-        try {
-            sceneManager.changeScene(GlobalValues.REGISTER_FXML);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        sceneManager.changeScene(GlobalValues.REGISTER_FXML);
     }
 }

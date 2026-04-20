@@ -24,8 +24,12 @@ public class LoyaltyService implements ILoyaltyService {
     private final IWritableRepo<Transaction> transactionRepositroy;
     private final IUserRepo userRepository;
 
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
-
+    /**
+     * Constructor for the loyalty service
+     * @param pSessionManager - The session manager object from the service container
+     * @param transactionRepository - The transaction repository object from the service container
+     * @param userRepository - The user repository object from the service container
+     */
     public LoyaltyService(ISessionManager pSessionManager, IWritableRepo<Transaction> transactionRepository, IUserRepo userRepository){
         this.sessionManager = pSessionManager;
         this.transactionRepositroy = transactionRepository;

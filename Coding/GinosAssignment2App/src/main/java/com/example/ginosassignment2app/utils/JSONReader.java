@@ -44,22 +44,21 @@ public class JSONReader implements IFileReader {
      */
     public <T extends Readable> List<T> convertCurrentFile(Class<T> objectType, File file) throws IOException {
 
-        try {
             List<T> jsonList;
 
-            InputStream inputStream = new FileInputStream(file);
-            /// A List of Transaction Objects are stored, getTypeFactory
-            /// objectMapper -  used to parse  and convert JSON into java object
-            /// getTypeFactory - provides a way to define generic types so jackson knows what object to create
-            /// constructCollectionType - used to define Collection type and tpye of objects stored in the collection.
-            jsonList = objectMapper.readValue(inputStream, objectMapper.getTypeFactory().constructCollectionType(List.class, objectType));
+            try {
+                InputStream inputStream = new FileInputStream(file);
+                /// A List of Transaction Objects are stored, getTypeFactory
+                /// objectMapper -  used to parse  and convert JSON into java object
+                /// getTypeFactory - provides a way to define generic types so jackson knows what object to create
+                /// constructCollectionType - used to define Collection type and tpye of objects stored in the collection.
+                jsonList = objectMapper.readValue(inputStream, objectMapper.getTypeFactory().constructCollectionType(List.class, objectType));
 
-            inputStream.close();
+                inputStream.close();
+            }catch (IOException e){
+                throw new IOException("Unable to read file",e);
+            }
 
             return jsonList;
-        } catch (JsonMappingException e) {
-            /// If the file is empty, an exception is thrown, catch the exception and return an empty list to prevent any null pointer exceptions
-            return new ArrayList<>();
-        }
     }
 }

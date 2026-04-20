@@ -55,11 +55,7 @@ public class CustomerHomeController  {
     private void initialize(){
         updateTextWrap();
         if(sessionManager.getCurrentUser() == null){
-            try {
-                sceneManager.changeScene(GlobalValues.WELCOME_FXML);
-            }catch (IOException e){
-                e.printStackTrace();
-            }
+            sceneManager.changeScene(GlobalValues.WELCOME_FXML);
         }
     }
 
@@ -70,11 +66,7 @@ public class CustomerHomeController  {
      */
     @FXML
     private void goToAccountView(ActionEvent actionEvent){
-        try {
-            sceneManager.changeScene(GlobalValues.ACCOUNT_MANAGEMENT_FXML);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+        sceneManager.changeScene(GlobalValues.ACCOUNT_MANAGEMENT_FXML);
     }
 
     /**
@@ -84,10 +76,6 @@ public class CustomerHomeController  {
      */
     @FXML
     private void goToMenuView(ActionEvent actionEvent){
-        try {
-            sceneManager.changeScene(GlobalValues.PRODUCT_MENU_FXML);
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+        sceneManager.changeScene(GlobalValues.PRODUCT_MENU_FXML);
     }
 }

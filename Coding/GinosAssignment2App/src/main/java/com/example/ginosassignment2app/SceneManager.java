@@ -4,11 +4,16 @@ import com.example.ginosassignment2app.utils.ObservableListClearer;
 import com.example.ginosassignment2app.utils.IRepository;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * This class is used to manage the scene of the application.
+ * It is responsible for loading the fxml files and setting the scene.
+ */
 public class SceneManager {
     private boolean firstLoad = true;
     private final Stage stage;
@@ -29,10 +34,23 @@ public class SceneManager {
 
     }
 
-    public void changeScene(String fxml) throws IOException {
-        try {
+    /**
+     * This method is used to change the scene of the application.
+     * It loads the fxml file and sets the scene.
+     * It also clears the memory of the repositories and observable lists.
+     * @param fxml
+     */
+    public void changeScene(String fxml){
 
+        try{
 
+            FXMLLoader fxmlLoader;
+            Parent currentRoot;
+
+            /// If this is the first load of the scene - skip (no root to grab)
+            if(!firstLoad){
+               currentRoot = stage.getScene().getRoot();
+            }
             /**
              * Clears the memory of the repositories
              */
@@ -49,11 +67,16 @@ public class SceneManager {
             }
 
             /// Loads the fxml file
-            FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml));
+            fxmlLoader = new FXMLLoader(App.class.getResource(fxml));
+
+            /// If the location is null, show an error
+            if(fxmlLoader.getLocation() == null){
+                showSceneChangeError();
+                return;
+            }
 
             /// Sets the controller factory to used the service container as a parameter
             fxmlLoader.setControllerFactory(controllerFactory);
-
             /// Stores the parent node of the scene graph in root
             Parent root = fxmlLoader.load();
 
@@ -62,10 +85,9 @@ public class SceneManager {
 
 
             /// Sets the scene to the stage
-            if(stage.getScene() == null){
+            if (stage.getScene() == null) {
                 stage.setScene(new javafx.scene.Scene(root));
-            }
-            else{
+            } else {
                 stage.getScene().setRoot(root);
             }
 
@@ -73,27 +95,47 @@ public class SceneManager {
             root.layout();
 
 
-
-            if(!stage.isMaximized()) {
+            if (!stage.isMaximized()) {
                 stage.sizeToScene();
                 stage.centerOnScreen();
             }
 
 
-            /// Shows the stage
+                /// Shows the stage
 
 
-        }catch (IOException e){
-            e.printStackTrace();
+
+
+
+            firstLoad = false;
+            /// If IOException Or IllegalStateException Caught
+        /// Show an error
+    }catch (IOException | IllegalStateException e){
+            showSceneChangeError();
         }
-        firstLoad = false;
     }
 
     public boolean isMaximized() {
         return stage.isMaximized();
     }
 
+    /**
+     * Getter for the style manager
+     *
+     * @return - The style manager
+     */
     public StyleManager getStyleManager() {
         return styleManager;
+    }
+
+    /**
+     * Shows an error message when the scene cannot be loaded
+     */
+    private void showSceneChangeError(){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Unable to load scene");
+        alert.setContentText("Unable to load scene");
+        alert.showAndWait();
     }
 }

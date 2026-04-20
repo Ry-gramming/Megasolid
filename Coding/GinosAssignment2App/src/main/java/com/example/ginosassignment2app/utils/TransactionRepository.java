@@ -12,7 +12,7 @@ public class TransactionRepository implements IRepository<Transaction>, IWritabl
 
     private final IFileReader fileReader;
     private final IFileWriter fileWriter;
-    private final File file = new File(GlobalValues.TRANSACTION_JSON);
+    private final File file = new File("");
     private List<Transaction> transactions;
 
     public TransactionRepository(IFileReader fileReader, IFileWriter fileWriter) {
@@ -34,7 +34,11 @@ public class TransactionRepository implements IRepository<Transaction>, IWritabl
 
     @Override
     public List<Transaction> getAll(){
-        populateTransactions();
+        try {
+            populateTransactions();
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
+        }
         return transactions;
     }
 

@@ -9,23 +9,36 @@ import com.example.ginosassignment2app.utils.ObservableListClearer;
 import com.example.ginosassignment2app.utils.TransactionRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.control.Alert;
 
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This class handles all interactions between the user and TransactionView to services (buisness logic).
+ */
 public class TransactionViewService implements ITransactionViewService, ObservableListClearer {
 
-    private final IWritableRepo transactionRepository;
+    private final IWritableRepo<Transaction> transactionRepository;
     private ObservableList<Transaction> transactions;
-    public TransactionViewService(IWritableRepo transactionRepository) {
+
+    /**
+     * Constructor for TransactionViewService
+     * @param transactionRepository - The transaction repository object from the service container
+     */
+    public TransactionViewService(IWritableRepo<Transaction> transactionRepository) {
         this.transactionRepository = transactionRepository;
     }
 
 
 
     public ObservableList<Transaction> getTransactions(){
-        transactions = FXCollections.observableArrayList(transactionRepository.getAll());
+        try {
+            transactions = FXCollections.observableArrayList(transactionRepository.getAll());
+        }catch (RuntimeException e){
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Error loading transactions");
+        }
         return transactions;
     }
 
