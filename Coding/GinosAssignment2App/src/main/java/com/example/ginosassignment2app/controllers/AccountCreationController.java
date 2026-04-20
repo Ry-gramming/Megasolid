@@ -51,7 +51,7 @@ public class AccountCreationController {
     private Label successLabel;
 
     /**
-     *
+     *Clears any error styling from the input fields when the user begins to type
      * @param event
      */
     @FXML
@@ -61,7 +61,17 @@ public class AccountCreationController {
         passwordConfirmInput.setStyle("");
     }
 
-
+    /**
+     * Handles the registration process when the user clicks the Register button on the opening page
+     * <ul>
+     *     <li>Read user input</li>
+     *     <li>Validate required fields</li>
+     *     <li>Checks confirmed password matches password input</li>
+     *     <li>Displays success or error messages</li>
+     *     <li>Navigate to login page upon successful registration</li>
+     * </ul>
+     * @param event
+     * */
     @FXML
     private void register(ActionEvent event){
 
@@ -116,7 +126,8 @@ public class AccountCreationController {
             sceneManager.changeScene(GlobalValues.LOGIN_FXML);
         }catch (IOException e)
         {
-            /// Add Error code here
+            showError("Failed to open login screen");
+            e.printStackTrace();
         }
 
     }
@@ -124,7 +135,11 @@ public class AccountCreationController {
 
 
 
-    //following classes allow error and success messages to appear
+    /**
+     * Displays a success message, clearing any other messages
+     *
+     * @param message the success message to display
+     */
 
     private void showSuccess(String message){
         if (successLabel != null){
@@ -134,6 +149,12 @@ public class AccountCreationController {
             errorLabel.setText("");
         }
     }
+
+    /**
+     * Displays an error message, clears any other message
+     *
+     * @param message the error message to display
+     */
 
     private void showError(String message){
         if (errorLabel != null){

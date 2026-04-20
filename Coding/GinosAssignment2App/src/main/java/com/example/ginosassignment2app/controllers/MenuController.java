@@ -26,7 +26,11 @@ public class MenuController {
     private ProductController productController;
     private final SceneManager sceneManager = App.getSceneManager();
 
-
+    /**
+     * This constructor retrieves the services from the service container and assigns them to the controller variables.
+     * @param pCartService - The ICartService object from the service container, used to manage cart operations
+     * @param pMenuService - The IMenuService object from the service container, used to retrieve menu products
+     */
     public MenuController(IMenuService pMenuService, ICartService pCartService) {
         this.menuService = pMenuService;
         this.cartService = pCartService;
@@ -40,6 +44,14 @@ public class MenuController {
     private VBox productDetailsBox;
 
 
+    /**
+     * Initialise the menu
+     * <ul>
+     *     <li>Load all products into ListView</li>
+     *     <li>Set up listener to update product details when a products is selected</li>
+     *     <li>Load product detail components </li>
+     * </ul>
+     */
     @FXML
     public void initialize(){
         //load all products into the ListView
@@ -61,13 +73,16 @@ public class MenuController {
             throw new RuntimeException(e);
         }
     }
+
     //updates the details panel to show name, cost, description and add-ons for selected item
+
+    /**
+     * Updates product detail panel with the information of selected item
+     * @param product - product selected from list view
+     */
     private void showProductDetails(Product product){
         productController.setProduct(product);
     }
-    @FXML
-    private void goToCart(){
 
-    }
 
 }
