@@ -12,7 +12,7 @@ public class TransactionRepository implements IRepository<Transaction>, IWritabl
 
     private final IFileReader fileReader;
     private final IFileWriter fileWriter;
-    private final File file = new File("");
+    private final File file = new File(GlobalValues.TRANSACTION_JSON);
     private List<Transaction> transactions;
 
     public TransactionRepository(IFileReader fileReader, IFileWriter fileWriter) {

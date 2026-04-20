@@ -20,7 +20,7 @@ import java.util.List;
  */
 public class TransactionViewService implements ITransactionViewService, ObservableListClearer {
 
-    private final IWritableRepo<Transaction> transactionRepository;
+    private final IRepository<Transaction> transactionRepository;
     private ObservableList<Transaction> transactions;
 
     /**
@@ -37,7 +37,7 @@ public class TransactionViewService implements ITransactionViewService, Observab
         try {
             transactions = FXCollections.observableArrayList(transactionRepository.getAll());
         }catch (RuntimeException e){
-            Alert alert = new Alert(Alert.AlertType.ERROR, "Error loading transactions");
+            transactions = FXCollections.observableArrayList();
         }
         return transactions;
     }

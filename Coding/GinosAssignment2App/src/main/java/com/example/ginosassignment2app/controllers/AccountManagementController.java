@@ -15,6 +15,7 @@ import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Slider;
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.BorderPane;
@@ -104,19 +105,29 @@ public class AccountManagementController {
     @FXML
     private void displayLoyaltyPoints(Event event) {
 
+        if(sessionManager.getCurrentUser() == null){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("No User Logged In");
+            alert.setContentText("Returning to Welcome Screen.");
+            alert.setOnCloseRequest(e -> sceneManager.changeScene(GlobalValues.WELCOME_FXML));
+            alert.showAndWait();
+            return;
+        }
         try {
-            String points = loyaltyService.retrieveLoyaltyPoints(); //Calls the retrieveLoyaltPoints method and stores the results in variable.
-
+            String format = "Hello, %s";
+            String format2 = "%s Loyalty Points";
+            String points = String.format(format2,loyaltyService.retrieveLoyaltyPoints()); //Calls the retrieveLoyaltPoints method and stores the results in variable.
+            String greeting = String.format(format,accountManagementService.getUsername());
             //If no error is thrown, the view text is updated.
-            userGreeting.setText("Hello, " + accountManagementService.getUsername());
-            loyaltyPoints.setText(points + " Loyalty Points");
+            userGreeting.setText(greeting);
+            loyaltyPoints.setText(points);
         }
 
         //If an error is thrown, the view text is updated with an error message.
         catch (IllegalArgumentException e)
         {
-            userGreeting.setText("");
-            loyaltyPoints.setText(e.getMessage());
+            loyaltyPoints.setText("Unable to retrieve loyalty points.");
             loyaltyPointsTitle.setText("Error");
         }
     }

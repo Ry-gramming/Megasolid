@@ -32,12 +32,9 @@ public class WelcomeController {
      */
     @FXML
     private void proceedToLogin(ActionEvent event){
-        System.out.println("clicked");
-        try {
-            sceneManager.changeScene("");
-        }catch (Exception e){
-            e.printStackTrace();
-        }
+
+            sceneManager.changeScene(GlobalValues.LOGIN_FXML);
+
     }
 
     /**

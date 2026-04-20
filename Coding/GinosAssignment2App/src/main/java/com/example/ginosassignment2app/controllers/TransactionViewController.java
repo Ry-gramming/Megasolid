@@ -63,7 +63,7 @@ public class TransactionViewController {
         /// If the user is not logged in, exit the application
             alert.setOnCloseRequest(event -> {
                 if(sessionManager.getCurrentUser() == null){
-                    System.exit(0);
+                    App.getSceneManager().changeScene(GlobalValues.WELCOME_FXML);
                 }
                 if(sessionManager.getCurrentUser().getAccessLevel() == AccessLevel.CUSTOMER){
                     App.getSceneManager().changeScene(GlobalValues.CUSTOMER_HOME_FXML);
@@ -80,6 +80,13 @@ public class TransactionViewController {
         transactionList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> showTransactionDetails(newValue));
         /// Set the items of the transaction list to the transactions from the transaction view service
         transactionList.setItems(transactionViewService.getTransactions());
+        if(transactionList.getItems().isEmpty()){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("No Transactions Found");
+            alert.showAndWait();
+
+        }
     }
 
     /**

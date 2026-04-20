@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 import com.example.ginosassignment2app.utils.IWritableRepo;
 import com.example.ginosassignment2app.utils.TransactionRepository;
+import javafx.scene.control.Alert;
 
 import java.io.*;
 
@@ -35,13 +36,25 @@ public class TransactionLogService implements ITransactionLogService {
      */
     @Override
     public boolean logTransaction(Transaction transaction) {
-        try {
-            transactionRepository.add(transaction);
-            return true;
 
-        } catch (RuntimeException e) {
+        if(transaction.getProducts().isEmpty() || transaction.getCustomerID() == null || transaction.getTransactionTime() == null || transaction.getCostGBP() == 0){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Invalid Transaction");
+            alert.setContentText("Transaction cannot be logged");
+            alert.showAndWait();
             return false;
         }
+
+        transactionRepository.add(transaction);
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Success");
+        alert.setHeaderText("Transaction Logged");
+        alert.setContentText("Transaction has been logged");
+        alert.showAndWait();
+        return true;
+
+
 
     }
 }
