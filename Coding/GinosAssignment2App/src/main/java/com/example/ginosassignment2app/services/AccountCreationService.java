@@ -4,7 +4,9 @@ import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
 import com.example.ginosassignment2app.utils.*;
 
-
+/**
+ * This class handles all logic for account creation
+ */
 public class  AccountCreationService implements IAccountCreationService {
 
 
@@ -30,11 +32,41 @@ public class  AccountCreationService implements IAccountCreationService {
 
     //regular expression each password should follow
     //helped with https://stackoverflow.com/questions/3802192/regexp-java-for-password-validation
+
+    /**
+     * Validates a password against the required complexity rules
+     * <ul>
+     *     <li>Must be at least 8 characters</li>
+     *     <li>Contain an uppercase</li>
+     *     <li>Contain a lowercase</li>
+     *     <li>Contain a number</li>
+     *     <li>Contain a symbol</li>
+     *     <li>Has no whitespace</li>
+     * </ul>
+     * @param password the password to validate
+     * @return - true if password meets requirements
+     */
     private boolean isPasswordValid(String password) {
         return password.matches("^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!.])(?=\\S+$).{8,}$"
         );
     }
 
+
+    /**
+     * Validates provided username and password
+     * <ul>
+     *     <li>Username not empty</li>
+     *     <li>Password not empty</li>
+     *     <li>Password meets complexity requirements</li>
+     * </ul>
+     *
+     * error message stored if validation fails
+     *
+     *
+     * @param username - username to be entered
+     * @param password - password to be entered
+     * @return - true if fields are valid
+     */
     @Override
     public boolean validate(String username , String password) {
         //makes sure username and password fields are not empty
@@ -55,7 +87,21 @@ public class  AccountCreationService implements IAccountCreationService {
     }
 
 
-
+    /**
+     * Attempts to register a new user with given requirements
+     * <ul>
+     *     <li>Validates username and password</li>
+     *     <li>Checks if username already exists</li>
+     *     <li>Hashes password</li>
+     *     <li>Save new user to the repository</li>
+     * </ul>
+     *
+     * Error message stored if registration fails
+     *
+     * @param username - desired username
+     * @param password - desired password
+     * @return - true if registration succeeds
+     */
     @Override
     public boolean register(String username, String password) {
         //validate username and password complexity

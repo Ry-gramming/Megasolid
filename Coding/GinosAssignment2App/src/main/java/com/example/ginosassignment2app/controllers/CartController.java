@@ -22,7 +22,10 @@ public class CartController {
 
     private final SceneManager sceneManager = App.getSceneManager();
 
-
+    /**
+     * This constructor retrieves the services from the service container and assigns them to the controller variables.
+     * @param pCartService - The ICartService object from the service container
+     */
     public CartController(ICartService pCartService) {
         this.cartService = pCartService;
     }
@@ -34,6 +37,11 @@ public class CartController {
     private Label totalLabel;
 
     //automatically displays all items in cart on screen when loaded
+
+    /**
+     * Initialise cart view by loading all items in the cart to a list view
+     * calculate price
+     */
     public void initialize() {
         List<CartItem> cartItems = cartService.getItems();
 
@@ -42,11 +50,19 @@ public class CartController {
         updateTotal();
     }
     //price will be updated whenever an item is added or removed
+
+    /**
+     * Update displayed total price based on contents of the cart
+     */
     private void updateTotal(){
         double total = cartService.getTotal();
         totalLabel.setText(String.format("£%.2f", total));
     }
 
+    /**
+     * Remove currently selected item from the cart
+     * Update total price accordingly
+     */
     @FXML
     //removes selected item from the cart
     private void removeFromCart(){
@@ -58,7 +74,9 @@ public class CartController {
 
     }
 
-
+    /**
+     * Clear all items from the cart, update total
+     */
     @FXML
     //removes all items from the cart
     private void clearCart(){
@@ -66,12 +84,18 @@ public class CartController {
         updateTotal();
     }
 
-
+    /**
+     * Navigates user to the checkout
+     */
     @FXML
     private void goToCheckout()
     {
         sceneManager.changeScene(GlobalValues.CHECKOUT_VIEW_FXML);
     }
+
+    /**
+     * Navigate user back to product menu
+     */
     @FXML
     private void backToMenu(){
         sceneManager.changeScene(GlobalValues.PRODUCT_MENU_FXML);
