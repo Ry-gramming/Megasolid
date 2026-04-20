@@ -21,12 +21,12 @@ import java.util.List;
 public class LoyaltyService implements ILoyaltyService {
 
     private final ISessionManager sessionManager;
-    private final TransactionRepository transactionRepositroy;
-    private final UserRepositiory userRepository;
+    private final IWritableRepo<Transaction> transactionRepositroy;
+    private final IUserRepo userRepository;
 
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
 
-    public LoyaltyService(ISessionManager pSessionManager, TransactionRepository transactionRepository, UserRepositiory userRepository){
+    public LoyaltyService(ISessionManager pSessionManager, IWritableRepo<Transaction> transactionRepository, IUserRepo userRepository){
         this.sessionManager = pSessionManager;
         this.transactionRepositroy = transactionRepository;
         this.userRepository = userRepository;
@@ -48,7 +48,7 @@ public class LoyaltyService implements ILoyaltyService {
         if (user == null || user.getAccessLevel() != AccessLevel.CUSTOMER) {
             return 0f;
         }
-        List<Transaction> transactions = transactionRepositroy.getTransactions();
+        List<Transaction> transactions = transactionRepositroy.getAll();
         Transaction lastTransaction = null;
         if (transactions != null) {
             List<Transaction> userTransactions = new ArrayList<>();
@@ -98,7 +98,7 @@ public class LoyaltyService implements ILoyaltyService {
         try {
             IUser storedUser = userRepository.getUser(user.getUsername());
             storedUser.setLoyaltyPoints(newTotal);
-            userRepository.updateUser();
+            userRepository.update();
 
         } catch (Exception e) {
             System.err.println("Failed to update user loyalty points in datastore.");

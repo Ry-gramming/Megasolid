@@ -1,5 +1,7 @@
 package com.example.ginosassignment2app;
 
+import com.example.ginosassignment2app.models.Product;
+import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.*;
 import com.example.ginosassignment2app.services.SessionManager;
@@ -30,9 +32,9 @@ public class ServiceContainer {
     private final ITransactionViewService transactionViewService;
     private final ObservableListClearer transactionViewClearer;
 
-    private UserRepositiory userRepositiory = null;
-    private final MenuRepository menuRepository;
-    private final TransactionRepository transactionRepository;
+    private IUserRepo userRepositiory = null;
+    private final IRepository<Product> menuRepository;
+    private final IWritableRepo<Transaction> transactionRepository;
 
 
 
@@ -77,7 +79,7 @@ public class ServiceContainer {
         accountCreationService = new AccountCreationService(userRepositiory);
         transactionLogService = new TransactionLogService(transactionRepository);
         authenticationService = new AuthenticatorService(userRepositiory,userController);
-        menuService = new MenuService(sessionController,menuRepository);
+        menuService = new MenuService(menuRepository);
         loyaltyService = new LoyaltyService(sessionController,transactionRepository,userRepositiory);
 
 

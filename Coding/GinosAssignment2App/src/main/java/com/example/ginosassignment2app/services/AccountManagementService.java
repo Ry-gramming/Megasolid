@@ -5,6 +5,7 @@ import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.Encryptor;
+import com.example.ginosassignment2app.utils.IUserRepo;
 import com.example.ginosassignment2app.utils.UserRepositiory;
 
 public class AccountManagementService implements IAccountManagementService {
@@ -13,12 +14,12 @@ public class AccountManagementService implements IAccountManagementService {
 
 
     private ISessionManager sessionManager;
-    private final UserRepositiory userRepository;
+    private final IUserRepo userRepository;
     /**
      * The constructor for the account management service
      * @param pSessionManager - The session manager object from the service container
      */
-    public AccountManagementService(ISessionManager pSessionManager, UserRepositiory userRepositiory)
+    public AccountManagementService(ISessionManager pSessionManager, IUserRepo userRepositiory)
     {
         this.sessionManager = pSessionManager;
         this.userRepository = userRepositiory;
@@ -47,7 +48,7 @@ public class AccountManagementService implements IAccountManagementService {
             if (user != null) {
                 if (user.getPassword().equals(oldPassword)) {
                     user.setPassword(newPassword);
-                    userRepository.updateUser();
+                    userRepository.update();
                 } else {
                     System.out.println("Passwords do not match");
                     return false;
@@ -75,10 +76,10 @@ public class AccountManagementService implements IAccountManagementService {
         User userToDelete = (User) currentUser;
 
         // remove user
-        userRepository.removeUser(userToDelete);
+        userRepository.delete(userToDelete);
 
         // Save changes
-        userRepository.updateUser();
+        userRepository.update();
         sessionManager.logout();
 
         System.out.println("Account deleted successfully");

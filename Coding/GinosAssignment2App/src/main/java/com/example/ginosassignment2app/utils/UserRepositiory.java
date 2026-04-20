@@ -1,14 +1,14 @@
 package com.example.ginosassignment2app.utils;
 
 import com.example.ginosassignment2app.models.IUser;
-import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.models.User;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
-public class UserRepositiory implements IRepository {
+public class UserRepositiory implements IUserRepo {
 
     private final IFileReader fileReader;
     private final IFileWriter fileWriter;
@@ -21,26 +21,30 @@ public class UserRepositiory implements IRepository {
     }
 
     private void populateUsers(){
-        try {
-            users = fileReader.convertCurrentFile(User.class, file);
-        }catch (IOException e){
-            e.printStackTrace();
-            users = List.of();
-        }
+       try {
+           users = fileReader.convertCurrentFile(User.class, file);
+           if (users == null) {
+               users = new ArrayList<>();
+           }
+       }catch (IOException e){
+           throw new RuntimeException("Unable to read USERS from file",e);
+       }
     }
 
     @Override
     public void clearMemory(){
-        users = List.of();
+        users = null;
     }
 
-    public List<User> getUsers(){
+    @Override
+    public List<User> getAll(){
         populateUsers();
         return users;
     }
 
 
-    public IUser getUser(String username){
+    @Override
+    public User getUser(String username){
         populateUsers();
         for (User user : users) {
             if(user.getUsername().equals(username)){
@@ -50,28 +54,30 @@ public class UserRepositiory implements IRepository {
         return null;
     }
 
-    public void updateUser(){
+
+    @Override
+    public void update(){
         saveUsers();
     }
-
-    public void addUser(User user){
+    @Override
+    public void add(User user){
         populateUsers();
         users.add(user);
         saveUsers();
     }
-
-    public void removeUser(User user){
+    @Override
+    public void delete(User user){
         populateUsers();
         users.remove(user);
         saveUsers();
     }
 
     private void saveUsers(){
-        try{
-        fileWriter.writeValueToJSON(users, file);
-        clearMemory();
-        }catch (IOException e){
-            e.printStackTrace();
+        try {
+            fileWriter.writeValueToJSON(users, file);
+            clearMemory();
+        } catch (IOException e) {
+            throw new RuntimeException("Unable to write USERS to file",e);
         }
     }
 

@@ -29,12 +29,14 @@ public class App extends Application {
             ControllerFactory controllerFactory = new ControllerFactory(serviceContainer);
 
             sceneManager = new SceneManager(stage, controllerFactory,serviceContainer);
-            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/welcome.fxml");
+            sceneManager.changeScene("/com/example/ginosassignment2app/FXML/transactionViewer.fxml");
             stage.setTitle("Gino's Cafe");
             stage.setResizable(true);
             stage.show();
-        }catch (Exception e){
-            e.printStackTrace();
+        }catch (IOException e){
+            Stage stage1 = new Stage();
+            stage1.setTitle("Error");
+            stage1.show();
         }
     }
     public static SceneManager getSceneManager() {

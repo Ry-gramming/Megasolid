@@ -1,15 +1,14 @@
 package com.example.ginosassignment2app.utils;
 
-import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.models.Transaction;
-import javafx.collections.ObservableList;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class TransactionRepository implements IRepository{
+public class TransactionRepository implements IRepository<Transaction>, IWritableRepo<Transaction>{
 
     private final IFileReader fileReader;
     private final IFileWriter fileWriter;
@@ -24,14 +23,17 @@ public class TransactionRepository implements IRepository{
     private void populateTransactions(){
         try {
             transactions = fileReader.convertCurrentFile(Transaction.class, file);
+            if(transactions == null){
+                transactions = new ArrayList<>();
+            }
             Collections.sort(transactions);
         }catch (IOException e){
-            e.printStackTrace();
-            transactions = List.of();
+            throw new RuntimeException("Unable to read transactions from file",e);
         }
     }
 
-    public List<Transaction> getTransactions(){
+    @Override
+    public List<Transaction> getAll(){
         populateTransactions();
         return transactions;
     }
@@ -41,18 +43,21 @@ public class TransactionRepository implements IRepository{
         transactions = null;
     }
 
-    public void addTransaction(Transaction transaction){
+    @Override
+    public void add(Transaction transaction){
+
         populateTransactions();
         transactions.add(transaction);
+        Collections.sort(transactions);
         saveTransactions();
     }
 
     private void saveTransactions(){
         try{
             fileWriter.writeValueToJSON(transactions, file);
-            transactions = List.of();
+            transactions = null;
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Unable to write transactions to file",e);
         }
     }
 

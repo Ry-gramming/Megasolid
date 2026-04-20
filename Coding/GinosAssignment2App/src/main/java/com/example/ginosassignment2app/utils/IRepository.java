@@ -1,5 +1,8 @@
 package com.example.ginosassignment2app.utils;
 
-public interface IRepository {
-    public void clearMemory();
+import java.util.List;
+
+public interface IRepository<T> {
+    void clearMemory();
+    List<T> getAll();
 }

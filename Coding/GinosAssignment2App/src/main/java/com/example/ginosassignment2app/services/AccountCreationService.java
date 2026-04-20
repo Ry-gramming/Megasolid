@@ -1,16 +1,8 @@
 package com.example.ginosassignment2app.services;
 import com.example.ginosassignment2app.models.IUser;
-import com.example.ginosassignment2app.models.Recordable;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
-import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.utils.Encryptor;
-import com.example.ginosassignment2app.utils.IFileReader;
-import com.example.ginosassignment2app.utils.IFileWriter;
-import com.example.ginosassignment2app.utils.UserRepositiory;
-
-import java.io.File;
-import java.util.List;
+import com.example.ginosassignment2app.utils.*;
 
 
 public class  AccountCreationService implements IAccountCreationService {
@@ -21,14 +13,8 @@ public class  AccountCreationService implements IAccountCreationService {
     ///  This class will contain logic for account creation
     /// Class will be used by the AccountCreationController
 
-    private final UserRepositiory userRepositiory;
+    private final IUserRepo userRepositiory;
 
-
-
-
-
-    /// SET The file to be used for storing customer information
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON");
 
     private String errorMessage;
     @Override
@@ -37,7 +23,7 @@ public class  AccountCreationService implements IAccountCreationService {
     }
 
 
-    public AccountCreationService(UserRepositiory userRepositiory) {
+    public AccountCreationService(IUserRepo userRepositiory) {
 
         this.userRepositiory = userRepositiory;
     }
@@ -89,7 +75,7 @@ public class  AccountCreationService implements IAccountCreationService {
             User newUser = new User(username, hashedPassword);
 
             //Add user to list
-            userRepositiory.addUser(newUser);
+            userRepositiory.add(newUser);
             return true;
         } catch(Exception e){
             System.out.println("Unable to read/write file during registration.");

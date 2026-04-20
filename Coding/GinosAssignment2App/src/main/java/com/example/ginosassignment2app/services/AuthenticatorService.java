@@ -7,6 +7,7 @@ import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.IUserController;
 import com.example.ginosassignment2app.utils.Encryptor;
 import com.example.ginosassignment2app.utils.IFileReader;
+import com.example.ginosassignment2app.utils.IUserRepo;
 import com.example.ginosassignment2app.utils.UserRepositiory;
 
 import java.io.File;
@@ -22,7 +23,7 @@ public class AuthenticatorService implements IAuthenticationService {
     /// Class will be used by the AuthenticationService
     ///
 
-    private final UserRepositiory userRepositiory;
+    private final IUserRepo userRepositiory;
     private final IUserController sessionManager;
 
 
@@ -31,7 +32,7 @@ public class AuthenticatorService implements IAuthenticationService {
      * @param
      * @param pSessionManager - The ISessionManager object from the service container
      */
-    public AuthenticatorService(UserRepositiory userRepositiory, IUserController pSessionManager)
+    public AuthenticatorService(IUserRepo userRepositiory, IUserController pSessionManager)
     {
         this.userRepositiory = userRepositiory;
         this.sessionManager = pSessionManager;
@@ -71,11 +72,6 @@ public class AuthenticatorService implements IAuthenticationService {
             IUser user = userRepositiory.getUser(username);
             return user;
     }
-
-    public void clearUsers(){
-        userRepositiory.clearMemory();
-    }
-
 
     /**
      *  This method is used to validate the password of a user

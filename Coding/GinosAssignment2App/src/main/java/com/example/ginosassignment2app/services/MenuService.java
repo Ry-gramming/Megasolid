@@ -3,6 +3,7 @@ package com.example.ginosassignment2app.services;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.IMenuService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+import com.example.ginosassignment2app.utils.IRepository;
 import com.example.ginosassignment2app.utils.MenuRepository;
 
 import java.io.File;
@@ -18,13 +19,13 @@ public class MenuService implements IMenuService {
     /// ALL CART RELATED CODE WITHIN THIS CLASS WILL BE CHANGED. I WILL MAKE A SEPERATE CART PAGE TO DISPLAY THE CART AND THEN TO REDIRECT TO CHECKOUT
     /// CURRENT CART DOESNT ACTUALLY DISPLAY ANYWHERE
 
-    private final MenuRepository menuRepository;
+    private final IRepository<Product> menuRepository;
 
     private List<Product> products;
     final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Products.JSON");
 
 
-    public MenuService(ISessionManager sessionManager, MenuRepository menuRepository) {
+    public MenuService(IRepository<Product> menuRepository) {
         this.menuRepository = menuRepository;
         loadProducts();
     }
@@ -33,7 +34,7 @@ public class MenuService implements IMenuService {
     private void loadProducts(){
         try{
             //uses interface method to convert the JSON into project objects
-            products = menuRepository.getProducts();
+            products = menuRepository.getAll();
         } catch(Exception e){
             //print errors if reading fails
             e.printStackTrace();

@@ -53,15 +53,20 @@ public class MenuBarController{
     @FXML
     private void initialize(){
 
-        spacer.setMinHeight(Region.USE_PREF_SIZE);
-        spacer.setMaxHeight(Double.MAX_VALUE);
-        spacer.setPrefHeight(Region.USE_COMPUTED_SIZE);
-        if(sessionManager.getCurrentUser() == null){
-            toolBar.isDisable();
-        }
-        if(sessionManager.getCurrentUser().getAccessLevel() == AccessLevel.ADMIN){
-            cartBtn.setManaged(false);
-            menuBtn.setManaged(false);
+        try {
+            spacer.setMinHeight(Region.USE_PREF_SIZE);
+            spacer.setMaxHeight(Double.MAX_VALUE);
+            spacer.setPrefHeight(Region.USE_COMPUTED_SIZE);
+            if (sessionManager.getCurrentUser() == null) {
+                toolBar.isDisable();
+            }
+
+            if (sessionManager.getCurrentUser().getAccessLevel() == AccessLevel.ADMIN) {
+                cartBtn.setManaged(false);
+                menuBtn.setManaged(false);
+
+            }
+        }catch (Exception e){
 
         }
 

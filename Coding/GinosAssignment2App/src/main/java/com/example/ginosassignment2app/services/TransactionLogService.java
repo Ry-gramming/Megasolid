@@ -2,6 +2,7 @@ package com.example.ginosassignment2app.services;
 
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+import com.example.ginosassignment2app.utils.IWritableRepo;
 import com.example.ginosassignment2app.utils.TransactionRepository;
 
 import java.io.*;
@@ -17,13 +18,9 @@ public class TransactionLogService implements ITransactionLogService {
     /// Ryan
     ///
 
-    private final TransactionRepository transactionRepository;
+    private final IWritableRepo<Transaction> transactionRepository;
 
-    /// SET The file to be used for logging (This could be changed if another file was used)
-    final File file = new File("Coding/GinosAssignment2App/src/main/resources/Datastores/Transactions.JSON");
-
-
-    public TransactionLogService(TransactionRepository pTransactionRepository) {
+    public TransactionLogService(IWritableRepo<Transaction> pTransactionRepository) {
         this.transactionRepository = pTransactionRepository;
     }
 
@@ -33,11 +30,15 @@ public class TransactionLogService implements ITransactionLogService {
      * @param transaction - THE Transaction To Be Added To The Log
      * @return
      */
-    public String logTransaction(Transaction transaction) {
+    @Override
+    public boolean logTransaction(Transaction transaction) {
         try {
-            transactionRepository.addTransaction(transaction);
-        } catch (Exception e) {
+            transactionRepository.add(transaction);
+            return true;
+
+        } catch (RuntimeException e) {
+            return false;
         }
-        return null;
+
     }
 }
