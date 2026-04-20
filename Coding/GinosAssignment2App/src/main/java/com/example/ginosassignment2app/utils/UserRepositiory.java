@@ -20,15 +20,16 @@ public class UserRepositiory implements IUserRepo {
         this.fileWriter = fileWriter;
     }
 
-    private void populateUsers(){
+    private boolean populateUsers(){
        try {
            users = fileReader.convertCurrentFile(User.class, file);
            if (users == null) {
                users = new ArrayList<>();
            }
        }catch (IOException e){
-           throw new RuntimeException("Unable to read USERS from file",e);
+           return false;
        }
+       return true;
     }
 
     @Override
@@ -56,29 +57,35 @@ public class UserRepositiory implements IUserRepo {
 
 
     @Override
-    public void update(){
-        saveUsers();
+    public boolean update(){
+        return saveUsers();
     }
     @Override
-    public void add(User user){
+    public boolean add(User user){
         populateUsers();
         users.add(user);
-        saveUsers();
+        return saveUsers();
     }
     @Override
-    public void delete(User user){
+    public boolean delete(User user){
+        if(user == null){
+            return false;
+        }
         populateUsers();
+        if(!users.contains(user)){
+            return false;
+        }
+
         users.remove(user);
-        saveUsers();
+        return saveUsers();
     }
 
-    private void saveUsers(){
-        try {
-            fileWriter.writeValueToJSON(users, file);
-            clearMemory();
-        } catch (IOException e) {
-            throw new RuntimeException("Unable to write USERS to file",e);
-        }
+    private boolean saveUsers(){
+
+           boolean success = fileWriter.writeValueToJSON(users, file);
+           clearMemory();
+           return success;
+
     }
 
 }

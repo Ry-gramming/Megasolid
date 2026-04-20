@@ -1,5 +1,6 @@
 package com.example.ginosassignment2app.services;
 
+import com.example.ginosassignment2app.models.CartItem;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 import com.example.ginosassignment2app.utils.IWritableRepo;
@@ -7,6 +8,9 @@ import com.example.ginosassignment2app.utils.TransactionRepository;
 import javafx.scene.control.Alert;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  * Class handles all transaction log operations
@@ -35,9 +39,9 @@ public class TransactionLogService implements ITransactionLogService {
      * @return boolean - True if the transaction was logged successfully, false otherwise.
      */
     @Override
-    public boolean logTransaction(Transaction transaction) {
+    public boolean logTransaction(String customerName, List<CartItem> items, double totalCost) {
 
-        if(transaction.getProducts().isEmpty() || transaction.getCustomerID() == null || transaction.getTransactionTime() == null || transaction.getCostGBP() == 0){
+        if(customerName == null || items == null || totalCost == 0){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText("Invalid Transaction");
@@ -45,6 +49,7 @@ public class TransactionLogService implements ITransactionLogService {
             alert.showAndWait();
             return false;
         }
+        Transaction transaction = new Transaction(customerName, new Date(), items, totalCost);
 
         transactionRepository.add(transaction);
         Alert alert = new Alert(Alert.AlertType.INFORMATION);

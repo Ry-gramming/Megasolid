@@ -4,14 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e0156ae-fa49-4353-acd4-80e78286b63e" name="Changes" comment="Updated Repository Files,&#10;Added Error Checking to the transactionViewController,&#10;Redirect to correct page customer home, login if user has no permission.&#10;&#10;Alert box was also added">
+    <list default="true" id="7e0156ae-fa49-4353-acd4-80e78286b63e" name="Changes" comment="UPDATED COMMENTS AND SOLID IN ALL CLASSES FOR MY REQUIREMENBTS">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/TransactionViewController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/TransactionViewController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/WelcomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/WelcomeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/CardPaymentService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/CardPaymentService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/CashPaymentService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/CashPaymentService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionLogService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionLogService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionViewService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/TransactionViewService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/ITransactionLogService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/ITransactionLogService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IFileWriter.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IFileWriter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IUserRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IUserRepo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IWritableRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IWritableRepo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/JSONWriter.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/JSONWriter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/TransactionRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/TransactionRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/UserRepositiory.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/UserRepositiory.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,25 +58,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.App.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.App.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -89,7 +94,8 @@
       <option name="presentableId" value="Default" />
       <updated>1776256480391</updated>
       <workItem from="1776256481812" duration="3617000" />
-      <workItem from="1776642995580" duration="18178000" />
+      <workItem from="1776642995580" duration="18774000" />
+      <workItem from="1776719531294" duration="3666000" />
     </task>
     <task id="LOCAL-00001" summary="Fixing Yehor Commit">
       <option name="closed" value="true" />
@@ -115,7 +121,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776714098457</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="UPDATED COMMENTS AND SOLID IN ALL CLASSES FOR MY REQUIREMENBTS">
+      <option name="closed" value="true" />
+      <created>1776719026729</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1776719026729</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -124,7 +138,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Fixing Yehor Commit" />
     <MESSAGE value="Updated Repository Files,&#10;Added Error Checking to the transactionViewController,&#10;Redirect to correct page customer home, login if user has no permission.&#10;&#10;Alert box was also added" />
-    <option name="LAST_COMMIT_MESSAGE" value="Updated Repository Files,&#10;Added Error Checking to the transactionViewController,&#10;Redirect to correct page customer home, login if user has no permission.&#10;&#10;Alert box was also added" />
+    <MESSAGE value="UPDATED COMMENTS AND SOLID IN ALL CLASSES FOR MY REQUIREMENBTS" />
+    <option name="LAST_COMMIT_MESSAGE" value="UPDATED COMMENTS AND SOLID IN ALL CLASSES FOR MY REQUIREMENBTS" />
   </component>
   <component name="XDebuggerManager">
     <pin-to-top-manager>

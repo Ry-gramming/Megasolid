@@ -32,6 +32,7 @@ public class TransactionRepository implements IRepository<Transaction>, IWritabl
         }
     }
 
+
     @Override
     public List<Transaction> getAll(){
         try {
@@ -48,21 +49,20 @@ public class TransactionRepository implements IRepository<Transaction>, IWritabl
     }
 
     @Override
-    public void add(Transaction transaction){
+    public boolean add(Transaction transaction){
 
         populateTransactions();
         transactions.add(transaction);
         Collections.sort(transactions);
-        saveTransactions();
+        return saveTransactions();
     }
 
-    private void saveTransactions(){
-        try{
-            fileWriter.writeValueToJSON(transactions, file);
-            transactions = null;
-        } catch (IOException e) {
-            throw new RuntimeException("Unable to write transactions to file",e);
-        }
+    private boolean saveTransactions(){
+
+            boolean success = fileWriter.writeValueToJSON(transactions, file);
+            clearMemory();
+            return success;
+
     }
 
 }

@@ -34,18 +34,23 @@ public class JSONWriter implements IFileWriter{
      * @throws IllegalArgumentException - Throws an exception if the file is not the correct type
      */
     @Override
-    public <T extends Recordable> void writeValueToJSON(List<T> updatedList, File file) throws IOException, IllegalArgumentException{
+    public <T extends Recordable> boolean writeValueToJSON(List<T> updatedList, File file){
         /// The first object in the list is used to determine the type of file being written to.
             String requiredJson = updatedList.get(0).getClass().getSimpleName() + "s.JSON";
 
             /// If the file name matches the required file name, the list is written to the file.
             if (file.getName().equals(requiredJson)) {
-                mapper.writerWithDefaultPrettyPrinter().writeValue(file, updatedList);
+                try {
+                    mapper.writerWithDefaultPrettyPrinter().writeValue(file, updatedList);
+                }catch (IOException e){
+                    return false;
+                }
             }
             /// If the file name does not match the required file name, an exception is thrown.
             else {
-                throw new IllegalArgumentException("File is not the correct type");
+                return false;
             }
+            return true;
     }
 }
 

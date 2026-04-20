@@ -79,15 +79,8 @@ public class CardPaymentService implements IPaymentService {
         }
 
         // Create a new transaction from the current cart
-        Transaction transaction = new Transaction(
-                sessionManager.getCurrentUser().getUsername(),
-                new Date(),
-                new ArrayList<>(cartService.getItems()),
-                cartService.getTotal()
-        );
-
         // Log the transaction to the Transaction Log Datastore
-        transactionLogService.logTransaction(transaction);
+        transactionLogService.logTransaction(sessionManager.getCurrentUser().getUsername(),cartService.getItems(), cartService.getTotal());
 
         // Clear the cart after successful payment
         cartService.clear();

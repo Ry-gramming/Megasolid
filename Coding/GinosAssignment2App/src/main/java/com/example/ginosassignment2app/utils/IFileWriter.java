@@ -11,5 +11,5 @@ import java.util.List;
  * Interface defines the methods that the file writer must implement.
  */
 public interface IFileWriter {
-    <T extends Recordable> void writeValueToJSON(List<T> updatedList, File file) throws IOException;
+    <T extends Recordable> boolean writeValueToJSON(List<T> updatedList, File file);
 }
