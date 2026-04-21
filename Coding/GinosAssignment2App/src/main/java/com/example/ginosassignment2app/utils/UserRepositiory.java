@@ -10,16 +10,37 @@ import java.util.List;
 
 public class UserRepositiory implements IUserRepo {
 
+    /**
+     * The file reader and writer objects
+     */
     private final IFileReader fileReader;
+    /**
+     * The file object for the users JSON file
+     */
     private final IFileWriter fileWriter;
+    /**
+     * The list of users
+     */
     private File file = new File(GlobalValues.USER_JSON);
+    /**
+     * The list of users
+     */
     private List<User> users;
 
+    /**
+     * Constructor for UserRepositiory
+     * @param fileReader - The file reader object from the service container
+     * @param fileWriter - The file writer object from the service container
+     */
     public UserRepositiory(IFileReader fileReader, IFileWriter fileWriter) {
         this.fileReader = fileReader;
         this.fileWriter = fileWriter;
     }
 
+    /**
+     * Populates the users list from the JSON file
+     * @return - Returns true if the file was read successfully, false otherwise
+     */
     private boolean populateUsers(){
        try {
            users = fileReader.convertCurrentFile(User.class, file);
@@ -32,11 +53,20 @@ public class UserRepositiory implements IUserRepo {
        return true;
     }
 
+    /**
+     * Clears the memory of the users list
+     * Used by the ObservableListClearer interface
+     * @see ObservableListClearer
+     */
     @Override
     public void clearMemory(){
         users = null;
     }
 
+    /**
+     * Returns the list of users
+     * @return - The list of users
+     */
     @Override
     public List<User> getAll(){
         populateUsers();
@@ -44,6 +74,11 @@ public class UserRepositiory implements IUserRepo {
     }
 
 
+    /**
+     * Returns the user with the specified username
+     * @param username - The username of the user to retrieve.
+     * @return User - The user with the specified username.
+     */
     @Override
     public User getUser(String username){
         populateUsers();
@@ -55,17 +90,32 @@ public class UserRepositiory implements IUserRepo {
         return null;
     }
 
-
+    /**
+     * Updates the user in the JSON file
+     * @return - Returns true if the user was updated successfully, false otherwise
+     */
     @Override
     public boolean update(){
         return saveUsers();
     }
+
+    /**
+     * Adds a user to the JSON file
+     * @param user - The user to be added
+     * @return - Returns true if the user was added successfully, false otherwise
+     */
     @Override
     public boolean add(User user){
         populateUsers();
         users.add(user);
         return saveUsers();
     }
+
+    /**
+     * Deletes a user from the JSON file
+     * @param user - The user to be deleted
+     * @return - Returns true if the user was deleted successfully, false otherwise
+     */
     @Override
     public boolean delete(User user){
         if(user == null){
@@ -80,6 +130,10 @@ public class UserRepositiory implements IUserRepo {
         return saveUsers();
     }
 
+    /**
+     * Saves the users list to the JSON file
+     * @return - True if the users were saved successfully, false otherwise
+     */
     private boolean saveUsers(){
 
            boolean success = fileWriter.writeValueToJSON(users, file);

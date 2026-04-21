@@ -4,11 +4,9 @@ import com.example.ginosassignment2app.models.CartItem;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 import com.example.ginosassignment2app.utils.IWritableRepo;
-import com.example.ginosassignment2app.utils.TransactionRepository;
 import javafx.scene.control.Alert;
 
 import java.io.*;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -23,21 +21,30 @@ public class TransactionLogService implements ITransactionLogService {
     /// Ryan
     ///
 
+    /**
+     * The transaction repository object from the service container
+     */
     private final IWritableRepo<Transaction> transactionRepository;
 
     /**
      * Constructor for TransactionLogService
      * @param pTransactionRepository - The transaction repository object from the service container
+     * @see IWritableRepo
      */
     public TransactionLogService(IWritableRepo<Transaction> pTransactionRepository) {
         this.transactionRepository = pTransactionRepository;
     }
 
+
+
     /**
-     * This public method is used to log a new transaction to the log JSON File
-     * @param transaction - THE Transaction To Be Added To The Log
+     * Logs a transaction.
+     * @param customerName - The name of the customer.
+     * @param items - The list of items in the transaction.
+     * @param totalCost - The total cost of the transaction.
      * @return boolean - True if the transaction was logged successfully, false otherwise.
      */
+    /// FIX BREAKS SRP
     @Override
     public boolean logTransaction(String customerName, List<CartItem> items, double totalCost) {
 

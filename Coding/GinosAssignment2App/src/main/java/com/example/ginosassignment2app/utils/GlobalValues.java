@@ -1,5 +1,8 @@
 package com.example.ginosassignment2app.utils;
 
+/**
+ * This class stores all file locations needed by the systems
+ */
 public class GlobalValues {
     public static final String USER_JSON = "Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON";
     public static final String TRANSACTION_JSON = "Coding/GinosAssignment2App/src/main/resources/Datastores/Transactions.JSON";

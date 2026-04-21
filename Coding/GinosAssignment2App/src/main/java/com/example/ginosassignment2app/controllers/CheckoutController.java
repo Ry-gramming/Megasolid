@@ -9,6 +9,7 @@ import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
@@ -84,17 +85,28 @@ public class CheckoutController {
             return;
         }
 
-        double earnedPoints = loyaltyService.awardPointsFromLastTransaction();
-        if (earnedPoints > 0) {
-            statusLabel.setText(response.getMessage() + "\nYou earned " + earnedPoints + " loyalty points!");
+        try {
+            double earnedPoints = loyaltyService.awardPointsFromLastTransaction();
+
+            if (earnedPoints > 0) {
+                statusLabel.setText(response.getMessage() + "\nYou earned " + earnedPoints + " loyalty points!");
+            }
+
+            statusLabel.setStyle("-fx-text-fill: green;");
+            PauseTransition delay = new PauseTransition(Duration.seconds(2));
+            delay.setOnFinished(e -> {
+                sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
+            });
+            delay.play();
+        } catch (RuntimeException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Unable to retrieve loyalty points.");
+            alert.setContentText("Please try again later.");
+            alert.showAndWait();
+            return;
         }
 
-        statusLabel.setStyle("-fx-text-fill: green;");
-        PauseTransition delay = new PauseTransition(Duration.seconds(2));
-        delay.setOnFinished(e -> {
-            sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
-        });
-        delay.play();
     }
 
     @FXML

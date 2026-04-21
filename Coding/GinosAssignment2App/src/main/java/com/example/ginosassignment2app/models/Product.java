@@ -3,7 +3,7 @@ package com.example.ginosassignment2app.models;
 import java.util.List;
 
 /**
- * This class is used to create product objects
+ * This class handles the construction and of product objects
  */
 public class Product implements Readable {
     /// HOLDS PRODUCTS INFORMATION
@@ -12,11 +12,22 @@ public class Product implements Readable {
     /// List of Additions
     /// Description
 
+    /**
+     * The name of the product
+     */
     private String productName;
+    /**
+     * The cost of the product
+     */
     private double costGBP;
-
+    /**
+     * The list of additions
+     */
     private List<Addition> additions;
 
+    /**
+     * The description of the product
+     */
     private String productDescription;
 
     /***

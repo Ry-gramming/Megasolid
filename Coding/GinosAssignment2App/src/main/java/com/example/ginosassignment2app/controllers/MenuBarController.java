@@ -21,19 +21,37 @@ import java.io.IOException;
  */
 public class MenuBarController{
 
+    /**
+     * The ISessionManager object from the service container
+     */
     private final ISessionManager sessionManager;
+    /**
+     * The SceneManager object from the App class
+     */
     private final SceneManager sceneManager = App.getSceneManager();
 
 
+    /**
+     * The toolbar present on all screens
+     */
     @FXML
     public ToolBar toolBar;
 
+    /**
+     * The menu button on the toolbar
+     */
     @FXML
     private Button menuBtn;
 
+    /**
+     * The cart button on the toolbar
+     */
     @FXML
     private Button cartBtn;
 
+    /**
+     * The spacer used to fill the toolbar
+     */
     @FXML
     private Region spacer;
 
@@ -49,6 +67,7 @@ public class MenuBarController{
      * This method is executed on scene load.
      * If no user is found in the sessionManager the toolbar is disabled.
      * Ensures the user is logged in before allowing them to access the menu bar.
+     * If the user is an admin, the menu and cart buttons are disabled.
      */
     @FXML
     private void initialize(){
@@ -67,7 +86,7 @@ public class MenuBarController{
 
             }
         }catch (Exception e){
-
+            e.printStackTrace();
         }
 
     }
@@ -84,6 +103,10 @@ public class MenuBarController{
         sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
     }
 
+    /**
+     * This method is executed when the user clicks the menu button.
+     * The user is redirected to the menu screen.
+     */
     @FXML
     private void goMenu(){
         sceneManager.changeScene(GlobalValues.MENU_FXML);

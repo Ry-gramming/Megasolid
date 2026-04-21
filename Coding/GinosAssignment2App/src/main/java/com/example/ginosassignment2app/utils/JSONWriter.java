@@ -13,6 +13,10 @@ import java.util.List;
  */
 public class JSONWriter implements IFileWriter{
 
+    /**
+     * The jackson object mapper
+     * Used to serialize the list of objects to JSON
+     */
     private ObjectMapper mapper;
 
     /**

@@ -6,6 +6,9 @@ import javafx.util.Callback;
 
 public class ControllerFactory implements Callback<Class<?>,Object> {
 
+    /**
+     * This is the service container object that is used by all controllers.
+     */
     private final ServiceContainer serviceContainer;
 
     /**
@@ -16,17 +19,60 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
     }
 
 
-
+    /**
+     * The account management controller to be used by across the application.
+     * @see AccountManagementController
+     */
     private AccountManagementController accountManagementController;
+    /**
+     * The menu controller to be used by across the application.
+     * @see MenuController
+     */
     private MenuController menuController;
+    /**
+     * The cart controller to be used by across the application.
+     * @see CartController
+     */
     private CartController cartController;
+    /**
+     * The checkout controller to be used by across the application.
+     * @see CheckoutController
+     */
     private CheckoutController checkoutController;
+    /**
+     * The customer home controller to be used by across the application.
+     * @see CustomerHomeController
+     */
     private CustomerHomeController customerHomeController;
+    /**
+     * The admin home controller to be used by across the application.
+     * @see AdminHomeController
+     */
     private AdminHomeController adminHomeController;
+    /**
+     * The login controller to be used by across the application.
+     * @see LoginController
+     */
     private LoginController loginController;
+    /**
+     * The welcome controller to be used by across the application.
+     * @see WelcomeController
+     */
     private WelcomeController welcomeController;
+    /**
+     * The transaction view controller to be used by across the application.
+     * @see TransactionViewController
+     */
     private TransactionViewController transactionViewController;
+    /**
+     * The menu bar controller to be used by across the application.
+     * @see MenuBarController
+     */
     private MenuBarController menuBarController;
+    /**
+     * The account creation controller to be used by across the application.
+     * @see AccountCreationController
+     */
     private AccountCreationController accountCreationController;
 
 

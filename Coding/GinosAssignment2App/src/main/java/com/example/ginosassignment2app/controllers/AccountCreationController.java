@@ -18,6 +18,7 @@ import java.io.IOException;
  * This class handles all interactions between the user and AccountCreationView to services (buisness logic).
  */
 public class AccountCreationController {
+
     private final IAccountCreationService accountCreationService;
     private final SceneManager sceneManager = App.getSceneManager();
 

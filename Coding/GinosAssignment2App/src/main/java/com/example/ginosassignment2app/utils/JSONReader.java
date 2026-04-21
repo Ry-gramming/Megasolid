@@ -2,13 +2,11 @@ package com.example.ginosassignment2app.utils;
 
 import com.example.ginosassignment2app.models.Readable;
 import com.example.ginosassignment2app.models.Recordable;
+import com.fasterxml.jackson.databind.DatabindException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,8 +14,17 @@ import java.util.List;
  * This class handles all reading of JSON files
  */
 public class JSONReader implements IFileReader {
+
+    /**
+     * The jackson object mapper
+     * Used to Deserialize JSON into java objects
+     */
     private final ObjectMapper objectMapper;
 
+    /**
+     * Constructor for JSONReader
+     * @param objectMapper - The object mapper held in the service container
+     */
     public JSONReader(ObjectMapper objectMapper)
     {
         this.objectMapper = objectMapper;
@@ -55,10 +62,16 @@ public class JSONReader implements IFileReader {
                 jsonList = objectMapper.readValue(inputStream, objectMapper.getTypeFactory().constructCollectionType(List.class, objectType));
 
                 inputStream.close();
-            }catch (IOException e){
+            }catch (DatabindException e){
+                InputStream inputStream = new FileInputStream(file);
+                BufferedWriter writer = new BufferedWriter(new FileWriter(file));
+                writer.write("[]");
+                writer.close();
+                inputStream.close();
+                return new ArrayList<>();
+            }catch(IOException e){
                 throw new IOException("Unable to read file",e);
             }
-
             return jsonList;
     }
 }

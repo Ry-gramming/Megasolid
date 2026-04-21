@@ -14,16 +14,31 @@ public class Transaction implements Comparable<Transaction>, Recordable, Readabl
     /// Holds - CustomerID, TransactionTime, Items Purchased, Cost Of Purchase
 /// Variables for transaction fields
 
+    /**
+     * The ID of the customer who made the transaction
+     */
     @JsonProperty ("customerID")
     private String customerID;
+    /**
+     * The time the transaction was made
+     */
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonProperty ("transactionTime")
     private Date transactionTime;
+    /**
+     * The products purchased including additions
+     */
     @JsonProperty ("products")
     private List<CartItem> products;
+    /**
+     * The cost of the transaction
+     */
     @JsonProperty ("costGBP")
     private double costGBP;
 
+    /**
+     * Default Constructor for Transaction Objects
+     */
     public Transaction(){
 
     }

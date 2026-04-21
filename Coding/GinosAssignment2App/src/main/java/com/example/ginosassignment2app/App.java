@@ -13,7 +13,9 @@ import java.io.IOException;
  *  This class is the main class of the application.
  */
 public class App extends Application {
-    /// SERVICE CONTAINER USED IN APPLICATION
+    /**
+     * The scene manager object
+     */
     private static SceneManager sceneManager;
 
 
@@ -24,6 +26,7 @@ public class App extends Application {
      */
     @Override
     public void start(Stage stage) {
+
 
             ServiceContainer serviceContainer = new ServiceContainer();
             ControllerFactory controllerFactory = new ControllerFactory(serviceContainer);

@@ -5,6 +5,10 @@ package com.example.ginosassignment2app.services.interfaces;
  *
  */
 public interface IAccountManagementService {
+    /**
+     * This method returns the username of the user
+     * @return String - The username of the user
+     */
     String getUsername();
     boolean deleteAccount();
 

@@ -2,17 +2,35 @@ package com.example.ginosassignment2app;
 
 import javafx.stage.Stage;
 
+/**
+ * This class is used to change the style of the application.
+ *
+ */
 public class StyleManager {
+    /**
+     * The font size of the application
+     */
     private String fontSize;
-    private String theme;
+
+    /**
+     * The stage of the application
+     */
     private Stage stage;
 
+    /**
+     * Constructor for the StyleManager class
+     * @param stage - The stage of the application
+     */
     public StyleManager(Stage stage) {
         fontSize = "32px";
-        theme = "light";
+
         this.stage = stage;
     }
 
+    /**
+     * Changes the font size of the application
+     * @param size - The new font size of the application
+     */
     public void changeFontSize(int size) {
         fontSize = size +"px";
         if (stage.getScene() != null){
@@ -24,6 +42,10 @@ public class StyleManager {
         }
     }
 
+    /**
+     * Gets the current font size of the application
+     * @return - The current font size of the application
+     */
     public int getFontSize() {
         return Integer.parseInt(fontSize.replace("px", ""));
     }

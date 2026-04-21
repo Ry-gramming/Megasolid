@@ -19,9 +19,14 @@ import java.util.List;
  */
 public class TransactionViewController {
 
-
+    /**
+     * The ITransactionViewService object from the service container
+     */
     private final ITransactionViewService transactionViewService;
 
+    /**
+     * The ISessionManager object from the service container
+     */
     private final ISessionManager sessionManager;
 
     /**
@@ -35,8 +40,15 @@ public class TransactionViewController {
         this.transactionViewService = transactionViewService;
     }
 
+    /**
+     * The transaction list view - displays all transactions
+     */
     @FXML
     private ListView<Transaction> transactionList;
+
+    /**
+     * The products list view - displays all products in a selected transaction
+     */
     @FXML
     private ListView<String> productsList;
 

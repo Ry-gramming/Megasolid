@@ -52,18 +52,27 @@ public class AccountManagementController {
         this.sessionManager = sessionManager;
     }
 
+    /**
+     * Used to display the user's loyalty points.
+     */
     @FXML
     private Text loyaltyPoints;
+    /**
+     * Used to display a greeting with user's username.
+     */
     @FXML
     private Text userGreeting;
+    /**
+     * Used to display the title of the loyalty points text.
+     */
     @FXML
     private Text loyaltyPointsTitle;
+    /**
+     * Slider used to change the font size of the text.
+     */
     @FXML
     private Slider fontSlider;
-    @FXML
-    private BorderPane root;
-    @FXML
-    private MenuBarController toolBarController;
+
 
     /**
      * This method initializes the slider and sets the initial value to the current font size.

@@ -18,7 +18,7 @@ import java.util.List;
  */
 public class CartController {
 
-    ICartService cartService;
+    private final ICartService cartService;
 
     private final SceneManager sceneManager = App.getSceneManager();
 

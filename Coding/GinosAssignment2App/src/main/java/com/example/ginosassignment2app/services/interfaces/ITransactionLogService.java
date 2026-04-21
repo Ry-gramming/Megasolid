@@ -11,7 +11,9 @@ import java.util.List;
 public interface ITransactionLogService {
     /**
      * This method logs a transaction to the transaction log.
-     * @param transaction - The transaction to be logged.
+     * @param customerName - The name of the customer.
+     * @param items - The list of items in the transaction.
+     * @param totalCost - The total cost of the transaction.
      * @return boolean - True if the transaction was logged successfully, false otherwise.
      */
     boolean logTransaction(String customerName, List<CartItem> items, double totalCost);

@@ -19,36 +19,78 @@ import java.util.List;
  */
 public class ProductController {
 
+    /**
+     * The ICartService object from the service container
+     */
     private ICartService cartService;
 
+    /**
+     * The list of additions for the current product
+     */
     private List<Addition> additions;
 
+    /**
+     *  The list of selected additions
+     */
     private List<Addition> selectedAdditions;
 
+    /**
+     * The current product being displayed
+     */
     private Product currentProduct;
 
+    /**
+     * The quantity selected by the user
+     */
     private int quantity;
 
+    /**
+     * The total cost of the product with selected additions and quantity
+     */
     private Double total;
 
+    /**
+     * Constructor for ProductController
+     * @param cartService - The ICartService object from the service container
+     */
     public ProductController(ICartService cartService)
     {
         this.cartService = cartService;
     }
 
+    /**
+     * The labels for the product name
+     */
     @FXML
     private Label nameLabel;
+    /**
+     * The labels for the product price
+     */
     @FXML
     private Label priceLabel;
+    /**
+     * The labels for the product description
+     */
     @FXML
     private Label descriptionLabel;
 
+    /**
+     * The check combo box used to select and display product additions
+     */
     @FXML
     private CheckComboBox<Addition> additionsBox;
 
+    /**
+     * The spinner used to select the quantity of the product
+     */
     @FXML
     private Spinner<Integer> quantitySpinner;
 
+    /**
+     * Initialises the product controller
+     * Sets up the quantity spinner and adds a listener to update the price label when the quantity is changed
+     * Adds a listener to update the price label when the selected additions change
+     */
     @FXML
     public void initialize()
     {
@@ -61,6 +103,13 @@ public class ProductController {
         additionsBox.getCheckModel().getCheckedItems().addListener((ListChangeListener<Addition>) change->{updateAdditions();});
     }
 
+    /**
+     * Sets the current product to be displayed in the product controller
+     * Updates the price label and adds the product additions to the check combo box
+     * Clears the selected additions list
+     *
+     * @param product - The product to be displayed
+     */
     @FXML
     public void setProduct(Product product)
     {
@@ -79,6 +128,10 @@ public class ProductController {
             this.additionsBox.getItems().add(addition);
         }
     }
+
+    /**
+     * Updates the price label when the selected additions change
+     */
     @FXML
     private void updateAdditions(){
         selectedAdditions = additionsBox.getCheckModel().getCheckedItems();
@@ -90,12 +143,20 @@ public class ProductController {
 
     }
 
+    /**
+     * Updates the price label when the quantity is changed
+     */
     @FXML
     private void updateQuantity()
     {
         quantity = quantitySpinner.getValue();
         updatePriceLabel();
     }
+
+    /**
+     * Updates the price label with the total cost of the product with selected additions and quantity
+     *
+     */
     @FXML
     private void updatePriceLabel()
     {

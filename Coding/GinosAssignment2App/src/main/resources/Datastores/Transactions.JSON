@@ -1,0 +1,31 @@
+[ {
+  "customerID" : "Ryan1",
+  "transactionTime" : "2026-04-21 11:29:56",
+  "products" : [ {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  }, {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  } ],
+  "costGBP" : 10.5
+}, {
+  "customerID" : "Ryan1",
+  "transactionTime" : "2026-04-21 11:29:39",
+  "products" : [ {
+    "productName" : "Cappuccino",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 3.5
+  } ],
+  "costGBP" : 3.5
+} ]

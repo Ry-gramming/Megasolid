@@ -15,15 +15,42 @@ import java.util.List;
  * It is responsible for loading the fxml files and setting the scene.
  */
 public class SceneManager {
+    /**
+     * Declares a boolean to keep track of the first load of the scene
+     */
     private boolean firstLoad = true;
+    /**
+     * The stage of the application
+     */
     private final Stage stage;
+    /**
+     * The controller factory to be used by the application
+     */
     private final ControllerFactory controllerFactory;
+    /**
+     * The style manager to be used by the application
+     */
     private final StyleManager styleManager;
+    /**
+     * The service container to be used by the application
+     */
     private final ServiceContainer serviceContainer;
+    /**
+     * The list of repositories to be used by the application
+     */
     private List<IRepository> repositories;
+    /**
+     * The list of observable list clearers to be used by the application
+     */
     private List<ObservableListClearer> observableListClearers;
 
 
+    /**
+     * Constructor for the SceneManager class
+     * @param pStage - The stage of the application
+     * @param pControllerFactory - The controller factory to be used by the application
+     * @param pServiceContainer - The service container to be used by the application
+     */
     public SceneManager(Stage pStage, ControllerFactory pControllerFactory, ServiceContainer pServiceContainer) {
         this.stage = pStage;
         this.controllerFactory = pControllerFactory;
@@ -38,7 +65,7 @@ public class SceneManager {
      * This method is used to change the scene of the application.
      * It loads the fxml file and sets the scene.
      * It also clears the memory of the repositories and observable lists.
-     * @param fxml
+     * @param fxml - The fxml file to be loaded
      */
     public void changeScene(String fxml){
 
