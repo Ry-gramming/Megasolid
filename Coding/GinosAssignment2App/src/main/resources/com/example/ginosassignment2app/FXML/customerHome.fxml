@@ -34,7 +34,7 @@
                 <RowConstraints fillHeight="false" valignment="CENTER" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                       <Button mnemonicParsing="false" text="#logout" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                       <Button mnemonicParsing="false" onAction="#logout" text="#Logout" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                        <Button mnemonicParsing="false" onAction="#goToMenuView" text="Menu" GridPane.columnSpan="2" />
                        <Button mnemonicParsing="false" onAction="#goToAccountView" text="Account" GridPane.rowIndex="1" />
                </children>
