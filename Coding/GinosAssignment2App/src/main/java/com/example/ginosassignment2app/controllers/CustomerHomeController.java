@@ -73,4 +73,9 @@ public class CustomerHomeController  {
     private void goToMenuView(ActionEvent actionEvent){
         sceneManager.changeScene(GlobalValues.PRODUCT_MENU_FXML);
     }
+    @FXML
+    private void logout(ActionEvent actionEvent){
+        sessionManager.logout();
+        sceneManager.changeScene(GlobalValues.WELCOME_FXML);
+    }
 }

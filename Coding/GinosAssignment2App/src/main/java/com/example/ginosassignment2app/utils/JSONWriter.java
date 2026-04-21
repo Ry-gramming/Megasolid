@@ -38,10 +38,11 @@ public class JSONWriter implements IFileWriter{
     @Override
     public <T extends Recordable> boolean writeValueToJSON(List<T> updatedList, File file){
         /// The first object in the list is used to determine the type of file being written to.
+
             String requiredJson = updatedList.get(0).getClass().getSimpleName() + "s.JSON";
 
             /// If the file name matches the required file name, the list is written to the file.
-            if (file.getName().equals(requiredJson)) {
+            if (file.getName().equals(requiredJson) || updatedList.isEmpty()) {
                 try {
                     mapper.writerWithDefaultPrettyPrinter().writeValue(file, updatedList);
                 }catch (IOException e){

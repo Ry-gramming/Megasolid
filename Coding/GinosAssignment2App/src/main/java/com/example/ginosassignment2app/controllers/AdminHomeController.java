@@ -3,6 +3,7 @@ package com.example.ginosassignment2app.controllers;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 
+import com.example.ginosassignment2app.models.AccessLevel;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
@@ -43,6 +44,9 @@ public class AdminHomeController {
         if (sessionManager.getCurrentUser() == null){
             sceneManager.changeScene(GlobalValues.WELCOME_FXML);
         }
+        else if (sessionManager.getCurrentUser().getAccessLevel() != AccessLevel.ADMIN){
+            sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
+        }
     }
 
     /**
@@ -52,5 +56,10 @@ public class AdminHomeController {
     @FXML
     private void goToTransactionViewer(){
         sceneManager.changeScene(GlobalValues.TRANSACTION_VIEW_FXML);
+    }
+    @FXML
+    private void logout(){
+        sessionManager.logout();
+        sceneManager.changeScene(GlobalValues.WELCOME_FXML);
     }
 }

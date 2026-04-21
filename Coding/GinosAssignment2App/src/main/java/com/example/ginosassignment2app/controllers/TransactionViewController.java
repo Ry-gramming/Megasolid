@@ -78,6 +78,7 @@ public class TransactionViewController {
             alert.setOnCloseRequest(event -> {
                 if(currentUser == null){
                     App.getSceneManager().changeScene(GlobalValues.WELCOME_FXML);
+                    return;
                 }
                 if(currentUser.getAccessLevel() == AccessLevel.CUSTOMER){
                     App.getSceneManager().changeScene(GlobalValues.CUSTOMER_HOME_FXML);
@@ -111,6 +112,13 @@ public class TransactionViewController {
     private void showTransactionDetails(Transaction transaction){
         productsList.getItems().clear();
        List<String> productList = transactionViewService.getFormattedTransaction(transaction);
+       if(productList == null){
+           Alert alert = new Alert(Alert.AlertType.ERROR);
+           alert.setTitle("Error");
+           alert.setHeaderText("No Products Found");
+           alert.showAndWait();
+           return;
+       }
        productsList.getItems().addAll(productList);
 
     }

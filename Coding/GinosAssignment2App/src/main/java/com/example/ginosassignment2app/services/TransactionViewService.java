@@ -62,7 +62,7 @@ public class TransactionViewService implements ITransactionViewService, Observab
      */
     public List<String> getFormattedTransaction(Transaction transaction) {
         if (transaction == null || transaction.getProducts() == null || transaction.getProducts().isEmpty()) {
-            return List.of("No Transactions Found");
+            return null;
         }
         List<String> formattedTransaction = new ArrayList<>();
 

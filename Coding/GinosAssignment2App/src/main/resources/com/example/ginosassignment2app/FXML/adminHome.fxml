@@ -18,7 +18,7 @@
 
                 <TextFlow fx:id="textFlow" textAlignment="CENTER" VBox.vgrow="ALWAYS">
                    <children>
-                      <Text  strokeType="OUTSIDE" strokeWidth="0.0" styleClass="welcomeText" text="Gino’s Cafe is a warm and welcoming neighbourhood spot where great food and genuine hospitality come together. Known for its relaxed atmosphere and friendly service, the café offers a carefully crafted menu featuring freshly brewed coffee, hearty breakfasts, and delicious homemade meals made with quality ingredients.">
+                      <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="welcomeText" text="Gino’s Cafe is a warm and welcoming neighbourhood spot where great food and genuine hospitality come together. Known for its relaxed atmosphere and friendly service, the café offers a carefully crafted menu featuring freshly brewed coffee, hearty breakfasts, and delicious homemade meals made with quality ingredients.">
                       </Text>
                    </children>
                <VBox.margin>
@@ -32,8 +32,7 @@
            <VBox alignment="CENTER" spacing="10.0">
                <children>
                   <Button mnemonicParsing="false" onAction="#goToTransactionViewer" text="View Transaction Log" />
-                  <Button mnemonicParsing="false" text="Logout" />
-                  <Button mnemonicParsing="false" text="Preferences" />
+                  <Button mnemonicParsing="false" onAction="#logout" text="Logout" />
                </children>
                <padding><Insets bottom="10" /></padding>
             </VBox>

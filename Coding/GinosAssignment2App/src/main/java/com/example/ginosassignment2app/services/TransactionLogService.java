@@ -47,7 +47,7 @@ public class TransactionLogService implements ITransactionLogService {
     @Override
     public boolean logTransaction(String customerName, List<CartItem> items, double totalCost) {
 
-        if(customerName == null || items == null || totalCost == 0){
+        if(customerName == null || items == null || totalCost == 0 || items.isEmpty()){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText("Invalid Transaction");
@@ -57,13 +57,16 @@ public class TransactionLogService implements ITransactionLogService {
         }
         Transaction transaction = new Transaction(customerName, new Date(), items, totalCost);
 
-        transactionRepository.add(transaction);
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Success");
-        alert.setHeaderText("Transaction Logged");
-        alert.setContentText("Transaction has been logged");
-        alert.showAndWait();
-        return true;
+        if(transactionRepository.add(transaction)) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Success");
+            alert.setHeaderText("Transaction Logged");
+            alert.setContentText("Transaction has been logged");
+            alert.showAndWait();
+            return true;
+        }else {
+            return false;
+        }
 
 
 
