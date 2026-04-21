@@ -14,7 +14,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
-import java.io.IOException;
 
 /**
  * This class handles all interactions between the user and CheckoutView to services (buisness logic).

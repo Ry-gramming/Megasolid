@@ -2,12 +2,11 @@ package com.example.ginosassignment2app.services;
 
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.IMenuService;
-import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+
 import com.example.ginosassignment2app.utils.IRepository;
-import com.example.ginosassignment2app.utils.MenuRepository;
+
 
 import java.io.File;
-import java.io.IOException;
 import java.util.List;
 
 /**
@@ -44,7 +43,6 @@ public class MenuService implements IMenuService {
             products = menuRepository.getAll();
         } catch(Exception e){
             //print errors if reading fails
-            e.printStackTrace();
             //fallback to empty list to prevent any null pointer exceptions
             products = List.of();
         }

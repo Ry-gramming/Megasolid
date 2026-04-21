@@ -153,9 +153,9 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         }
 
 
-        /**
-         * OLD CONTROLLER FACTORY CAUSED NEW INSTANCES OF EACH CONTROLLER EVERY SCENE CHANGE
-         */
+
+         ///OLD CONTROLLER FACTORY CAUSED NEW INSTANCES OF EACH CONTROLLER EVERY SCENE CHANGE
+
 
 //        if (controllerType == AccountManagementController.class) return new AccountManagementController(serviceContainer.getAccountManagementService(), serviceContainer.getLoyaltyService(),serviceContainer.getSessionController());
 //        if (controllerType == CheckoutController.class) return new CheckoutController(serviceContainer.getCheckoutService(), serviceContainer.getCartService());

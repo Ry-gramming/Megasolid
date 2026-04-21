@@ -1,7 +1,6 @@
 package com.example.ginosassignment2app.utils;
 
 import com.example.ginosassignment2app.models.Product;
-import com.example.ginosassignment2app.models.Transaction;
 
 import java.io.File;
 import java.io.IOException;

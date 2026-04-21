@@ -3,7 +3,7 @@ package com.example.ginosassignment2app.controllers;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.services.interfaces.IAccountCreationService;
-import com.example.ginosassignment2app.services.interfaces.ISessionManager;
+
 import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,7 +12,6 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 
-import java.io.IOException;
 
 /**
  * This class handles all interactions between the user and AccountCreationView to services (buisness logic).

@@ -1,18 +1,15 @@
 package com.example.ginosassignment2app.services;
 
 import com.example.ginosassignment2app.models.IUser;
-import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
-import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.IUserController;
 import com.example.ginosassignment2app.utils.Encryptor;
-import com.example.ginosassignment2app.utils.IFileReader;
 import com.example.ginosassignment2app.utils.IUserRepo;
-import com.example.ginosassignment2app.utils.UserRepositiory;
 
-import java.io.File;
+
+
 import java.io.IOException;
-import java.util.List;
+
 
 /**
  * This class handles the authentication of users

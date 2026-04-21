@@ -1,6 +1,5 @@
 package com.example.ginosassignment2app.utils;
 
-import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.User;
 
 import java.io.File;
@@ -21,7 +20,7 @@ public class UserRepositiory implements IUserRepo {
     /**
      * The list of users
      */
-    private File file = new File(GlobalValues.USER_JSON);
+    private final File file = new File(GlobalValues.USER_JSON);
     /**
      * The list of users
      */

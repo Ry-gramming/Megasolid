@@ -2,18 +2,11 @@ package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
-import com.example.ginosassignment2app.ServiceContainer;
-import com.example.ginosassignment2app.models.Product;
+
 import com.example.ginosassignment2app.utils.GlobalValues;
-import com.example.ginosassignment2app.utils.JSONReader;
-import com.fasterxml.jackson.databind.ObjectMapper;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-
-import java.io.File;
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
 
 /**
  * This class handles all interactions between the user and WelcomeView

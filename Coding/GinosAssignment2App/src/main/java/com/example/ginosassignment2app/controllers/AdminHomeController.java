@@ -2,16 +2,13 @@ package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
-import com.example.ginosassignment2app.ServiceContainer;
+
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableRow;
+
 import javafx.scene.layout.BorderPane;
 import javafx.scene.text.TextFlow;
-
-import java.io.IOException;
 
 /**
  * This class handles all interactions between the user and AdminHomeView to services (buisness logic).

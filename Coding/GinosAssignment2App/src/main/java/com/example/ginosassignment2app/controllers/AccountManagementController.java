@@ -3,28 +3,22 @@ package com.example.ginosassignment2app.controllers;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.StyleManager;
-import com.example.ginosassignment2app.models.Transaction;
+
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.GlobalValues;
-import javafx.application.Platform;
+
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.event.ActionEvent;
+
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.scene.Parent;
+
 import javafx.scene.control.Alert;
 import javafx.scene.control.Slider;
-import javafx.scene.control.ToolBar;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.text.Text;
-import javafx.scene.control.Label;
-import javafx.animation.PauseTransition;
-import javafx.util.Duration;
 
-import java.io.IOException;
+import javafx.scene.text.Text;
 
 /**
  * This Class Handles interactions between the user and AccountManagementView to services (business logic).

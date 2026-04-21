@@ -38,11 +38,11 @@ public class SceneManager {
     /**
      * The list of repositories to be used by the application
      */
-    private List<IRepository> repositories;
+    private final List<IRepository> repositories;
     /**
      * The list of observable list clearers to be used by the application
      */
-    private List<ObservableListClearer> observableListClearers;
+    private final List<ObservableListClearer> observableListClearers;
 
 
     /**
@@ -78,17 +78,17 @@ public class SceneManager {
             if(!firstLoad){
                currentRoot = stage.getScene().getRoot();
             }
-            /**
-             * Clears the memory of the repositories
-             */
+
+             /// Clears the memory of the repositories
+
             for (IRepository repository : repositories) {
                 repository.clearMemory();
             }
 
 
-            /**
-             * Clears the memory of the observable lists
-             */
+
+             /// Clears the memory of the observable lists
+
             for (ObservableListClearer observableListClearer : observableListClearers) {
                 observableListClearer.clearList();
             }

@@ -2,9 +2,7 @@ package com.example.ginosassignment2app.services;
 
 import com.example.ginosassignment2app.models.PaymentResponse;
 import com.example.ginosassignment2app.services.interfaces.ICheckoutService;
-import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
-import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+
 import com.example.ginosassignment2app.services.interfaces.IPaymentService;
 
 

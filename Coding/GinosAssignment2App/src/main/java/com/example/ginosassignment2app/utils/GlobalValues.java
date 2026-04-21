@@ -8,7 +8,7 @@ public class GlobalValues {
     public static final String TRANSACTION_JSON = "Coding/GinosAssignment2App/src/main/resources/Datastores/Transactions.JSON";
     public static final String PRODUCT_JSON = "Coding/GinosAssignment2App/src/main/resources/Datastores/Products.JSON";
 
-    private static String fxmlFilePath = "/com/example/ginosassignment2app/FXML/";
+    private static final String fxmlFilePath = "/com/example/ginosassignment2app/FXML/";
     public static final String WELCOME_FXML = fxmlFilePath + "welcome.fxml";
     public static final String PRODUCT_MENU_FXML = fxmlFilePath + "productMenu.fxml";
     public static final String CART_FXML = fxmlFilePath + "cart.fxml";

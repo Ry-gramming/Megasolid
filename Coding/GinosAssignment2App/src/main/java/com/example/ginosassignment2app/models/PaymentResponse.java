@@ -1,8 +1,8 @@
 package com.example.ginosassignment2app.models;
 
 public class PaymentResponse {
-    private boolean success;
-    private String message;
+    private final boolean success;
+    private final String message;
 
     public PaymentResponse(boolean success, String message) {
         this.success = success;

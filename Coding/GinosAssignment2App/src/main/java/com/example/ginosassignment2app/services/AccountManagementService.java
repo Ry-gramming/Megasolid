@@ -4,16 +4,16 @@ import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.User;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.utils.Encryptor;
+
 import com.example.ginosassignment2app.utils.IUserRepo;
-import com.example.ginosassignment2app.utils.UserRepositiory;
+
 
 public class AccountManagementService implements IAccountManagementService {
     ///  This class will contain logic for account management
     /// Class will be used by the AccountManagementController
 
 
-    private ISessionManager sessionManager;
+    private final ISessionManager sessionManager;
     private final IUserRepo userRepository;
     /**
      * The constructor for the account management service

@@ -15,7 +15,7 @@ public class StyleManager {
     /**
      * The stage of the application
      */
-    private Stage stage;
+    private final Stage stage;
 
     /**
      * Constructor for the StyleManager class

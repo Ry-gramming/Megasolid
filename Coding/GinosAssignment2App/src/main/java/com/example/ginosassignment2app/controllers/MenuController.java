@@ -5,7 +5,6 @@ import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.IMenuService;
-import com.example.ginosassignment2app.utils.ObservableListClearer;
 import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -21,8 +20,8 @@ import java.io.IOException;
  */
 public class MenuController {
     ///KORBEN
-    private IMenuService menuService;
-    private ICartService cartService;
+    private final   IMenuService menuService;
+    private final ICartService cartService;
     private ProductController productController;
     private final SceneManager sceneManager = App.getSceneManager();
 

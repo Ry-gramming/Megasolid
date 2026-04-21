@@ -4,13 +4,13 @@ import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.CartItem;
 import com.example.ginosassignment2app.services.interfaces.ICartService;
-import com.example.ginosassignment2app.utils.ObservableListClearer;
+
 import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
-import java.io.IOException;
+
 import java.util.List;
 
 /**

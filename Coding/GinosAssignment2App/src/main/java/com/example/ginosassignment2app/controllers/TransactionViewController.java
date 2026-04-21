@@ -2,6 +2,7 @@ package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.models.AccessLevel;
+import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionViewService;
@@ -10,7 +11,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 
-import java.io.IOException;
+
 import java.util.List;
 
 /**
@@ -61,7 +62,8 @@ public class TransactionViewController {
     protected void initialize(){
 
         /// IF THE USER IS NOT LOGGED IN OR SHOULD NOT ACCESS THE VIEW
-        if(sessionManager.getCurrentUser() == null || sessionManager.getCurrentUser().getAccessLevel() != AccessLevel.ADMIN){
+        IUser currentUser = sessionManager.getCurrentUser();
+        if(currentUser == null || currentUser.getAccessLevel() != AccessLevel.ADMIN){
             /// Hide All Lists
             transactionList.setDisable(true);
             productsList.setDisable(true);
@@ -74,10 +76,10 @@ public class TransactionViewController {
             /// If the user is logged in, redirect them to the home page
         /// If the user is not logged in, exit the application
             alert.setOnCloseRequest(event -> {
-                if(sessionManager.getCurrentUser() == null){
+                if(currentUser == null){
                     App.getSceneManager().changeScene(GlobalValues.WELCOME_FXML);
                 }
-                if(sessionManager.getCurrentUser().getAccessLevel() == AccessLevel.CUSTOMER){
+                if(currentUser.getAccessLevel() == AccessLevel.CUSTOMER){
                     App.getSceneManager().changeScene(GlobalValues.CUSTOMER_HOME_FXML);
                 }
             });

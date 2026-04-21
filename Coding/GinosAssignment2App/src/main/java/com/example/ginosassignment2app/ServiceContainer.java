@@ -3,7 +3,6 @@ package com.example.ginosassignment2app;
 import com.example.ginosassignment2app.models.Product;
 import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.*;
-import com.example.ginosassignment2app.services.SessionManager;
 import com.example.ginosassignment2app.services.interfaces.*;
 import com.example.ginosassignment2app.utils.*;
 import com.fasterxml.jackson.databind.ObjectMapper;

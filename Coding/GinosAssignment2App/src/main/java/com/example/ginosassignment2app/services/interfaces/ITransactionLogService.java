@@ -1,7 +1,6 @@
 package com.example.ginosassignment2app.services.interfaces;
 
 import com.example.ginosassignment2app.models.CartItem;
-import com.example.ginosassignment2app.models.Transaction;
 
 import java.util.List;
 

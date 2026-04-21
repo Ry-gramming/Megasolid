@@ -3,14 +3,13 @@ package com.example.ginosassignment2app.services;
 import com.example.ginosassignment2app.models.AccessLevel;
 import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.Transaction;
-import com.example.ginosassignment2app.models.User;
+
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
-import com.example.ginosassignment2app.services.interfaces.ITransactionViewService;
+
 import com.example.ginosassignment2app.utils.*;
 
-import java.io.File;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;

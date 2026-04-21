@@ -22,7 +22,7 @@ public class ProductController {
     /**
      * The ICartService object from the service container
      */
-    private ICartService cartService;
+    private final ICartService cartService;
 
     /**
      * The list of additions for the current product

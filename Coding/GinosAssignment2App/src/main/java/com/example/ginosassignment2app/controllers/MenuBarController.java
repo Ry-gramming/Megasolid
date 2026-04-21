@@ -3,17 +3,16 @@ package com.example.ginosassignment2app.controllers;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.AccessLevel;
-import com.example.ginosassignment2app.services.SessionManager;
-import com.example.ginosassignment2app.services.interfaces.IAuthenticationService;
+
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
+
 import javafx.scene.control.Button;
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.Region;
 
-import java.io.IOException;
+
 
 /**
  * This class is the controller for the menu bar.

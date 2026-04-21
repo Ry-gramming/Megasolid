@@ -2,11 +2,9 @@ package com.example.ginosassignment2app;
 
 import javafx.application.Application;
 
-import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 
-import java.io.IOException;
 
 
 /***

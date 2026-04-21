@@ -1,16 +1,14 @@
 package com.example.ginosassignment2app.services;
 
-import com.example.ginosassignment2app.models.CartItem;
+
 import com.example.ginosassignment2app.models.PaymentResponse;
-import com.example.ginosassignment2app.models.Transaction;
+
 import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.IPaymentService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+
 
 /**
  * This class handles card/contactless payment processing (Use Case 4.2 - Payment by Card/Contactless).

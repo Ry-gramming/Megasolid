@@ -2,30 +2,25 @@ package com.example.ginosassignment2app.controllers;
 
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
-import com.example.ginosassignment2app.ServiceContainer;
-import com.example.ginosassignment2app.models.Product;
-import com.example.ginosassignment2app.models.Transaction;
+
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
-import com.example.ginosassignment2app.services.interfaces.ITransactionLogService;
+
 import com.example.ginosassignment2app.utils.GlobalValues;
-import com.fasterxml.jackson.core.JsonParseException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+
 import javafx.scene.layout.BorderPane;
 import javafx.scene.text.TextFlow;
 
-import java.io.*;
-import java.time.LocalDateTime;
-import java.util.List;
+
 
 /**
  * This class handles all interactions between the user and CustomerHomeView to services (buisness logic).
  */
 public class CustomerHomeController  {
 
-    private ISessionManager sessionManager;
+    private final ISessionManager sessionManager;
     private final SceneManager sceneManager = App.getSceneManager();
 
 

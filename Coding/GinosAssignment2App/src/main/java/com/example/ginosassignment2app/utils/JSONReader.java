@@ -1,9 +1,7 @@
 package com.example.ginosassignment2app.utils;
 
 import com.example.ginosassignment2app.models.Readable;
-import com.example.ginosassignment2app.models.Recordable;
 import com.fasterxml.jackson.databind.DatabindException;
-import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.*;

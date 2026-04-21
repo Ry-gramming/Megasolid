@@ -36,7 +36,7 @@ public class CartItem implements Readable {
     /**
      * A flag to indicate whether the cart item is being created from JSON
      */
-    private boolean fromJSON;
+    private final boolean fromJSON;
 
     /**
      * Constructor for CartItem

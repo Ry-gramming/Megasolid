@@ -1,7 +1,6 @@
 package com.example.ginosassignment2app.utils;
 
 import com.example.ginosassignment2app.models.Recordable;
-import com.example.ginosassignment2app.models.User;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
@@ -17,7 +16,7 @@ public class JSONWriter implements IFileWriter{
      * The jackson object mapper
      * Used to serialize the list of objects to JSON
      */
-    private ObjectMapper mapper;
+    private final ObjectMapper mapper;
 
     /**
      * This constructor sets the object mapper to be used by the class
@@ -34,7 +33,6 @@ public class JSONWriter implements IFileWriter{
      * @param updatedList - The list of objects to be written to the file
      * @param file - The file to be overwritten
      * @param <T> - The type of objects stored in the list extends Recordable interface allowing only recodable objects to be written to the file
-     * @throws IOException - Throws an exception if the file cannot be accessed/updated
      * @throws IllegalArgumentException - Throws an exception if the file is not the correct type
      */
     @Override

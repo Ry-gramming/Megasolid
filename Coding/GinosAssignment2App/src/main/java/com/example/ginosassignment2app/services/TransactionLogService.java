@@ -6,7 +6,6 @@ import com.example.ginosassignment2app.services.interfaces.ITransactionLogServic
 import com.example.ginosassignment2app.utils.IWritableRepo;
 import javafx.scene.control.Alert;
 
-import java.io.*;
 import java.util.Date;
 import java.util.List;
 
