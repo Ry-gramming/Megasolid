@@ -1,44 +1,4 @@
 [ {
-  "username" : "SHIT",
-  "password" : "FUCK",
-  "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 100.0
-}, {
-  "username" : "korb",
-  "password" : "hello",
-  "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 0.0
-}, {
-  "username" : "notkorb",
-  "password" : "123",
-  "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 0.0
-}, {
-  "username" : "korb1",
-  "password" : "1234",
-  "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 0.0
-}, {
-  "username" : "AHH",
-  "password" : "AHH",
-  "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 0.0
-}, {
-  "username" : "hegfhruehgbdfh",
-  "password" : "test",
-  "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 0.0
-}, {
-  "username" : "testagain",
-  "password" : "12345",
-  "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 0.0
-}, {
-  "username" : "encyptionTest",
-  "password" : "Encrypted",
-  "accessLevel" : "CUSTOMER",
-  "loyaltyPoints" : 0.0
-}, {
   "username" : "ENCTEST2",
   "password" : "$2a$10$f/nmZ.4bactVeYAXz2Kume5FBkLR9qnl/vhRKdBr3IGcvvrfVqs9.",
   "accessLevel" : "CUSTOMER",
@@ -62,11 +22,6 @@
   "username" : "Ryan",
   "password" : "$2a$10$wYWuUYePq.g.Cym4iKHXZOL5U/vi0eD1MN1GyrOMzuhseUNisK8Dy",
   "accessLevel" : "ADMIN",
-  "loyaltyPoints" : 0.0
-}, {
-  "username" : "Callum",
-  "password" : "$2a$10$52MR1JaYkLei3LoHskL4keWuh/wYUgCt6YGrB/tWxayzfhTpQBLgS",
-  "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 0.0
 }, {
   "username" : "Tester1212",
@@ -93,4 +48,9 @@
   "password" : "$2a$10$tct.xlPu9dRMfEO2GeYjOeKwC4Hm3hwnIVONmE.VBCpNwGgRGkFWS",
   "accessLevel" : "CUSTOMER",
   "loyaltyPoints" : 216.0
+}, {
+  "username" : "Callum",
+  "password" : "$2a$10$ZJXjKfbJKLMOnYjLRpYG5./2.FpGD99daXUVysMKGybUD1CeAMCTK",
+  "accessLevel" : "CUSTOMER",
+  "loyaltyPoints" : 0.0
 } ]

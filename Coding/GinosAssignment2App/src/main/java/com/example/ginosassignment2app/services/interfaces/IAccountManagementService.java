@@ -11,6 +11,6 @@ public interface IAccountManagementService {
      */
     String getUsername();
     boolean deleteAccount();
-
+    boolean changePassword(String oldPassword, String newPassword);
 }
 

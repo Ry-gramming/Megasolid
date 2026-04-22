@@ -1,5 +1,6 @@
 package com.example.ginosassignment2app.utils;
 
+import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.User;
 
 /**
@@ -20,7 +21,7 @@ public interface IUserRepo extends IRepository<User>, IWritableRepo<User>{
      * Saves the user to the JSON file
      * @return boolean - True if the user was updated successfully, false otherwise.
      */
-    boolean update();
+    boolean update(IUser user);
 
     /**
      * Deletes the user from the JSON file

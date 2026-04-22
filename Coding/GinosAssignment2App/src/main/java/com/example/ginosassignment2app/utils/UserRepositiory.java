@@ -1,5 +1,6 @@
 package com.example.ginosassignment2app.utils;
 
+import com.example.ginosassignment2app.models.IUser;
 import com.example.ginosassignment2app.models.User;
 
 import java.io.File;
@@ -93,10 +94,6 @@ public class UserRepositiory implements IUserRepo {
      * Updates the user in the JSON file
      * @return - Returns true if the user was updated successfully, false otherwise
      */
-    @Override
-    public boolean update(){
-        return saveUsers();
-    }
 
     /**
      * Adds a user to the JSON file
@@ -108,6 +105,19 @@ public class UserRepositiory implements IUserRepo {
         populateUsers();
         users.add(user);
         return saveUsers();
+    }
+    @Override
+    public boolean update(IUser updatedUser) {
+        populateUsers();
+
+        for (int i = 0; i < users.size(); i++) {
+            if (users.get(i).getUsername().equals(updatedUser.getUsername())) {
+                users.set(i, (User) updatedUser);
+                return saveUsers();
+            }
+        }
+
+        return false;
     }
 
     /**

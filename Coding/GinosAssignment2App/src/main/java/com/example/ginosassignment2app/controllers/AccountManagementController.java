@@ -3,22 +3,19 @@ package com.example.ginosassignment2app.controllers;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.StyleManager;
-
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.GlobalValues;
-
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-
 import javafx.event.Event;
 import javafx.fxml.FXML;
-
 import javafx.scene.control.Alert;
 import javafx.scene.control.Slider;
-
 import javafx.scene.text.Text;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.Label;
 
 /**
  * This Class Handles interactions between the user and AccountManagementView to services (business logic).
@@ -67,6 +64,17 @@ public class AccountManagementController {
     @FXML
     private Slider fontSlider;
 
+    @FXML
+    private PasswordField oldPasswordField;
+
+    @FXML
+    private PasswordField newPasswordField;
+
+    @FXML
+    private PasswordField confirmPasswordField;
+
+    @FXML
+    private Label passwordStatusLabel;
 
     /**
      * This method initializes the slider and sets the initial value to the current font size.
@@ -146,7 +154,37 @@ public class AccountManagementController {
     }
 
     /// Use account management service here
+    @FXML
     private void deleteAccount() {
-    ///accountManagementService.deleteAccount();
+        accountManagementService.deleteAccount();
     }
-}
+
+    @FXML
+    private void handleChangePassword() {
+
+        String oldPass = oldPasswordField.getText();
+        String newPass = newPasswordField.getText();
+        String confirmPass = confirmPasswordField.getText();
+
+        if (oldPass.isEmpty() || newPass.isEmpty() || confirmPass.isEmpty()) {
+            passwordStatusLabel.setText("All fields are required");
+            return;
+        }
+
+        if (!newPass.equals(confirmPass)) {
+            passwordStatusLabel.setText("New passwords do not match");
+            return;
+        }
+
+        boolean success = accountManagementService.changePassword(oldPass, newPass);
+
+        if (success) {
+            passwordStatusLabel.setText("Password changed successfully");
+            oldPasswordField.clear();
+            newPasswordField.clear();
+            confirmPasswordField.clear();
+        } else {
+            passwordStatusLabel.setText("Password change failed");
+            }
+        }
+    }

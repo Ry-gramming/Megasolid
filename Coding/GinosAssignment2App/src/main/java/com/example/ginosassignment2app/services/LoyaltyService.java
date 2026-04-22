@@ -104,7 +104,7 @@ public class LoyaltyService implements ILoyaltyService {
             try {
                 IUser storedUser = userRepository.getUser(user.getUsername());
                 storedUser.setLoyaltyPoints(newTotal);
-                boolean success = userRepository.update();
+                boolean success = userRepository.update(storedUser);
                 if(success){
                     return earnedPoints;
                 }
