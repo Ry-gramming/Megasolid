@@ -4,17 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e0156ae-fa49-4353-acd4-80e78286b63e" name="Changes" comment="&#10;tried to work on UI for change password but cannot figure it out">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/controllers/AccountManagementController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AccountManagementService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/AccountManagementService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/LoyaltyService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/LoyaltyService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/IAccountManagementService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/services/interfaces/IAccountManagementService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IUserRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/IUserRepo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/UserRepositiory.java" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/java/com/example/ginosassignment2app/utils/UserRepositiory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/Datastores/Users.JSON" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/accountManagementView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/Coding/GinosAssignment2App/src/main/resources/com/example/ginosassignment2app/FXML/accountManagementView.fxml" afterDir="false" />
-    </list>
+    <list default="true" id="7e0156ae-fa49-4353-acd4-80e78286b63e" name="Changes" comment="the change of passwords working now currently working and the fix issue with the UI" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -111,7 +101,7 @@
       <workItem from="1776726933864" duration="10664000" />
       <workItem from="1776781482688" duration="1030000" />
       <workItem from="1776869283129" duration="2647000" />
-      <workItem from="1776871944187" duration="10375000" />
+      <workItem from="1776871944187" duration="10681000" />
     </task>
     <task id="LOCAL-00001" summary="Fixing Yehor Commit">
       <option name="closed" value="true" />
@@ -177,7 +167,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776782401834</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="the change of passwords working now currently working and the fix issue with the UI">
+      <option name="closed" value="true" />
+      <created>1776883947938</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1776883947938</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -190,7 +188,8 @@
     <MESSAGE value="Added javadoc to classes" />
     <MESSAGE value="Fixed Final Declarations" />
     <MESSAGE value="Fixed buttons on home pages" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed buttons on home pages" />
+    <MESSAGE value="the change of passwords working now currently working and the fix issue with the UI" />
+    <option name="LAST_COMMIT_MESSAGE" value="the change of passwords working now currently working and the fix issue with the UI" />
   </component>
   <component name="XDebuggerManager">
     <pin-to-top-manager>
