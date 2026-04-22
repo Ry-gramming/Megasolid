@@ -108,15 +108,19 @@ public class UserRepositiory implements IUserRepo {
     }
     @Override
     public boolean update(IUser updatedUser) {
+
+        // Load current users from JSON file
         populateUsers();
 
+        // Search for matching user by username
         for (int i = 0; i < users.size(); i++) {
             if (users.get(i).getUsername().equals(updatedUser.getUsername())) {
                 users.set(i, (User) updatedUser);
+                // Save updated user list to file
                 return saveUsers();
             }
         }
-
+        // Return false if user was not found
         return false;
     }
 

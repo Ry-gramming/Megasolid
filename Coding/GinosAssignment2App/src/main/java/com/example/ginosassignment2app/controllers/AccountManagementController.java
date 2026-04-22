@@ -59,15 +59,19 @@ public class AccountManagementController {
     @FXML
     private Slider fontSlider;
 
+    /// Input field for the user's current password
     @FXML
     private PasswordField oldPasswordField;
 
+    /// Input field for entering the new password
     @FXML
     private PasswordField newPasswordField;
 
+    /// Input field to confirm the new password
     @FXML
     private PasswordField confirmPasswordField;
 
+    /// Label used to display password change status messages (success/error)
     @FXML
     private Label passwordStatusLabel;
 
@@ -153,31 +157,44 @@ public class AccountManagementController {
         accountManagementService.deleteAccount();
     }
 
+    /**
+     * Handles password change form submission.
+     * retrieves input from UI fields
+     * validates inputs are not empty
+     * ensures new password matches confirmation
+     * calls service layer to update password
+     */
     @FXML
     private void handleChangePassword() {
 
+        // Retrieve user input from password fields
         String oldPass = oldPasswordField.getText();
         String newPass = newPasswordField.getText();
         String confirmPass = confirmPasswordField.getText();
 
+        // Check that no fields are empty
         if (oldPass.isEmpty() || newPass.isEmpty() || confirmPass.isEmpty()) {
             passwordStatusLabel.setText("All fields are required");
             return;
         }
 
+        // makes sure new password matches
         if (!newPass.equals(confirmPass)) {
             passwordStatusLabel.setText("New passwords do not match");
             return;
         }
 
+        // Call service layer to attempt password change
         boolean success = accountManagementService.changePassword(oldPass, newPass);
 
         if (success) {
+            // Display success message and clear input fields
             passwordStatusLabel.setText("Password changed successfully");
             oldPasswordField.clear();
             newPasswordField.clear();
             confirmPasswordField.clear();
         } else {
+            // Display error message if password change fails
             passwordStatusLabel.setText("Password change failed");
             }
         }

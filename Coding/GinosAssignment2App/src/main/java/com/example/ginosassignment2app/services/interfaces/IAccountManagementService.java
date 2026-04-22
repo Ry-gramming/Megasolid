@@ -11,6 +11,13 @@ public interface IAccountManagementService {
      */
     String getUsername();
     boolean deleteAccount();
+
+    /**
+     * Changes the password of the currently logged-in user.
+     * oldPassword the user's current password (verification)
+     * newPassword the new password that will be changed
+     * return true if the password was successfully changed, false otherwise
+     */
     boolean changePassword(String oldPassword, String newPassword);
 }
 
