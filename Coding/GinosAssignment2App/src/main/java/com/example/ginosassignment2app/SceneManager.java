@@ -44,6 +44,9 @@ public class SceneManager {
      */
     private final List<ObservableListClearer> observableListClearers;
 
+    private String previousScene;
+    private String currentScene;
+
 
     /**
      * Constructor for the SceneManager class
@@ -70,14 +73,14 @@ public class SceneManager {
     public void changeScene(String fxml){
 
         try{
+            if(!firstLoad){
+                previousScene = currentScene;
+            }
 
             FXMLLoader fxmlLoader;
-            Parent currentRoot;
 
-            /// If this is the first load of the scene - skip (no root to grab)
-            if(!firstLoad){
-               currentRoot = stage.getScene().getRoot();
-            }
+
+
 
              /// Clears the memory of the repositories
 
@@ -135,6 +138,7 @@ public class SceneManager {
 
 
             firstLoad = false;
+            currentScene = fxml;
             /// If IOException Or IllegalStateException Caught
         /// Show an error
     }catch (IOException | IllegalStateException e){
@@ -164,5 +168,9 @@ public class SceneManager {
         alert.setHeaderText("Unable to load scene");
         alert.setContentText("Unable to load scene");
         alert.showAndWait();
+        returnToPreviousScene();
+    }
+    public void returnToPreviousScene(){
+        changeScene(previousScene);
     }
 }

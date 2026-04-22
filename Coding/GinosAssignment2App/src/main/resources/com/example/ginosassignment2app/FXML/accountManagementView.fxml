@@ -75,12 +75,7 @@
                             </TextFlow>
                             <TextFlow layoutX="201.0" layoutY="64.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
                                 <children>
-                                    <Text fx:id="userGreeting" strokeType="OUTSIDE" strokeWidth="0.0" text="Hello {User}" />
-                                </children>
-                            </TextFlow>
-                            <TextFlow layoutX="201.0" layoutY="104.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
-                                <children>
-                                    <Text fx:id="loyaltyPointsTitle" strokeType="OUTSIDE" strokeWidth="0.0" text="Current Loyalty Points" />
+                                    <Text fx:id="userGreeting" strokeType="OUTSIDE" strokeWidth="0.0" />
                                 </children>
                             </TextFlow>
                         </children>
