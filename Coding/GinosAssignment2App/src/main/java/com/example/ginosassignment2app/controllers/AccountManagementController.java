@@ -57,11 +57,6 @@ public class AccountManagementController {
     @FXML
     private Text userGreeting;
     /**
-     * Used to display the title of the loyalty points text.
-     */
-    @FXML
-    private Text loyaltyPointsTitle;
-    /**
      * Slider used to change the font size of the text.
      */
     @FXML
@@ -131,7 +126,6 @@ public class AccountManagementController {
         catch (IllegalArgumentException e)
         {
             loyaltyPoints.setText("Unable to retrieve loyalty points.");
-            loyaltyPointsTitle.setText("Error");
         }
     }
 

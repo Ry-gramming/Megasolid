@@ -52,7 +52,7 @@ public class TransactionLogService implements ITransactionLogService {
             alert.setTitle("Error");
             alert.setHeaderText("Invalid Transaction");
             alert.setContentText("Transaction cannot be logged");
-            alert.showAndWait();
+            alert.show();
             return false;
         }
         Transaction transaction = new Transaction(customerName, new Date(), items, totalCost);
@@ -62,7 +62,7 @@ public class TransactionLogService implements ITransactionLogService {
             alert.setTitle("Success");
             alert.setHeaderText("Transaction Logged");
             alert.setContentText("Transaction has been logged");
-            alert.showAndWait();
+            alert.show();
             return true;
         }else {
             return false;

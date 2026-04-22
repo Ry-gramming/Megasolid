@@ -7,12 +7,15 @@ import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionViewService;
 import com.example.ginosassignment2app.utils.GlobalValues;
+import javafx.application.Platform;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 
 
 import java.util.List;
+import java.util.Observable;
 
 /**
  * This class handles all interactions between the user and TransactionView to services (business logic).
@@ -94,14 +97,16 @@ public class TransactionViewController {
         /// Run the show transaction details method
         transactionList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> showTransactionDetails(newValue));
         /// Set the items of the transaction list to the transactions from the transaction view service
-        transactionList.setItems(transactionViewService.getTransactions());
-        if(transactionList.getItems().isEmpty()){
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("No Transactions Found");
-            alert.showAndWait();
+        ObservableList<Transaction> transactions = transactionViewService.getTransactions();
 
+
+        if(transactions == null || transactions.isEmpty()){
+            alertAndChange("No Transactions Found");
+            return;
         }
+        transactionList.setItems(transactions);
+
+
     }
 
     /**
@@ -112,15 +117,25 @@ public class TransactionViewController {
     private void showTransactionDetails(Transaction transaction){
         productsList.getItems().clear();
        List<String> productList = transactionViewService.getFormattedTransaction(transaction);
+       if(productList == null && transaction != null){
+           alertAndChange("no Products Found for Transaction");
+           return;
+       }
        if(productList == null){
-           Alert alert = new Alert(Alert.AlertType.ERROR);
-           alert.setTitle("Error");
-           alert.setHeaderText("No Products Found");
-           alert.showAndWait();
            return;
        }
        productsList.getItems().addAll(productList);
-
     }
 
+    /**
+     * Alerts the user of an error and returns to the previous scene
+     * @param message The message to display in the alert
+     */
+    private void alertAndChange(String message){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(message);
+        alert.showAndWait();
+        App.getSceneManager().returnToPreviousScene();
+    }
 }

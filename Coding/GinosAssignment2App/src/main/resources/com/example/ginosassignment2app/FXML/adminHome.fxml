@@ -13,7 +13,7 @@
           <VBox alignment="TOP_CENTER" spacing="20">
              <children>
 
-                <Label styleClass="title" text="Welcome To Gino's, {user}" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS">
+                <Label styleClass="title" text="Gino's Admin View" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS">
                 </Label>
 
                 <TextFlow fx:id="textFlow" textAlignment="CENTER" VBox.vgrow="ALWAYS">

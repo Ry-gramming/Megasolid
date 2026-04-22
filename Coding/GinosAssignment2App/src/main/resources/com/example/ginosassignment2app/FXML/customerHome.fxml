@@ -14,7 +14,7 @@
        <center>
            <HBox alignment="TOP_CENTER" spacing="10.0">
            <VBox alignment="TOP_CENTER" spacing="10">
-              <Label styleClass="title" text="Welcome To Gino's, {user}" textAlignment="CENTER" wrapText="true">
+              <Label styleClass="title" text="Welcome To Gino's" textAlignment="CENTER" wrapText="true">
 
               </Label>
               <TextFlow fx:id="textFlow" VBox.vgrow="ALWAYS">

@@ -1,9 +1,8 @@
-
 [
   {
-    "productName": "Cappuccino",
-    "costGBP": 3.50,
-    "productDescription": "A hot coffee with steamed milk foam",
+    "productName": "Espresso",
+    "costGBP": 2.20,
+    "productDescription": "A strong single shot of black coffee",
     "additions": [
       {
         "additionName": "Extra Shot",
@@ -11,70 +10,224 @@
         "description": "Adds an extra espresso shot"
       },
       {
-        "additionName": "Soy Milk",
+        "additionName": "Oat Milk",
         "additionCost": 0.50,
-        "description": "Dairy-free milk alternative"
+        "description": "Creamy dairy-free milk alternative"
       },
       {
-        "additionName": "Vanilla Syrup",
+        "additionName": "Caramel Syrup",
         "additionCost": 0.40,
-        "description": "Sweet vanilla flavour"
+        "description": "Adds a sweet caramel flavour"
       }
     ]
   },
   {
-    "productName": "Cappuccino",
-    "costGBP": 3.50,
-    "productDescription": "A hot coffee with steamed milk foam",
+    "productName": "Americano",
+    "costGBP": 2.80,
+    "productDescription": "Espresso diluted with hot water for a smooth black coffee",
     "additions": [
       {
         "additionName": "Extra Shot",
         "additionCost": 0.75,
-        "description": "Adds an extra espresso shot"
+        "description": "Makes the americano stronger"
       },
       {
         "additionName": "Soy Milk",
         "additionCost": 0.50,
-        "description": "Dairy-free milk alternative"
+        "description": "Adds a dairy-free milk option"
       },
       {
         "additionName": "Vanilla Syrup",
         "additionCost": 0.40,
-        "description": "Sweet vanilla flavour"
+        "description": "Adds a sweet vanilla flavour"
       }
     ]
   },
   {
-    "productName": "Cappuccino",
-    "costGBP": 3.50,
-    "productDescription": "A hot coffee with steamed milk foam",
+    "productName": "Latte",
+    "costGBP": 3.60,
+    "productDescription": "A smooth coffee made with espresso and steamed milk",
     "additions": [
       {
         "additionName": "Extra Shot",
         "additionCost": 0.75,
-        "description": "Adds an extra espresso shot"
+        "description": "Adds more espresso strength"
       },
       {
-        "additionName": "Soy Milk",
+        "additionName": "Hazelnut Syrup",
+        "additionCost": 0.40,
+        "description": "Adds a nutty sweet flavour"
+      },
+      {
+        "additionName": "Almond Milk",
         "additionCost": 0.50,
         "description": "Dairy-free milk alternative"
-      },
-      {
-        "additionName": "Vanilla Syrup",
-        "additionCost": 0.40,
-        "description": "Sweet vanilla flavour"
       }
     ]
   },
   {
-    "productName": "Cappuccino",
-    "costGBP": 3.50,
-    "productDescription": "A hot coffee with steamed milk foam",
+    "productName": "Flat White",
+    "costGBP": 3.40,
+    "productDescription": "A velvety coffee with espresso and finely steamed milk",
     "additions": [
       {
         "additionName": "Extra Shot",
         "additionCost": 0.75,
-        "description": "Adds an extra espresso shot"
+        "description": "Enhances the coffee intensity"
+      },
+      {
+        "additionName": "Oat Milk",
+        "additionCost": 0.50,
+        "description": "Smooth dairy-free milk alternative"
+      },
+      {
+        "additionName": "Vanilla Syrup",
+        "additionCost": 0.40,
+        "description": "Adds a sweet vanilla taste"
+      }
+    ]
+  },
+  {
+    "productName": "Mocha",
+    "costGBP": 3.90,
+    "productDescription": "A chocolate-flavoured coffee with espresso and steamed milk",
+    "additions": [
+      {
+        "additionName": "Whipped Cream",
+        "additionCost": 0.60,
+        "description": "Adds a creamy topping"
+      },
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds extra espresso strength"
+      },
+      {
+        "additionName": "Caramel Syrup",
+        "additionCost": 0.40,
+        "description": "Adds a sweet caramel twist"
+      }
+    ]
+  },
+  {
+    "productName": "Macchiato",
+    "costGBP": 2.90,
+    "productDescription": "Espresso marked with a small amount of milk foam",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds more espresso for a bolder taste"
+      },
+      {
+        "additionName": "Soy Milk",
+        "additionCost": 0.50,
+        "description": "Alternative milk foam option"
+      },
+      {
+        "additionName": "Vanilla Syrup",
+        "additionCost": 0.40,
+        "description": "Adds a hint of sweetness"
+      }
+    ]
+  },
+  {
+    "productName": "Cortado",
+    "costGBP": 3.10,
+    "productDescription": "Equal parts espresso and warm milk for a balanced coffee",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds more espresso richness"
+      },
+      {
+        "additionName": "Oat Milk",
+        "additionCost": 0.50,
+        "description": "Dairy-free warm milk alternative"
+      },
+      {
+        "additionName": "Hazelnut Syrup",
+        "additionCost": 0.40,
+        "description": "Adds a nutty sweetness"
+      }
+    ]
+  },
+  {
+    "productName": "Iced Latte",
+    "costGBP": 3.80,
+    "productDescription": "A chilled espresso drink with cold milk and ice",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Boosts the coffee strength"
+      },
+      {
+        "additionName": "Vanilla Syrup",
+        "additionCost": 0.40,
+        "description": "Adds a sweet vanilla flavour"
+      },
+      {
+        "additionName": "Oat Milk",
+        "additionCost": 0.50,
+        "description": "Creamy dairy-free milk option"
+      }
+    ]
+  },
+  {
+    "productName": "Iced Americano",
+    "costGBP": 3.00,
+    "productDescription": "A refreshing cold black coffee made with espresso and ice",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Makes the drink stronger"
+      },
+      {
+        "additionName": "Caramel Syrup",
+        "additionCost": 0.40,
+        "description": "Adds a sweet caramel note"
+      },
+      {
+        "additionName": "Soy Milk",
+        "additionCost": 0.50,
+        "description": "Adds a splash of dairy-free milk"
+      }
+    ]
+  },
+  {
+    "productName": "Caramel Latte",
+    "costGBP": 4.10,
+    "productDescription": "A latte blended with smooth caramel flavour",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds more coffee strength"
+      },
+      {
+        "additionName": "Whipped Cream",
+        "additionCost": 0.60,
+        "description": "Adds a creamy topping"
+      },
+      {
+        "additionName": "Almond Milk",
+        "additionCost": 0.50,
+        "description": "Dairy-free milk alternative"
+      }
+    ]
+  },
+  {
+    "productName": "Vanilla Latte",
+    "costGBP": 4.00,
+    "productDescription": "A creamy latte infused with sweet vanilla flavour",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds a stronger espresso taste"
       },
       {
         "additionName": "Soy Milk",
@@ -82,12 +235,76 @@
         "description": "Dairy-free milk alternative"
       },
       {
+        "additionName": "Caramel Drizzle",
+        "additionCost": 0.45,
+        "description": "Adds a caramel topping"
+      }
+    ]
+  },
+  {
+    "productName": "Hazelnut Cappuccino",
+    "costGBP": 3.95,
+    "productDescription": "A frothy cappuccino with a sweet hazelnut flavour",
+    "additions": [
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds an extra espresso boost"
+      },
+      {
+        "additionName": "Oat Milk",
+        "additionCost": 0.50,
+        "description": "Dairy-free milk alternative"
+      },
+      {
+        "additionName": "Chocolate Powder",
+        "additionCost": 0.30,
+        "description": "Dusting of chocolate on top"
+      }
+    ]
+  },
+  {
+    "productName": "Affogato",
+    "costGBP": 4.20,
+    "productDescription": "A dessert-style coffee with espresso poured over vanilla ice cream",
+    "additions": [
+      {
+        "additionName": "Extra Scoop",
+        "additionCost": 1.00,
+        "description": "Adds another scoop of vanilla ice cream"
+      },
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds more hot espresso"
+      },
+      {
+        "additionName": "Chocolate Sauce",
+        "additionCost": 0.45,
+        "description": "Adds a rich chocolate topping"
+      }
+    ]
+  },
+  {
+    "productName": "Irish Coffee",
+    "costGBP": 4.50,
+    "productDescription": "A rich hot coffee topped with cream and classic flavouring",
+    "additions": [
+      {
+        "additionName": "Whipped Cream",
+        "additionCost": 0.60,
+        "description": "Adds extra creamy topping"
+      },
+      {
+        "additionName": "Extra Shot",
+        "additionCost": 0.75,
+        "description": "Adds stronger coffee flavour"
+      },
+      {
         "additionName": "Vanilla Syrup",
         "additionCost": 0.40,
-        "description": "Sweet vanilla flavour"
+        "description": "Adds a sweet vanilla finish"
       }
     ]
   }
 ]
-
-
