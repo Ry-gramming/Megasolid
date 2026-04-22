@@ -122,8 +122,13 @@ public class AccountCreationController {
             return;
         }
         showSuccess("Account created successfully!");
+        try {
+            sceneManager.changeScene(GlobalValues.LOGIN_FXML);
+        }catch (Exception e)
+        {
+            showError("Failed to open login screen");
 
-        sceneManager.changeScene(GlobalValues.LOGIN_FXML);
+        }
 
     }
 

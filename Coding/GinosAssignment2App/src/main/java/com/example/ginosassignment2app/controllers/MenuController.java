@@ -10,10 +10,13 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 
+import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
+
+import static com.example.ginosassignment2app.utils.GlobalValues.PRODUCT_DETAIL_FXML;
 
 /**
  * This class handles all interactions between the user and MenuView to services (buisness logic).
@@ -59,18 +62,33 @@ public class MenuController {
 
         //listener added to look for any selection changes into the listView
         productListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> showProductDetails(newValue));
+            Node productDetails = null;
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource(PRODUCT_DETAIL_FXML));
+                productController = new ProductController(cartService);
 
-        try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(GlobalValues.PRODUCT_DETAIL_FXML));
-            productController = new ProductController(cartService);
-            loader.setController(productController);
+                loader.setController(productController);
+                try {
+                    productDetails = loader.load();
+                } catch (IOException e) {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Error");
+                    alert.setHeaderText(null);
+                    alert.setContentText(e.getMessage());
+                    alert.showAndWait();
+                    sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
+                    return;
+                }
+                productDetailsBox.getChildren().add(productDetails);
+            } catch (NullPointerException e) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Error");
+                alert.setHeaderText("Unable to load product details");
+                alert.setContentText("Try again later.");
+                alert.showAndWait();
+                sceneManager.changeScene(GlobalValues.CUSTOMER_HOME_FXML);
+            }
 
-            Node productDetails = loader.load();
-
-            productDetailsBox.getChildren().add(productDetails);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     //updates the details panel to show name, cost, description and add-ons for selected item
