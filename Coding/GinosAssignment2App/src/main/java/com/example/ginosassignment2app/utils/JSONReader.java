@@ -11,6 +11,8 @@ import java.util.List;
 /***
  * This class handles all reading of JSON files
  */
+
+/// Resource used for the implementation of jackson library by (Baeldung (2023)) see design doc reference list
 public class JSONReader implements IFileReader {
 
     /**
@@ -37,7 +39,7 @@ public class JSONReader implements IFileReader {
     /// The <T> parameter represents a class placeholder
     /// Java erases types at run time therefore to get the type of the object recieved Class<T>
     ///
-    /// https://www.geeksforgeeks.org/java/generics-in-java/
+    /// Resource used for the implementation of generics by (GeeksforGeeks (2025)) see design doc reference list
     ///
 
     /**

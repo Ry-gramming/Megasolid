@@ -64,6 +64,7 @@ public class MenuController {
         productListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> showProductDetails(newValue));
             Node productDetails = null;
             try {
+                /// Resource used for putting fxml within another was created by (Andrey, 2012) - See Doc Reference list.
                 FXMLLoader loader = new FXMLLoader(getClass().getResource(PRODUCT_DETAIL_FXML));
                 productController = new ProductController(cartService);
 
