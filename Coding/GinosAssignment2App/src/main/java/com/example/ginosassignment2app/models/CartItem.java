@@ -121,6 +121,7 @@ public class CartItem implements Readable {
      * @return - The product name and quantity
      */
     public String toString() {
+
         return productName + " Quantity: " + quantity;
     }
 

@@ -1,5 +1,25 @@
 [ {
   "customerID" : "Ryan1",
+  "transactionTime" : "2026-04-26 20:43:42",
+  "products" : [ {
+    "productName" : "Flat White",
+    "quantity" : 10,
+    "additions" : null,
+    "costGBP" : 3.4
+  } ],
+  "costGBP" : 34.0
+}, {
+  "customerID" : "Ryan1",
+  "transactionTime" : "2026-04-26 20:31:19",
+  "products" : [ {
+    "productName" : "Espresso",
+    "quantity" : 8,
+    "additions" : null,
+    "costGBP" : 2.2
+  } ],
+  "costGBP" : 17.6
+}, {
+  "customerID" : "Ryan1",
   "transactionTime" : "2026-04-22 16:29:26",
   "products" : [ {
     "productName" : "Latte",

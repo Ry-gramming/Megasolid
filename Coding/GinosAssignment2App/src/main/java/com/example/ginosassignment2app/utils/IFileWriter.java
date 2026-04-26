@@ -16,5 +16,5 @@ public interface IFileWriter {
      * @return boolean - True if the JSON objects were written successfully, false otherwise
      * @param <T> - The type of java object stored in the list
      */
-    <T extends Recordable> boolean writeValueToJSON(List<T> updatedList, File file);
+    <T extends Recordable> boolean writeValueToFile(List<T> updatedList, File file);
 }

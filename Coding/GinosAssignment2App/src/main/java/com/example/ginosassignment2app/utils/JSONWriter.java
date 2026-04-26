@@ -36,7 +36,7 @@ public class JSONWriter implements IFileWriter{
      * @throws IllegalArgumentException - Throws an exception if the file is not the correct type
      */
     @Override
-    public <T extends Recordable> boolean writeValueToJSON(List<T> updatedList, File file){
+    public <T extends Recordable> boolean writeValueToFile(List<T> updatedList, File file){
         /// The first object in the list is used to determine the type of file being written to.
 
             String requiredJson = updatedList.get(0).getClass().getSimpleName() + "s.JSON";

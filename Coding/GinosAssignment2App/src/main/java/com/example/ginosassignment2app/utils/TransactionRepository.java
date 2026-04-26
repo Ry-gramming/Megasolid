@@ -30,6 +30,7 @@ public class TransactionRepository implements IRepository<Transaction>, IWritabl
      */
     private List<Transaction> transactions;
 
+    private IFileWriter txtWriter = new TXTWriter();
     /**
      * Constructor for TransactionRepository
      * @param fileReader - The file reader object from the service container
@@ -102,7 +103,8 @@ public class TransactionRepository implements IRepository<Transaction>, IWritabl
      */
     private boolean saveTransactions(){
 
-            boolean success = fileWriter.writeValueToJSON(transactions, file);
+            boolean success = fileWriter.writeValueToFile(transactions, file);
+            txtWriter.writeValueToFile(transactions, new File(GlobalValues.TRANSACTION_TXT));
             clearMemory();
             return success;
 

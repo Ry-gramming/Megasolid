@@ -160,6 +160,7 @@ public class ProductController {
     @FXML
     private void updatePriceLabel()
     {
+        if(currentProduct == null) return;
         total = currentProduct.getCostGBP();
 
         if(selectedAdditions != null)

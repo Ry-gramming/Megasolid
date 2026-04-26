@@ -149,7 +149,7 @@ public class UserRepositiory implements IUserRepo {
      */
     private boolean saveUsers(){
 
-           boolean success = fileWriter.writeValueToJSON(users, file);
+           boolean success = fileWriter.writeValueToFile(users, file);
            clearMemory();
            return success;
 

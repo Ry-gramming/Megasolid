@@ -1,0 +1,7 @@
+Customer: Ryan1, Date: Sun Apr 26 21:43:42 BST 2026, £34.00, [Flat White Quantity: 10,null]
+Customer: Ryan1, Date: Sun Apr 26 21:31:19 BST 2026, £17.60, [Espresso Quantity: 8,null]
+Customer: Ryan1, Date: Wed Apr 22 17:29:26 BST 2026, £52.50, [Latte Quantity: 10,[Extra Shot 0.75 Adds more espresso strength, Hazelnut Syrup 0.4 Adds a nutty sweet flavour, Almond Milk 0.5 Dairy-free milk alternative]]
+Customer: Ryan1, Date: Wed Apr 22 17:28:01 BST 2026, £31.25, [Irish Coffee Quantity: 5,[Whipped Cream 0.6 Adds extra creamy topping, Extra Shot 0.75 Adds stronger coffee flavour, Vanilla Syrup 0.4 Adds a sweet vanilla finish]]
+Customer: Ryan1, Date: Wed Apr 22 17:25:29 BST 2026, £46.35, [Cappuccino Quantity: 9,[Extra Shot 0.75 Adds an extra espresso shot, Soy Milk 0.5 Dairy-free milk alternative, Vanilla Syrup 0.4 Sweet vanilla flavour]]
+Customer: Ryan1, Date: Tue Apr 21 19:13:29 BST 2026, £30.90, [Cappuccino Quantity: 6,[Extra Shot 0.75 Adds an extra espresso shot, Soy Milk 0.5 Dairy-free milk alternative, Vanilla Syrup 0.4 Sweet vanilla flavour]]
+Customer: Ryan1, Date: Tue Apr 21 12:29:56 BST 2026, £10.50, [Cappuccino Quantity: 1,null, Cappuccino Quantity: 1,null, Cappuccino Quantity: 1,null]
