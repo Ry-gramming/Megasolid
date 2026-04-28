@@ -3,8 +3,15 @@ package com.example.ginosassignment2app;
 import com.example.ginosassignment2app.controllers.*;
 import javafx.util.Callback;
 
-
+/**
+ * This class is used to create the controller objects for the application.
+ * The class implements javaFX callback interface and is used in the setControllerFactory method of the SceneManager Class
+ * @see SceneManager
+ * @see Callback
+ */
 public class ControllerFactory implements Callback<Class<?>,Object> {
+
+    /// This callback interface is required for the use of the setControlLerFactory Method
 
     /**
      * This is the service container object that is used by all controllers.
@@ -80,13 +87,14 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
     /**
      * This method defines a constructor for all ControllerClasses
      * The constructor takes a service container parameter
-     * This allows all services to use the same service container instance.
-     *
+     * This allows all services to use the same service container instances allowing for use of dependency injection
      */
-    /// Resourced used for creation of the controller factory by (Ryan C. (2019)) see reference list in design doc
     @Override
     public Object call(Class<?> controllerType)
     {
+        /// Resourced used for creation of the controller factory by (Ryan C. (2019) https://stackoverflow.com/questions/56117723/javafx-need-help-understanding-setcontrollerfactory
+        /// Mortensen,T.(2025) https://youtu.be/_vEapBhebPs
+
         if (controllerType == AccountCreationController.class) {
             if (accountCreationController == null){
                 accountCreationController = new AccountCreationController(serviceContainer.getAccountCreationService());

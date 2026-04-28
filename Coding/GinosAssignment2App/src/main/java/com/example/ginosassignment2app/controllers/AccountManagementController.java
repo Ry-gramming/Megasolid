@@ -20,6 +20,9 @@ import javafx.scene.control.Label;
 
 /**
  * This Class Handles interactions between the user and AccountManagementView to services (business logic).
+ *
+ * Resources Used
+ * GeeksForGeeks (2022) https://www.geeksforgeeks.org/java/javafx-slider-class/
  */
 public class AccountManagementController {
 
@@ -101,7 +104,9 @@ public class AccountManagementController {
         fontSlider.setBlockIncrement(8);
         fontSlider.setValue(styleManager.getFontSize());
 
-        /// https://www.geeksforgeeks.org/java/javafx-slider-class/
+        /// GeeksForGeeks (2022)  https://www.geeksforgeeks.org/java/javafx-slider-class/
+        /// TifaLAB School (2016) https://www.youtube.com/watch?v=_vowwSOFRyg
+
         /// Adds an event listener to font slider
         fontSlider.valueProperty().addListener(new ChangeListener<Number>() {
             /**

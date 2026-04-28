@@ -146,10 +146,6 @@ public class SceneManager {
         }
     }
 
-    public boolean isMaximized() {
-        return stage.isMaximized();
-    }
-
     /**
      * Getter for the style manager
      *

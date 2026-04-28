@@ -6,7 +6,7 @@ import org.mindrot.jbcrypt.BCrypt;
  * This class is used to encrypt passwords
  * It uses BCrypt to hash passwords
  * It also verifies passwords
- * Resources: Vinsloev Academy (2019)
+ * Resources: Vinsloev Academy (2019) https://youtu.be/RqXpQMUkGto
  */
 public class Encryptor {
 

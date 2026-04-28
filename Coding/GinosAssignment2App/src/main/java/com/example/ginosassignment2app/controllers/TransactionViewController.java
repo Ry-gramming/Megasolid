@@ -7,7 +7,7 @@ import com.example.ginosassignment2app.models.Transaction;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.services.interfaces.ITransactionViewService;
 import com.example.ginosassignment2app.utils.GlobalValues;
-import javafx.application.Platform;
+
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -15,11 +15,10 @@ import javafx.scene.control.ListView;
 
 
 import java.util.List;
-import java.util.Observable;
+
 
 /**
  * This class handles all interactions between the user and TransactionView to services (business logic).
- *
  */
 public class TransactionViewController {
 

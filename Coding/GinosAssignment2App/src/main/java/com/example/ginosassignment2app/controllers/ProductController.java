@@ -16,6 +16,8 @@ import java.util.List;
 
 /**
  * This class is the controller to manage interaction between the productMenu Items and the user.
+ * Resources Used
+ * Andrey (2011) https://stackoverflow.com/questions/8434787/how-to-create-custom-components-in-javafx-2-0-using-fxml
  */
 public class ProductController {
 

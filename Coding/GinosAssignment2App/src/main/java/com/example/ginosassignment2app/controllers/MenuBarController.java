@@ -18,6 +18,7 @@ import javafx.scene.layout.Region;
 /**
  * This class is the controller for the menu bar.
  * The menu bar containers the toolbar present on all screens.
+ * Kensoft PH (2023) https://www.youtube.com/watch?v=KpRb02163tU
  */
 public class MenuBarController{
 
