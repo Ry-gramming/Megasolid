@@ -1,0 +1,12 @@
+GeeksForGeeks(2022) https://www.geeksforgeeks.org/java/javafx-slider-class/
+Pomarolli, A.(2016) https://examples.javacodegeeks.com/java-development/desktop-java/javafx/listview-javafx/javafx-listview-example/
+
+FasterXML(2025) https://github.com/FasterXML/jackson-annotations/wiki/Jackson-Annotations
+
+GeeksForGeeks(2026) https://www.geeksforgeeks.org/java/constructor-overloading-java/
+
+Tomalak(2010) https://stackoverflow.com/questions/3802192/regexp-java-for-password-validation
+
+Villan.M(2023) https://genuinecoder.com/javafx-observable-list-tutorial/
+
+Vinsloev Academy(2019) https://youtu.be/RqXpQMUkGto
