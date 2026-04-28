@@ -11,7 +11,7 @@ import javafx.collections.ObservableList;
 public class CartService implements ICartService {
 
     // A JavaFX list that automatically notifies the UI whenever it changes
-    //made with the help of https://genuinecoder.com/javafx-observable-list-tutorial/
+    //made with the help of Villan.M(2023)
 
     /**
      * JavaFX Observable list that holds all the items currently in the cart.

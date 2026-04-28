@@ -30,7 +30,6 @@
                                                 <Slider fx:id="fontSlider" />
                                             </graphic>
                                         </MenuItem>
-                                        <MenuItem mnemonicParsing="false" text="Action 2" />
                                     </items>
                                 </MenuButton>
                             </VBox>
@@ -70,12 +69,12 @@
                         <children>
                             <TextFlow layoutX="201.0" layoutY="175.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
                                 <children>
-                                    <Text fx:id="loyaltyPoints" strokeType="OUTSIDE" strokeWidth="0.0" text="num" />
+                                    <Text fx:id="userGreeting" strokeType="OUTSIDE" strokeWidth="0.0" />
                                 </children>
                             </TextFlow>
                             <TextFlow layoutX="201.0" layoutY="64.0" prefHeight="40.0" prefWidth="200.0" textAlignment="CENTER">
                                 <children>
-                                    <Text fx:id="userGreeting" strokeType="OUTSIDE" strokeWidth="0.0" />
+                                    <Text fx:id="loyaltyPoints" strokeType="OUTSIDE" strokeWidth="0.0" text="num" />
                                 </children>
                             </TextFlow>
                         </children>

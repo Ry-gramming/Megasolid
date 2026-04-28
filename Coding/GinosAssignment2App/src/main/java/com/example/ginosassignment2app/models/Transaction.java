@@ -9,6 +9,7 @@ import java.util.List;
 /**
  * This class handles the construction and of transaction objects
  * The class implements the comparable interface to allow for use of collection.sort.
+ * FasterXML(2025)
  */
 public class Transaction implements Comparable<Transaction>, Recordable, Readable {
     /// Holds - CustomerID, TransactionTime, Items Purchased, Cost Of Purchase

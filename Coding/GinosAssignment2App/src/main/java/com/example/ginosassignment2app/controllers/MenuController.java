@@ -57,7 +57,7 @@ public class MenuController {
     @FXML
     public void initialize(){
         //load all products into the ListView
-        //list view help from: https://examples.javacodegeeks.com/java-development/desktop-java/javafx/listview-javafx/javafx-listview-example.
+        //list view help from: Pomarolli, A.(2016) https://examples.javacodegeeks.com/java-development/desktop-java/javafx/listview-javafx/javafx-listview-example.
         productListView.getItems().addAll(menuService.getAllProducts());
 
         //listener added to look for any selection changes into the listView

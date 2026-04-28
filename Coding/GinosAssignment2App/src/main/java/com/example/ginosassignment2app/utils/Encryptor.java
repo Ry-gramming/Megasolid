@@ -1,12 +1,12 @@
 package com.example.ginosassignment2app.utils;
 import org.mindrot.jbcrypt.BCrypt;
 
-/// https://youtu.be/RqXpQMUkGto
 
 /**
  * This class is used to encrypt passwords
  * It uses BCrypt to hash passwords
  * It also verifies passwords
+ * Resources: Vinsloev Academy (2019)
  */
 public class Encryptor {
 

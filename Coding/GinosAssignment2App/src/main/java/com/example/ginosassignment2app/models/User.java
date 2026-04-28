@@ -41,8 +41,7 @@ public class User implements IUser, Recordable, Readable {
     //overloaded constructor
     //allows the creation of a user with only a username and password
     // automatically sets accesslevel to customer and loyalty points to 0
-    // made with the help of https://www.geeksforgeeks.org/java/constructor-overloading-java/
-
+    // made with the help of GeeksForGeeks(2026)
     /**
      * Overloaded User Constructor used for registration
      * Chains the primary constructor to set the access level to customer and loyalty points to 0

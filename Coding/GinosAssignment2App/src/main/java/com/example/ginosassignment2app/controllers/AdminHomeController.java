@@ -20,7 +20,6 @@ public class AdminHomeController {
     private final SceneManager sceneManager = App.getSceneManager();
 
     public AdminHomeController(ISessionManager pSessionManager) {
-        ///  RYAN MAINLY (Transaction VIEW)
         this.sessionManager = pSessionManager;
     }
 
