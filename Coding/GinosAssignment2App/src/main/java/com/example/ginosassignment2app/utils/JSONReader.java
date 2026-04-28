@@ -12,7 +12,7 @@ import java.util.List;
  * This class handles all reading of JSON files
  */
 
-/// Resource used for the implementation of jackson library by (Baeldung (2023)) see design doc reference list
+/// Resource used for the implementation of jackson library the documentation by (Baeldung (2023) https://www.baeldung.com/jackson see design doc reference list
 public class JSONReader implements IFileReader {
 
     /**
@@ -39,7 +39,7 @@ public class JSONReader implements IFileReader {
     /// The <T> parameter represents a class placeholder
     /// Java erases types at run time therefore to get the type of the object recieved Class<T>
     ///
-    /// Resource used for the implementation of generics by (GeeksforGeeks (2025)) see design doc reference list
+    /// Resource used for the implementation of generics by (GeeksforGeeks (2025) https://www.geeksforgeeks.org/java/generics-in-java/
     ///
 
     /**
@@ -62,6 +62,7 @@ public class JSONReader implements IFileReader {
                 jsonList = objectMapper.readValue(inputStream, objectMapper.getTypeFactory().constructCollectionType(List.class, objectType));
 
                 inputStream.close();
+
             }catch (DatabindException e){
                 InputStream inputStream = new FileInputStream(file);
                 BufferedWriter writer = new BufferedWriter(new FileWriter(file));

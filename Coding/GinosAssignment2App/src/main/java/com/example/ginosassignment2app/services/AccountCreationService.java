@@ -31,7 +31,7 @@ public class  AccountCreationService implements IAccountCreationService {
     }
 
     //regular expression each password should follow
-    //helped with Tomalak(2010)
+    //helped with Tomalak(2010) https://stackoverflow.com/questions/3802192/regexp-java-for-password-validation
 
     /**
      * Validates a password against the required complexity rules

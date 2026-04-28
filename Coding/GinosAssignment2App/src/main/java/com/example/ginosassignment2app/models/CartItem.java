@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * This class handles the construction and of cart item objects
- * Resources used: FasterXML(2025) see design doc
+ * Resources used: FasterXML(2025) https://github.com/FasterXML/jackson-annotations/wiki/Jackson-Annotations
  */
 public class CartItem implements Readable {
 
