@@ -3,6 +3,8 @@ package com.example.ginosassignment2app.controllers;
 import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 
+import com.example.ginosassignment2app.services.CartService;
+import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 
 import com.example.ginosassignment2app.utils.GlobalValues;
@@ -22,6 +24,7 @@ public class CustomerHomeController  {
 
     private final ISessionManager sessionManager;
     private final SceneManager sceneManager = App.getSceneManager();
+    private final ICartService cartService;
 
 
     @FXML
@@ -32,9 +35,10 @@ public class CustomerHomeController  {
      * This constructor retrieves the sessionManager from the service container and assigns it to the controller variable.
      * @param pSessionManager - The ISessionManager object from the service container
      */
-    public CustomerHomeController(ISessionManager pSessionManager) {
+    public CustomerHomeController(ISessionManager pSessionManager, ICartService pCartService) {
         /// GROUP EFFORT
         this.sessionManager = pSessionManager;
+        this.cartService = pCartService;
     }
 
     private void updateTextWrap(){
@@ -76,6 +80,7 @@ public class CustomerHomeController  {
 
     @FXML
     private void logout(ActionEvent actionEvent){
+        cartService.clear();
         sessionManager.logout();
         sceneManager.changeScene(GlobalValues.WELCOME_FXML);
     }

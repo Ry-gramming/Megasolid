@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.models.AccessLevel;
 
+import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.GlobalValues;
 import javafx.fxml.FXML;
@@ -28,7 +29,7 @@ public class MenuBarController{
      * The SceneManager object from the App class
      */
     private final SceneManager sceneManager = App.getSceneManager();
-
+    private final ICartService cartService;
 
     /**
      * The toolbar present on all screens
@@ -58,8 +59,9 @@ public class MenuBarController{
      * This constructor retrieves the sessionManager from the service container and assigns it to the controller variable.
      * @param pSessionManager - The ISessionManager object from the service container
      */
-    public MenuBarController (ISessionManager pSessionManager) {
+    public MenuBarController (ISessionManager pSessionManager, ICartService pCartService) {
         this.sessionManager = pSessionManager;
+        this.cartService = pCartService;
     }
 
     /**
@@ -136,6 +138,7 @@ public class MenuBarController{
      */
     @FXML
     private void logout(){
+        cartService.clear();
         sessionManager.logout();
         sceneManager.changeScene(GlobalValues.WELCOME_FXML);
 

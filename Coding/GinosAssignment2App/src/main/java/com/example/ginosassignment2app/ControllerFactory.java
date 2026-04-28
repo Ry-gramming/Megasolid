@@ -95,7 +95,7 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         }
         if (controllerType == AccountManagementController.class) {
             if (accountManagementController == null){
-                accountManagementController = new AccountManagementController(serviceContainer.getAccountManagementService(), serviceContainer.getLoyaltyService(),serviceContainer.getSessionController());
+                accountManagementController = new AccountManagementController(serviceContainer.getAccountManagementService(), serviceContainer.getLoyaltyService(),serviceContainer.getSessionController(), serviceContainer.getCartService());
             }
             return accountManagementController;
         }
@@ -119,7 +119,7 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         }
         if (controllerType == CustomerHomeController.class) {
             if (customerHomeController == null){
-                customerHomeController = new CustomerHomeController(serviceContainer.getSessionController());
+                customerHomeController = new CustomerHomeController(serviceContainer.getSessionController(), serviceContainer.getCartService());
             }
             return customerHomeController;
         }
@@ -149,7 +149,7 @@ public class ControllerFactory implements Callback<Class<?>,Object> {
         }
         if (controllerType == MenuBarController.class) {
             if (menuBarController == null){
-                menuBarController = new MenuBarController(serviceContainer.getSessionController());
+                menuBarController = new MenuBarController(serviceContainer.getSessionController(), serviceContainer.getCartService());
             }
             return menuBarController;
         }

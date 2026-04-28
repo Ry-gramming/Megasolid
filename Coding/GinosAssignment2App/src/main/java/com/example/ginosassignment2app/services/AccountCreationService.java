@@ -74,6 +74,12 @@ public class  AccountCreationService implements IAccountCreationService {
             errorMessage = "Username cannot be empty";
             return false;
         }
+        //username cannot be longer than 15 characters
+        if (username.length() > 15){
+            errorMessage = "Username cannot exceed 15 characters";
+            return false;
+        }
+
         if (password == null || password.isEmpty()) {
             errorMessage = "Password cannot be empty";
             return false;

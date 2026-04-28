@@ -4,6 +4,7 @@ import com.example.ginosassignment2app.App;
 import com.example.ginosassignment2app.SceneManager;
 import com.example.ginosassignment2app.StyleManager;
 import com.example.ginosassignment2app.services.interfaces.IAccountManagementService;
+import com.example.ginosassignment2app.services.interfaces.ICartService;
 import com.example.ginosassignment2app.services.interfaces.ILoyaltyService;
 import com.example.ginosassignment2app.services.interfaces.ISessionManager;
 import com.example.ginosassignment2app.utils.GlobalValues;
@@ -28,6 +29,7 @@ public class AccountManagementController {
     private final IAccountManagementService accountManagementService;
     private final ILoyaltyService loyaltyService;
     private final ISessionManager sessionManager;
+    private final ICartService cartService;
     private final SceneManager sceneManager = App.getSceneManager();
     private final StyleManager styleManager = sceneManager.getStyleManager();
 
@@ -37,10 +39,11 @@ public class AccountManagementController {
      * @param pLoyaltyService - The ILoyaltyService object from the service container
      * @param sessionManager - The ISessionManager object from the service container
      */
-    public AccountManagementController(IAccountManagementService pAccountManagementService, ILoyaltyService pLoyaltyService, ISessionManager sessionManager) {
+    public AccountManagementController(IAccountManagementService pAccountManagementService, ILoyaltyService pLoyaltyService, ISessionManager sessionManager, ICartService pCartService) {
         this.accountManagementService = pAccountManagementService;
         this.loyaltyService = pLoyaltyService;
         this.sessionManager = sessionManager;
+        this.cartService = pCartService;
     }
 
     /**
@@ -147,6 +150,7 @@ public class AccountManagementController {
      */
     @FXML
     private void logout() {
+        cartService.clear(); //clear the cart on logout
         sessionManager.logout();
         sceneManager.changeScene(GlobalValues.WELCOME_FXML);
     }
