@@ -89,27 +89,42 @@ public class AccountManagementService implements IAccountManagementService {
 
     /// Delete Account
     @Override
-    public boolean deleteAccount() {
-        IUser currentUser = sessionManager.getCurrentUser();
+    public boolean deleteAccount(String password) {
+        try {
+            IUser currentUser = sessionManager.getCurrentUser();
 
-        if (currentUser == null) {
-            System.out.println("No user logged in");
+            if (currentUser == null) {
+                System.out.println("No user logged in");
+                return false;
+            }
+
+            User user = userRepository.getUser(currentUser.getUsername());
+
+            if (user == null) {
+                System.out.println("User not found");
+                return false;
+            }
+
+            if (!Encryptor.verifyPassword(password, user.getPassword())) {
+                System.out.println("Incorrect password");
+                return false;
+            }
+            boolean deleted = userRepository.delete(user);
+
+            if (!deleted) {
+                System.out.println("Delete failed");
+                return false;
+            }
+
+            sessionManager.logout();
+
+            System.out.println("Account deleted successfully");
+            return true;
+
+        } catch (Exception e) {
+            System.out.println("Error deleting account: " + e.getMessage());
+            e.printStackTrace();
             return false;
         }
-
-        // changes IUser to user (may need changing)
-        User userToDelete = userRepository.getUser(currentUser.getUsername());
-
-        // remove user
-        userRepository.delete(userToDelete);
-
-        // Save changes
-        sessionManager.logout();
-
-        System.out.println("Account deleted successfully");
-
-        return true;
-
     }
-
 }

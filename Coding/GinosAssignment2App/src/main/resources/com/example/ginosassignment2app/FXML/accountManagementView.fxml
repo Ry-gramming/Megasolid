@@ -46,11 +46,22 @@
                            <Label fx:id="passwordStatusLabel" />
                         </children>
                      </VBox>
+                     <VBox spacing="10.0" GridPane.columnIndex="4">
+                        <children>
+                           <Label text="Delete Account" />
+                           <Label text="Password" />
+                           <PasswordField fx:id="deletePasswordField" promptText="Enter Password" />
+                           <Label text="Confirm Password" />
+                           <PasswordField fx:id="deleteConfirmPasswordField" promptText="Confirm Password" />
+                           <Button mnemonicParsing="false" onAction="#deleteAccount" style="-fx-background-color: red; -fx-border-color: red;" text="Delete Account" />
+                           <Label fx:id="deleteStatusLabel" />
+                        </children></VBox>
                         </children>
                         <columnConstraints>
                      <ColumnConstraints maxWidth="0.0" minWidth="0.0" prefWidth="0.0" />
                             <ColumnConstraints fillWidth="false" hgrow="NEVER" maxWidth="-Infinity" minWidth="-Infinity" />
                             <ColumnConstraints />
+                     <ColumnConstraints />
                      <ColumnConstraints />
                         </columnConstraints>
                         <rowConstraints>

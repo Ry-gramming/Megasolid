@@ -10,7 +10,7 @@ public interface IAccountManagementService {
      * @return String - The username of the user
      */
     String getUsername();
-    boolean deleteAccount();
+    boolean deleteAccount(String password);
 
     /**
      * Changes the password of the currently logged-in user.

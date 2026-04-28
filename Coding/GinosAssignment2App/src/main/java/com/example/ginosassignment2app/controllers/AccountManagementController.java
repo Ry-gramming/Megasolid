@@ -78,6 +78,18 @@ public class AccountManagementController {
     @FXML
     private Label passwordStatusLabel;
 
+    /// Label used to display Account deletion (success/error)
+    @FXML
+    private Label deleteStatusLabel;
+
+    /// Input field for entering password to deleted account
+    @FXML
+    private PasswordField deletePasswordField;
+
+    /// Input field for entering password confirmation to deleted account
+    @FXML
+    private PasswordField deleteConfirmPasswordField;
+
     /**
      * This method initializes the slider and sets the initial value to the current font size.
      * It also adds a listener to the slider to update the font size when the value changes.
@@ -158,7 +170,38 @@ public class AccountManagementController {
     /// Use account management service here
     @FXML
     private void deleteAccount() {
-        accountManagementService.deleteAccount();
+
+        String password = deletePasswordField.getText();
+        String confirmPassword = deleteConfirmPasswordField.getText();
+
+        if (password.isEmpty() || confirmPassword.isEmpty()) {
+            deleteStatusLabel.setText("Please fill in both password fields");
+            return;
+        }
+
+        if (!password.equals(confirmPassword)) {
+            deleteStatusLabel.setText("Passwords do not match");
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Delete Account");
+        alert.setHeaderText("Are you sure?");
+        alert.setContentText("This action cannot be undone.");
+
+        alert.showAndWait().ifPresent(response -> {
+            if (response.getText().equals("OK")) {
+
+                boolean success = accountManagementService.deleteAccount(password);
+
+                if (success) {
+                    cartService.clear();
+                    sceneManager.changeScene(GlobalValues.WELCOME_FXML);
+                } else {
+                    deleteStatusLabel.setText("Failed to delete account.");
+                }
+            }
+        });
     }
 
     /**
@@ -170,6 +213,11 @@ public class AccountManagementController {
      */
     @FXML
     private void handleChangePassword() {
+
+        if (sessionManager.getCurrentUser() == null) {
+            passwordStatusLabel.setText("No user logged in");
+            return;
+        }
 
         // Retrieve user input from password fields
         String oldPass = oldPasswordField.getText();

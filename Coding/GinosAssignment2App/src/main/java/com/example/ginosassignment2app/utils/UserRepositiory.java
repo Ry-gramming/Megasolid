@@ -134,13 +134,17 @@ public class UserRepositiory implements IUserRepo {
         if(user == null){
             return false;
         }
+
         populateUsers();
-        if(!users.contains(user)){
-            return false;
+
+        for (User currentUser : users) {
+            if (currentUser.getUsername().equals(user.getUsername())) {
+                users.remove(currentUser);
+                return saveUsers();
+            }
         }
 
-        users.remove(user);
-        return saveUsers();
+        return false;
     }
 
     /**
