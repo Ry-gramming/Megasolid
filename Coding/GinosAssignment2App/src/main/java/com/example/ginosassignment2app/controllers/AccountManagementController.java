@@ -92,7 +92,9 @@ public class AccountManagementController {
         fontSlider.setBlockIncrement(8);
         fontSlider.setValue(styleManager.getFontSize());
 
-        /// https://www.geeksforgeeks.org/java/javafx-slider-class/
+        /// GeeksForGeeks (2022)  https://www.geeksforgeeks.org/java/javafx-slider-class/
+        /// TifaLAB School (2016) https://www.youtube.com/watch?v=_vowwSOFRyg
+
         /// Adds an event listener to font slider
         fontSlider.valueProperty().addListener(new ChangeListener<Number>() {
             /**
