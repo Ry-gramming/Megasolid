@@ -1,4 +1,44 @@
 [ {
+  "customerID" : "Callum",
+  "transactionTime" : "2026-04-29 01:04:53",
+  "products" : [ {
+    "productName" : "Americano",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 2.8
+  }, {
+    "productName" : "Americano",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 2.8
+  }, {
+    "productName" : "Americano",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 2.8
+  }, {
+    "productName" : "Americano",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 2.8
+  }, {
+    "productName" : "Americano",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 2.8
+  }, {
+    "productName" : "Americano",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 2.8
+  }, {
+    "productName" : "Americano",
+    "quantity" : 1,
+    "additions" : null,
+    "costGBP" : 2.8
+  } ],
+  "costGBP" : 19.6
+}, {
   "customerID" : "Ryan1",
   "transactionTime" : "2026-04-26 20:43:42",
   "products" : [ {
